@@ -2616,6 +2616,54 @@
           }
         ]
       }
+    },
+    {
+      "id": "chibi-97",
+      "category": "chibi",
+      "title": "恩里爾。貓又",
+      "alt": "",
+      "description": "",
+      "revision": 1,
+      "operationId": "1054671b-a378-46fd-ac74-95ca52941cba",
+      "deleted": false,
+      "media": {
+        "type": "video",
+        "animated": false,
+        "width": 2560,
+        "height": 2560,
+        "duration": 2,
+        "src": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/original.mp4",
+        "poster": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/poster.png",
+        "playbackSrc": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/display.mp4",
+        "previewSrc": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/preview.mp4",
+        "source": {
+          "path": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/original.mp4",
+          "bytes": 2689270,
+          "sha256": "cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572"
+        },
+        "assets": [
+          {
+            "path": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/original.mp4",
+            "bytes": 2689270,
+            "sha256": "cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572"
+          },
+          {
+            "path": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/poster.png",
+            "bytes": 181549,
+            "sha256": "7219ff746abfb5b8d14ceffc57c9c553382ccf53fd6d038b2dfaf1f14b85f37f"
+          },
+          {
+            "path": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/preview.mp4",
+            "bytes": 115512,
+            "sha256": "b5a6409f23c26d4f85a81798c18cc40f886f7c347ce2fdf837c8063da5af947c"
+          },
+          {
+            "path": "assets/artworks/chibi-97/cf6702a27d06ad3358f15227ef0bef458a31e30ded8e2e21e36dc2b3a7c88572/display.mp4",
+            "bytes": 310071,
+            "sha256": "43142ff0c092357f0846e7d3b13ffa9bf98b2a2cbb9186ffed8e3a67eccc29b8"
+          }
+        ]
+      }
     }
   ]
 }
