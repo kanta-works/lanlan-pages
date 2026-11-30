@@ -42,7 +42,7 @@ Pages 不會部署 GAS 或修改 Script Properties。前後端契約有變更時
 
 ## GitHub Pages 發布
 
-倉庫為 [kt-productions/lanlan-pages](https://github.com/kt-productions/lanlan-pages)，網站為 [LanLan Pages](https://kt-productions.github.io/lanlan-pages/)。目前 workflow 的責任如下：
+倉庫為 [kt-productions/lanlan-pages](https://github.com/kt-productions/lanlan-pages)，正式網站使用 [lanlan.kanta.works](https://lanlan.kanta.works/)。2026-12-01 準備期間曾暫時回復舊站，使用者在 DNS、所有權驗證及 HTTPS 就緒後已明確確認正式切換；設定與實際驗證結果見[自訂網域切換紀錄](../records/custom-domain-2026-12-01.md)。目前 workflow 的責任如下：
 
 | workflow | 觸發與責任 |
 | --- | --- |
@@ -53,6 +53,10 @@ Pages 不會部署 GAS 或修改 Script Properties。前後端契約有變更時
 main 是開發與來源保存分支，production 是作品流程核准後的同步分支；兩者推送都會觸發 Pages。一般程式碼推送 main 後直接發布，作品更新則由 worker 先保存 main，再快轉 production，由 production 的部署回報作品已上線。推送前仍須完成必要檢查；分支分歧時停止釐清，不 force push，也不直接修改發布產物。
 
 Pages 來源設定為 GitHub Actions，`github-pages` environment 允許 main 與 production。workflow 固定 checkout 事件 SHA，以 `actions/configure-pages` 提供的網址建置；只有 dist 上傳為網站產物，後端、文件及私人設定不在其中。部署前排除已被同一分支較新的提交取代的版本，完成後核對 `release.json`；只有 production 部署會回報作品狀態。
+
+自訂網域使用 Cloudflare DNS：`kanta.works` 的 `lanlan` CNAME 指向 `kt-productions.github.io`，使用 **DNS only** 與自動 TTL；GitHub Pages 的 Custom domain 設為 `lanlan.kanta.works`，啟用 Enforce HTTPS。保留 `_github-pages-challenge-kt-productions.lanlan.kanta.works` TXT，以維持組織的子網域所有權驗證。網站繼續由 GitHub Pages 託管，不新增 Cloudflare 網站部署或轉址規則。本站使用 Actions 發布，不需在來源或產物另加 `CNAME` 檔；設定依 [GitHub 自訂網域說明](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)及 [HTTPS 說明](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)。
+
+更換網域前先確認預期使用環境能正常解析新網域；綁定 Custom domain 後，GitHub Pages 會使舊網址轉向新網域。Repository Variable `ARTWORK_SITE_URL` 須為 `https://lanlan.kanta.works/`，GAS `ADMIN_URL` 須為 `https://lanlan.kanta.works/admin/`，設定後執行既有 Pages workflow，讓 canonical、sitemap、OG 圖片與 404 返回路徑採用新網址。GAS 的來源限制與登入回程見[委託服務](order-service.md#部署與登入設定)。驗收需確認舊網址及其子頁轉至新網域對應路徑，並檢查新網域的憑證、五個頁面、靜態資源與公開 API。指定 IP 的 HTTP 測試可核對服務與憑證，但不能代替一般 DNS、瀏覽器與功能驗收。
 
 作品工作使用 GitHub App token 更新 production；一般程式碼由 main push 觸發網站部署，作品同步至 production 後再觸發網站部署並回報 GAS。相同 SHA 的重試可由現有工具明確 dispatch Pages。設定及故障復原見[作品服務](artwork-service.md)。需回復程式時建立可追蹤的還原提交，保留作品來源與資料歷史，不手改 dist 或清空雲端資料。
 

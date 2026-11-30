@@ -57,7 +57,7 @@ npm exec --yes --package @google/clasp@3.4.1 -- clasp --auth "$env:LANLAN_CLASP_
 | `ADMIN_TELEGRAM_IDS` | Telegram 數字使用者 ID，以半形逗號分隔；不是 username 或 OIDC `sub`。 |
 | `SESSION_SECRET` | 密碼學亂數產生、至少 32 字元的獨立密鑰，用於登入隨機值衍生。 |
 | `WEB_APP_URL` | 正式 `https://script.google.com/macros/s/…/exec`，不使用 `/dev`。 |
-| `ADMIN_URL` | GitHub Pages 管理頁的完整 `https://…/admin/`，保留專案子路徑，不帶 query 或 fragment。未發布時留空；通知略過後台連結，但登入仍要求此項。 |
+| `ADMIN_URL` | 正式管理頁為 `https://lanlan.kanta.works/admin/`，不帶 query 或 fragment。若網站使用專案子路徑，需一併保留；未發布時留空，通知略過後台連結，但登入仍要求此項。 |
 | `ACCEPTING_ORDERS` | 僅字串 `true` 開放新收件，省略或其他值均停止新收件。 |
 | `DAILY_ORDER_LIMIT` | 選填；滾動 24 小時收件上限，預設 50。另限制同聯絡方式每小時 3 筆。 |
 
@@ -76,11 +76,13 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 1. Apps Script 建立 Web App 部署，執行身分為部署者，存取範圍允許未登入 Google 的訪客。這讓前台能收件與讀取公開進度；管理操作仍由 Telegram 驗證保護。Workspace 若禁止此設定，先處理帳號政策，不能關閉管理驗證。
 2. 將正式 `/exec` URL 填入 `WEB_APP_URL`。更新時優先更新既有 deployment 的版本；若網址改變，同步 BotFather 與前端設定。
 3. BotFather mini app → bot → Login Widget → Allowed URLs，登記**與 `WEB_APP_URL` 完全一致的回呼網址**；Advanced 維持 **RS256**。本站採 OIDC 重新導向，沒有在各靜態頁嵌入 widget，因此 Telegram 回呼在 Apps Script；多站共用 bot 時，各部署回呼均須登記。
-4. `ADMIN_URL` 指向正式管理頁。按登入後，Telegram 驗證在另一個視窗開啟，完成後原管理頁自動登入並關閉驗證視窗；若視窗無法關閉，直接回原管理頁即可。瀏覽器阻擋彈出視窗時改用原分頁登入，仍須在 GAS 回程頁點「返回管理後台」。回程票證不能交給另一個瀏覽器或分頁使用。
+4. `ADMIN_URL` 指向 `https://lanlan.kanta.works/admin/`。按登入後，Telegram 驗證在另一個視窗開啟，完成後原管理頁自動登入並關閉驗證視窗；若視窗無法關閉，直接回原管理頁即可。瀏覽器阻擋彈出視窗時改用原分頁登入，仍須在 GAS 回程頁點「返回管理後台」。回程票證不能交給另一個瀏覽器或分頁使用。
 5. 在 `content/integration.json` 的 `apiUrl` 填入 `/exec` URL，設定正式 `SITE_URL`，執行 `npm run build`、`npm run check`。前端只包含公開 API 網址。
 6. 用專用測試 Sheet、bot／聊天室及虛構資料驗收，再決定是否開放正式收件及發布網站。正式發布仍依專案授權規則。
 
 正式 HTTPS 前端使用 GAS Html Service 通訊頁與 `google.script.run` 傳遞 JSON，後端的 `callApi` 與原 POST 共用驗證。通訊頁只接受 `ADMIN_URL` 的來源網站及原上層視窗；僅空白通訊頁允許 iframe 嵌入，登入回程與其他頁面維持原限制。前端核對來源、iframe 關係、連線識別與請求識別，不使用萬用字元接收敏感回應。
+
+網站改網域時必須同步更新 `ADMIN_URL`，否則新來源無法與 GAS 通訊，公開進度、委託送件及管理功能都會受影響。`WEB_APP_URL` 沿用原 GAS 部署時，BotFather 的 Allowed URLs 與 `content/integration.json` 不需因前端換網域而更換；只更新 Script Property 不需重新部署程式。瀏覽器原網域保存的登入不會轉移到新網域，管理員需重新登入。本次切換前準備、暫時回復及使用者確認後的正式驗證見[網域紀錄](../records/custom-domain-2026-12-01.md)。
 
 命令列與本機 HTTP 預覽保留 `text/plain` JSON POST 相容介面；其 Content Service 重新導向仍可能受原環境問題影響。不得改用 `no-cors`：讀不到回執不代表成功。Google 帳號政策、部署權限與跨來源行為須在已部署環境驗收，離線測試不能證明這些項目。
 
