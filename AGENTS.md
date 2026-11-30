@@ -135,6 +135,8 @@
 
 ## 附錄：已確立的技術決策
 
+- **2026-12-01 舊 GitHub Pages 入口恢復**：組織改名後，舊 `kt-productions.github.io/lanlan-pages/` 曾回傳含快取命中的 301，後續轉為 404。依使用者明確要求，保留新組織與正式自訂網域，另以舊 `kt-productions` 組織的 `kt-productions.github.io` 根站提供 HTML／JavaScript 轉址；僅移除 `/lanlan-pages` 前綴並保留 query／hash，目的 origin 固定為 `https://lanlan.kanta.works`。此為瀏覽器轉址，不宣稱伺服器 301；無 JavaScript 保留手動入口。不得建立 `kt-productions/lanlan-pages`，避免覆蓋舊倉庫轉址；舊根站不綁自訂網域、不複製作品或後端、不加入分析追蹤。來源與驗證維護於獨立根站倉庫；已完成 Pages 部署、HTTP 及實際 Chrome 轉址核對，完整結果與未驗證範圍見 `docs/records/legacy-pages-redirect-2026-12-01.md`。
+
 - **2026-12-01 GA4 公開頁流量統計**：依使用者明確要求掛載 GA，`content/site.json` 保存公開評估設定，`scripts/lib/analytics.mjs` 與 `src/templates/analytics.html` 只為首頁、委託表單及進度頁注入官方 `gtag.js` 初始化。執行時限定正式 HTTPS 網域 `lanlan.kanta.works` 與三個公開目錄；管理頁、收益檢視、轉址頁、404 及本機預覽不追蹤。頁面網址移除 query／fragment，來源網址只保留 HTTP(S) origin，分析 Cookie 限於本站 hostname；加強型評估、Google signals 與廣告個人化關閉，不傳送表單、訂單、附件或登入資料。此為第 9 節分析追蹤限制的明確需求更新，不改變草稿及私人資料保存界線；設定與驗證方式見 `docs/development/setup.md`，正式發布及資料接收狀態另行核對。
 
 - **2026-12-01 GitHub 組織改名**：依使用者要求，GitHub 的 KT Productions 組織改名為 KT Works，顯示名稱由「乾太工作室」設為「KT Works」；因 `kt-works` 已被使用，使用者確認組織網址採 `kanta-works`，倉庫為 `kanta-works/lanlan-pages`。正式網站維持 `https://lanlan.kanta.works/`，沿用原 GitHub Pages、GitHub App、GAS 與 main／production 發布流程。改名需同步 DNS 的 GitHub Pages 目標、GAS `ARTWORK_GITHUB_REPO`、本機 remote 與現行文件，並核對網域所有權、發布及作品流程。實際操作與驗證結果記於 `docs/records/github-org-rename-2026-12-01.md`；未完成項目不得視為已通過，舊名稱的歷史紀錄及 Drive 資料夾背景保留。

@@ -83,4 +83,6 @@ Pages 來源設定為 GitHub Actions，`github-pages` environment 允許 main �
 
 作品工作使用 GitHub App token 更新 production；一般程式碼由 main push 觸發網站部署，作品同步至 production 後再觸發網站部署並回報 GAS。相同 SHA 的重試可由現有工具明確 dispatch Pages。組織改名時須同步 GAS `ARTWORK_GITHUB_REPO=kanta-works/lanlan-pages` 及本機 origin，並核對原 GitHub App 安裝仍可存取該倉庫；不能只靠舊倉庫網址的轉址。設定及故障復原見[作品服務](artwork-service.md)。需回復程式時建立可追蹤的還原提交，保留作品來源與資料歷史，不手改 dist 或清空雲端資料。
 
+舊組織 Pages 網址不能依賴組織改名後的快取轉址。恢復舊入口時使用獨立的 `kt-productions/kt-productions.github.io` 組織根站，由 `main` 根目錄發布 `/lanlan-pages/` 五個 HTML 入口及 `404.html`；瀏覽器 JavaScript 導向 `https://lanlan.kanta.works/` 對應路徑，保留 query／hash，無 JavaScript 時保留手動連結。此機制不是伺服器 301，404 fallback 的初始 HTTP 仍為 404。不得建立 `kt-productions/lanlan-pages`，以保留舊倉庫的 GitHub 轉址；舊根站不設定 Custom domain 或 `CNAME`，現有 DNS、正式站與 GAS 不因新增入口而變更。來源、發布與驗收結果見[舊入口恢復紀錄](../records/legacy-pages-redirect-2026-12-01.md)。
+
 以上描述目前工作樹設定；過去正式驗收及未確認項目見[現況對照](current-state.md)，不因文件列出步驟就構成部署或真實資料操作的授權。

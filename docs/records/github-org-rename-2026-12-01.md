@@ -44,3 +44,9 @@ GAS 通訊頁從 `ADMIN_URL` 取得允許來源，通知連結也使用此設定
 本次只整理 GitHub 組織改名與網站相依。舊部署紀錄、原始作品、訂單、Google Drive 父子資料夾與私人權限均保留；`乾太工作室 KT Productions/LanLan Pages` 的既有資料夾名稱不因 GitHub 改名而變更。歷史文件的舊網址與舊組織名稱保留時間背景，不全域取代。
 
 不以真實送件、傳送 Telegram 通知或改動收件開關作為改名驗證；未實測的登入或作品寫入流程須在完成回報中明列限制。
+
+## 同日後續：舊 Pages 網址轉為 404
+
+上述舊網址 301 的觀察含 `X-Cache: HIT`，其後 `kt-productions.github.io/lanlan-pages/` 已出現 404，不能將前次快取回應視為持續轉址保證。這項後續結果不改寫原驗收當時的 HTTP 觀察；新 `kanta-works` 組織與正式 `lanlan.kanta.works` 仍保留。
+
+使用者另行授權以舊組織的 `kt-productions.github.io` 根站恢復 HTML／JavaScript 轉址，且不建立 `kt-productions/lanlan-pages` 倉庫，避免覆蓋舊 GitHub 倉庫轉址。新機制是瀏覽器端導向，不是恢復原先的伺服器 301；來源、部署狀態、query／hash 與無 JavaScript 的實際驗證見[舊 Pages 入口恢復紀錄](legacy-pages-redirect-2026-12-01.md)。

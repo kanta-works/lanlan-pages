@@ -4,6 +4,8 @@
 
 2026-12-01 補充 GA4 設定與追蹤範圍；這次補充不代表重新驗收下列全部後端功能。
 
+2026-12-01 另補充舊 Pages 入口恢復：正式站維持 `lanlan.kanta.works`，新組織的 `kanta-works.github.io/lanlan-pages/` 保留為入口。舊組織網址後續出現 404，依使用者授權另建的組織根站已部署，並完成 HTTP 與實際 Chrome 轉址核對；結果及限制見[舊入口恢復紀錄](../records/legacy-pages-redirect-2026-12-01.md)，不沿用先前快取命中的 301 判定長期有效。
+
 ## 目前工作樹
 
 | 項目 | 現行規則與主文件 |
@@ -16,12 +18,14 @@
 | 金額與收益 | TWD、共用整數分計算；已交稿有正式金額即納入累計真實收益，日期只供年度／月份分類，無日期另列已認列明細。報表讀完整快照，不是歷史現金流水帳。見[收益規格](../reference/revenue-report.md)。 |
 | 作品管理 | 私人草稿、PNG／JPG／GIF／MP4、main 保存核對、production 發布；「儲存並發布」不要求勾選，保留 API 相容旗標及清理條件。見[作品服務](artwork-service.md)。 |
 | 發布 | main／production 都可觸發 Pages；一般程式碼由 main 部署，作品由 production 部署並回報 GAS，前端與後端變更須安排相容順序。見[開發指南](setup.md#github-pages-發布)。 |
+| 舊網址入口 | 舊 `kt-productions.github.io` 由獨立組織根站提供 `/lanlan-pages/` HTML／JavaScript 轉址，新站與後端留在原位置。不可建立舊 `kt-productions/lanlan-pages` 倉庫；正式部署與驗收狀態見[恢復紀錄](../records/legacy-pages-redirect-2026-12-01.md)。 |
 | GA4 | 只在正式 HTTPS 網域的三個公開頁載入，排除管理及預覽；網址參數、表單、訂單及登入資料不送入分析。見[流量統計設定](setup.md#ga4-流量統計)。 |
 
 ## 正式環境的可追溯依據
 
 以下是歷史證據，不把「曾驗收」延伸成「本次重新驗收」：
 
+- 2026-12-01 組織改名驗收時，舊 Pages 網址曾回傳含 `X-Cache: HIT` 的 301，之後觀察為 404。原始觀察保留於[組織改名紀錄](../records/github-org-rename-2026-12-01.md)，後續獨立轉址站的驗收另行記錄，不把新機制描述為 GitHub 原轉址持續有效。
 - 2026-12-01 已建立 LanLan Pages GA4 資源與網頁串流，使用台灣時區、新台幣，關閉加強型評估。網站已發布，並在 GA4 即時報表觀察到 `page_view`；每次變更仍須依[設定與驗證步驟](setup.md#ga4-流量統計)重新核對實際送出參數，不能只靠報表收到事件認定隱私參數已生效。
 - 收件曾於 2026-09-23 依使用者指示開啟，見[收件紀錄](../records/receiving-2026-09-23.md)。本次整理未讀取或改動正式收件開關。
 - 登入、訂單編輯、通知及附件的正式結果各有[歷史紀錄](../records/README.md)；其中版號、筆數與測試帳號範圍只適用記錄當時。
