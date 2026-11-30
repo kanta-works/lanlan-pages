@@ -2,7 +2,7 @@
 
 爛爛的角色動畫、貼圖與小動圖作品集，提供委託表單、公開進度、作品管理及收益報表。網站採原生 HTML、CSS、JavaScript（ES Modules）與 Node.js 靜態建置；Google Apps Script 負責 Telegram 管理登入、Sheets 訂單、私人 Drive 附件及通知。
 
-[正式網站](https://lanlan.kanta.works/) · [GitHub 倉庫](https://github.com/kt-productions/lanlan-pages) · [文件導覽](docs/README.md)
+[正式網站](https://lanlan.kanta.works/) · [GitHub 倉庫](https://github.com/kanta-works/lanlan-pages) · [文件導覽](docs/README.md)
 
 ## 功能與入口
 

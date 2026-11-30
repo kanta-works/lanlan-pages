@@ -135,6 +135,8 @@
 
 ## 附錄：已確立的技術決策
 
+- **2026-12-01 GitHub 組織改名**：依使用者要求，GitHub 的 KT Productions 組織改名為 KT Works，顯示名稱由「乾太工作室」設為「KT Works」；因 `kt-works` 已被使用，使用者確認組織網址採 `kanta-works`，倉庫為 `kanta-works/lanlan-pages`。正式網站維持 `https://lanlan.kanta.works/`，沿用原 GitHub Pages、GitHub App、GAS 與 main／production 發布流程。改名需同步 DNS 的 GitHub Pages 目標、GAS `ARTWORK_GITHUB_REPO`、本機 remote 與現行文件，並核對網域所有權、發布及作品流程。實際操作與驗證結果記於 `docs/records/github-org-rename-2026-12-01.md`；未完成項目不得視為已通過，舊名稱的歷史紀錄及 Drive 資料夾背景保留。
+
 - **2026-12-01 自訂網域切換**：依使用者要求，正式網址改為 `https://lanlan.kanta.works/`，沿用 GitHub Pages、原生架構及既有 main／production workflow。Cloudflare 的 `lanlan` CNAME 指向 `kt-productions.github.io`（DNS only），並保留 GitHub 子網域所有權驗證 TXT。當日本機 DNS 尚未就緒時曾依使用者要求暫時回復舊站；DNS、HTTPS 與所有權驗證準備完成後，使用者已明確確認正式切換，要求驗證新站、委託表單及舊址轉址，取代先前待確認狀態。切換須同步 GitHub Pages Custom domain、`ARTWORK_SITE_URL` 與 GAS `ADMIN_URL`；實際設定及驗證結果見 `docs/records/custom-domain-2026-12-01.md`。第 10 節原正式網址與本日回復結果保留為歷史背景，不據此覆蓋新決策；`/lanlan-pages/` 本機相容路徑與既有歷史文件保留。
 
 - **2026-11-16 角色複雜費更新**：依使用者要求，`content/commission.json`、共用 `pricing.js` 及表單提示新增貼圖包 0% ~ 60% 複雜費，按折扣與商用後小計計算、PayPal 最後加收；小動圖每位改為 0 ~ 400 元，角色動畫每位維持 0 ~ 2,000 元。此決策更新下方歷史費率與貼圖總額；草稿結構維持第 4 版，正式生效須同步部署前端及 GAS。

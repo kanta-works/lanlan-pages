@@ -57,7 +57,7 @@ Actions 明確處理 Content Service 的 Google 結果轉址，只用無負載 G
 | --- | --- |
 | `ARTWORKS_ENABLED` | 初期保持 `false`；完成資源與驗證後改成 `true`。 |
 | `ARTWORK_SITE_ID` | 本站固定小寫識別，例如 `lanlan`。 |
-| `ARTWORK_GITHUB_REPO` | 本站的 `owner/repo`。 |
+| `ARTWORK_GITHUB_REPO` | 本站的 `owner/repo`；KT Works 組織改名後使用 `kanta-works/lanlan-pages`。 |
 | `ARTWORK_GITHUB_APP_ID` | App 的數字 ID。 |
 | `ARTWORK_GITHUB_INSTALLATION_ID` | 安裝到該帳號的 installation ID。 |
 | `ARTWORK_GITHUB_PRIVATE_KEY` | App PEM 私鑰；支援 PKCS#1／PKCS#8 及實際換行。 |
@@ -73,6 +73,8 @@ Actions 明確處理 Content Service 的 Google 結果轉址，只用無負載 G
 Repository Secrets：`ARTWORK_API_URL`（既有 GAS `/exec`）、`ARTWORK_WORKER_SECRET`、`ARTWORK_APP_PRIVATE_KEY`。
 
 Repository Variables：`ARTWORK_SITE_ID`、`ARTWORK_APP_ID`、`ARTWORK_INSTALLATION_ID`、`ARTWORK_SITE_URL`（含結尾 `/` 的正式網站網址）、`ARTWORKS_ENABLED`（初期 `false`）。名稱與 GAS 的對應略有不同，依上列分別設定。
+
+組織或倉庫改名時，須同步 GAS 的 `ARTWORK_GITHUB_REPO`。`backend/apps-script/ArtworkGitHub.gs` 不跟隨 GitHub API 轉址，只接受成功回應，因此舊 `owner/repo` 會使作品清單讀取、工作觸發及提交核對失敗，不能依賴瀏覽器或 git 的轉址。Actions 腳本使用當次執行的 `GITHUB_REPOSITORY`，不需硬編碼組織名稱；既有 App、installation ID 與 Secrets 應保留並核對安裝目標。此次正式網址仍為 `https://lanlan.kanta.works/`，`ARTWORK_SITE_URL` 與 GAS `ADMIN_URL` 維持原自訂網域；只修改 Script Property 不需重新部署 GAS。實際設定與驗證狀態見[2026-12-01 組織改名紀錄](../records/github-org-rename-2026-12-01.md)。
 
 1. 先完成來源審閱、離線驗證、App／Secrets／Variables 與 GAS 新版本，保持作品功能未啟用。
 2. 把已驗證程式提交到 main。`validate.yml` 驗證 main，`pages.yml` 由 main push 自動發布；正式網站由 main 的最新成功建置更新。
