@@ -16,6 +16,7 @@ function preparePage({ page = publicPages[0], url, referrer = "", dataLayer } = 
   const html = renderAnalytics(template, analytics, page);
   const script = html.match(/<script id="site-analytics">([\s\S]*?)<\/script>/)[1];
   const loadedScripts = [];
+  const commandsAtLoad = [];
   const window = dataLayer ? { dataLayer } : {};
   const context = vm.createContext({
     window,
@@ -26,13 +27,19 @@ function preparePage({ page = publicPages[0], url, referrer = "", dataLayer } = 
         assert.equal(name, "script");
         return {};
       },
-      head: { append: (tag) => loadedScripts.push(tag) },
+      head: {
+        append: (tag) => {
+          commandsAtLoad.push(Array.from(window.dataLayer || [], (command) => Array.from(command)));
+          loadedScripts.push(tag);
+        },
+      },
     },
     URL,
   });
   return {
     window,
     loadedScripts,
+    commandsAtLoad,
     run: () => vm.runInContext(script, context),
     commands: () => Array.from(window.dataLayer || [], (command) => Array.from(command)),
   };
@@ -60,7 +67,7 @@ test("GA 只產生三個公開頁片段，停用設定與管理頁不注入", ()
   }
 });
 
-test("正式公開頁只載入 gtag.js 並送一次不含 query 或 fragment 的頁面設定", () => {
+test("正式公開頁在 Google 標籤初始化前先套用不含 query 或 fragment 的全域設定", () => {
   for (const page of publicPages) {
     const runtime = preparePage({
       page,
@@ -74,9 +81,10 @@ test("正式公開頁只載入 gtag.js 並送一次不含 query 或 fragment 的
       src: "https://www.googletagmanager.com/gtag/js?id=G-TEST123456",
     });
     const commands = runtime.commands();
-    assert.deepEqual(commands.map(([name]) => name), ["js", "config"]);
-    assert.equal(commands[1][1], analytics.measurementId);
-    assert.deepEqual(JSON.parse(JSON.stringify(commands[1][2])), {
+    assert.deepEqual(commands.map(([name]) => name), ["set", "js", "config"]);
+    assert.deepEqual(runtime.commandsAtLoad[0].map(([name]) => name), ["set", "js", "config"]);
+    assert.equal(commands[2][1], analytics.measurementId);
+    const expectedParameters = {
       page_title: page.title,
       page_location: `https://${analytics.hostname}${page.path}`,
       page_referrer: "https://source.example",
@@ -84,7 +92,9 @@ test("正式公開頁只載入 gtag.js 並送一次不含 query 或 fragment 的
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       send_page_view: true,
-    });
+    };
+    assert.deepEqual(JSON.parse(JSON.stringify(commands[0][1])), expectedParameters);
+    assert.deepEqual(JSON.parse(JSON.stringify(commands[2][2])), expectedParameters);
   }
 });
 
@@ -130,7 +140,8 @@ test("來源網址只保留 HTTP(S) origin，管理路徑與無效來源不外�
   ]) {
     const runtime = preparePage({ referrer });
     runtime.run();
-    assert.equal(runtime.commands()[1][2].page_referrer, expected);
+    assert.equal(runtime.commands()[0][1].page_referrer, expected);
+    assert.equal(runtime.commands()[2][2].page_referrer, expected);
   }
 });
 
@@ -141,6 +152,7 @@ test("重複執行不重複載入或送出 page_view，保留既有 dataLayer", 
   runtime.run();
   assert.equal(runtime.loadedScripts.length, 1);
   assert.equal(runtime.window.dataLayer[0], existing);
+  assert.equal(runtime.commands().filter(([command]) => command === "set").length, 1);
   assert.equal(runtime.commands().filter(([command]) => command === "config").length, 1);
   assert.equal(runtime.commands().filter(([command]) => command === "event").length, 0);
 });
@@ -151,5 +163,6 @@ test("分析標題保留文字語意，不讓內嵌資料提早關閉 script", (
   assert.equal([...html.matchAll(/<\/script>/g)].length, 1);
   const runtime = preparePage({ page });
   runtime.run();
-  assert.equal(runtime.commands()[1][2].page_title, page.title);
+  assert.equal(runtime.commands()[0][1].page_title, page.title);
+  assert.equal(runtime.commands()[2][2].page_title, page.title);
 });

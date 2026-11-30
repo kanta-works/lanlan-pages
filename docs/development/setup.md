@@ -49,7 +49,9 @@ GA4 資源名稱為「LanLan Pages」，網頁串流為「LanLan Pages Web」，
 
 `scripts/lib/analytics.mjs` 只為首頁、委託表單與進度頁產生追蹤片段，管理頁、收益檢視、轉址頁及 404 不注入。`src/templates/analytics.html` 執行時要求 HTTPS、相符 hostname、預設連接埠，以及精確的 `/`、`/commission/` 或 `/progress/` 路徑；因此本機及子路徑預覽即使產物含片段，也不載入 Google 代碼。`SITE_URL` 繼續負責 canonical 等建置網址，不代替這組執行期限制。
 
-頁面網址移除 query／fragment，來源網址只保留 HTTP(S) origin，頁面標題使用建置時的固定值。分析 Cookie 的網域限定為本站 hostname；`allow_google_signals` 與 `allow_ad_personalization_signals` 均為 `false`。初始化只執行一次 `config` 自動送出瀏覽事件，不另送重複 `page_view`。本機表單、訂單、參考附件與登入儲存資料不加入分析參數。
+頁面網址移除 query／fragment，來源網址只保留 HTTP(S) origin，頁面標題使用建置時的固定值。分析 Cookie 的網域限定為本站 hostname；`allow_google_signals` 與 `allow_ad_personalization_signals` 均為 `false`。初始化先以 `gtag('set', ...)` 設定全域頁面與隱私參數，再依序加入 `js` 與相容用途的 `config`，最後載入 Google 代碼；不另外送出 `page_view`。本機表單、訂單、參考附件與登入儲存資料不加入分析參數。
+
+參數必須在代碼載入前設定，不能只放在 `config`。新版 Google 容器可能在載入時直接初始化，不等待或套用網頁內的 `config` 參數；保留該命令僅供舊版初始化相容。全域設定及初始化差異依 [Google tag API](https://developers.google.com/tag-platform/gtagjs/reference)與[初始化相容說明](https://support.google.com/analytics/answer/18411054?hl=en)維護，並以實際 `collect` 請求確認網址參數已清除及每頁只有一次瀏覽事件。
 
 需要停用時，移除 `analytics` 設定或將其設為 `null`，再重新建置與發布；不要將評估 ID 改成空字串，無效設定會停止建置。停用網站追蹤不會刪除 Analytics 既有資料。
 

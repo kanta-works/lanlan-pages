@@ -25,9 +25,7 @@
     window.gtag = window.gtag || function () {
       window.dataLayer.push(arguments);
     };
-    window.gtag("js", new Date());
-    // 只由 config 送出一次 page_view；串流另關閉強化評估，不記錄表單或自訂事件。
-    window.gtag("config", settings.measurementId, {
+    const parameters = {
       page_title: settings.title,
       page_location: "https://" + settings.hostname + settings.path,
       page_referrer: referrer,
@@ -35,7 +33,12 @@
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       send_page_view: true,
-    });
+    };
+    // 新版 Google 標籤會在初始化時自動評估，必須先套用全域參數才能清除網址資訊。
+    window.gtag("set", parameters);
+    window.gtag("js", new Date());
+    // 保留舊版目的地相容設定；不另送 page_view，避免與標籤自動評估重複。
+    window.gtag("config", settings.measurementId, parameters);
 
     const tag = document.createElement("script");
     tag.async = true;
