@@ -5,6 +5,7 @@ import { readContent, readCommission } from "./lib/content.mjs";
 import { siteAssetVersion } from "./lib/site-assets.mjs";
 import { readVideoAssets, readHeroVideo } from "./lib/video-assets.mjs";
 import { readArtworkCatalog } from "./lib/artworks.mjs";
+import { renderAnalytics } from "./lib/analytics.mjs";
 import { escapeHtml as escape, inlineJson, renderTemplate } from "./lib/templates.mjs";
 
 // 清理範圍固定由腳本位置推導，與呼叫端工作目錄無關。
@@ -157,6 +158,7 @@ const partials = Object.fromEntries(
   ),
 );
 const redirectTemplate = await readFile(path.join(root, "src/templates/redirect.html"), "utf8");
+const analyticsTemplate = await readFile(path.join(root, "src/templates/analytics.html"), "utf8");
 for (const page of pages) {
   const template = await readFile(path.join(root, "src/pages", page.source, "index.html"), "utf8");
   const navigation = [
@@ -174,6 +176,7 @@ for (const page of pages) {
     ROOT: rootPrefix,
     ASSET_VERSION: assetVersion,
     PAGE: page.source,
+    ANALYTICS: renderAnalytics(analyticsTemplate, site.analytics, page),
     ROBOTS: ["admin", "artworks"].includes(page.source)
       ? '<meta name="robots" content="noindex,nofollow" />'
       : "",

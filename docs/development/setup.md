@@ -1,6 +1,6 @@
 # 開發指南
 
-使用 Node.js 22 以上；CI 固定使用 Node.js 24。在專案根目錄先執行 `npm ci`，安裝鎖定的後端打包依賴。前端沒有第三方執行期套件；協作及外部操作規則見 [AGENTS.md](../../AGENTS.md)。
+使用 Node.js 22 以上；CI 固定使用 Node.js 24。在專案根目錄先執行 `npm ci`，安裝鎖定的後端打包依賴。前端應用沒有第三方 npm 執行期套件，GA4 另載入 Google 官方 `gtag.js`；協作及外部操作規則見 [AGENTS.md](../../AGENTS.md)。
 
 ## 本機預覽
 
@@ -33,6 +33,27 @@ npm run dev
 更換 PORT 不會自動更換 SITE_URL；需要一致時在建置前設定。專案不要求 `.env`。作品 workflow 使用的其他變數與 Secrets 見[作品服務](artwork-service.md)，不得放入公開 JSON。
 
 本機網站若沿用正式 `content/integration.json`，操作 API 仍可能連到正式資料。互動驗收使用虛構資料與攔截 API 的測試環境；「localhost」本身不代表訂單或通知是測試資料。
+
+## GA4 流量統計
+
+`content/site.json` 的 `analytics` 保存公開評估 ID 與允許的 hostname；評估 ID 不是 API 密鑰，不需新增 Secrets。現有設定為：
+
+```json
+{
+  "measurementId": "G-FSK4XT5SCW",
+  "hostname": "lanlan.kanta.works"
+}
+```
+
+GA4 資源名稱為「LanLan Pages」，網頁串流為「LanLan Pages Web」，網址為 `https://lanlan.kanta.works`，使用台灣時區與新台幣。串流的加強型評估維持關閉；目前使用基本瀏覽、工作階段與參與度資料，不設定表單或自訂業務事件。
+
+`scripts/lib/analytics.mjs` 只為首頁、委託表單與進度頁產生追蹤片段，管理頁、收益檢視、轉址頁及 404 不注入。`src/templates/analytics.html` 執行時要求 HTTPS、相符 hostname、預設連接埠，以及精確的 `/`、`/commission/` 或 `/progress/` 路徑；因此本機及子路徑預覽即使產物含片段，也不載入 Google 代碼。`SITE_URL` 繼續負責 canonical 等建置網址，不代替這組執行期限制。
+
+頁面網址移除 query／fragment，來源網址只保留 HTTP(S) origin，頁面標題使用建置時的固定值。分析 Cookie 的網域限定為本站 hostname；`allow_google_signals` 與 `allow_ad_personalization_signals` 均為 `false`。初始化只執行一次 `config` 自動送出瀏覽事件，不另送重複 `page_view`。本機表單、訂單、參考附件與登入儲存資料不加入分析參數。
+
+需要停用時，移除 `analytics` 設定或將其設為 `null`，再重新建置與發布；不要將評估 ID 改成空字串，無效設定會停止建置。停用網站追蹤不會刪除 Analytics 既有資料。
+
+修改後執行相關 `node --check` 與離線測試，再依序執行 `npm run build`、`npm run check`。核對三個公開頁含正確評估 ID、管理／轉址／404 頁不含追蹤片段，並驗證非正式環境不載入代碼。發布沿用下列 Pages 流程；上線後另核對正式 HTML、瀏覽器送出的 GA 請求及 Analytics 即時報表，不能以建置通過代替資料接收驗證。設定參數依 [Google 官方文件](https://developers.google.com/analytics/devguides/collection/ga4/reference/config)維護；日後更換網域須同步 hostname、串流網址及驗證案例。
 
 ## 後端建置與部署
 

@@ -1,0 +1,45 @@
+<script id="site-analytics">
+  (() => {
+    const settings = {{ANALYTICS_CONFIG}};
+    // 預覽、管理頁與 index.html 轉址不載入 Google 程式，也不建立分析 Cookie。
+    if (
+      location.protocol !== "https:" ||
+      location.hostname !== settings.hostname ||
+      location.port !== "" ||
+      location.pathname !== settings.path ||
+      window.__lanlanAnalyticsInitialized
+    ) {
+      return;
+    }
+
+    let referrer = "";
+    try {
+      const source = new URL(document.referrer);
+      if (["http:", "https:"].includes(source.protocol)) referrer = source.origin;
+    } catch {
+      // 直接開啟或無法解析的來源不回傳；有效來源也只保留網站，不含私人路徑。
+    }
+
+    window.__lanlanAnalyticsInitialized = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    // 只由 config 送出一次 page_view；串流另關閉強化評估，不記錄表單或自訂事件。
+    window.gtag("config", settings.measurementId, {
+      page_title: settings.title,
+      page_location: "https://" + settings.hostname + settings.path,
+      page_referrer: referrer,
+      cookie_domain: settings.hostname,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      send_page_view: true,
+    });
+
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + settings.measurementId;
+    document.head.append(tag);
+  })();
+</script>

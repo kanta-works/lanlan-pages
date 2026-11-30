@@ -7,7 +7,7 @@
 | 路徑 | 用途 |
 | --- | --- |
 | `content/integration.json` | 公開的 Apps Script Web App URL，空值表示未啟用，禁止放憑證 |
-| `content/site.json` | 網站資訊、首頁展示價目、原表單來源 URL、社群連結、原精選 ID 紀錄（不再決定排序） |
+| `content/site.json` | 網站資訊、首頁展示價目、原表單來源 URL、社群連結、原精選 ID 紀錄（不再決定排序）及 GA4 公開設定 |
 | `content/works.json` | 原站 94 支影片的資料、來源 URL、來源頁、尺寸、長度、位元組與 SHA-256 |
 | `content/artworks.json` | 文字／媒體覆寫、指定顯示順序 `sortOrder` 及下架紀錄；保留穩定 ID、revision、操作 ID 與來源雜湊 |
 | `content/video-assets.json` | 各作品的預覽版／展示版、編碼設定及原始來源對應 |
@@ -33,7 +33,7 @@
 | `src/features/portfolio/` | `gallery.js` 分類／分批、`playback.js` 背景播放、`lightbox.js` 檢視器 |
 | `src/features/commission/` | 計價、驗證、草稿與表單子功能，見下方依賴說明 |
 | `src/shared/` | `navigation.js` 管理入口權限狀態／手機選單／年份、`dom.js` 安全的純文字呈現、`styles.css` 共用樣式 |
-| `src/templates/` | 五頁共用的 `head.html`、`icons.html`、`header.html`、`footer.html` |
+| `src/templates/` | 五頁共用的 `head.html`、`icons.html`、`header.html`、`footer.html`；`analytics.html` 僅注入三個公開頁 |
 | `scripts/` | `build.mjs`、`check.mjs`、`serve.mjs` 及 `build-backend.mjs` 命令入口 |
 | `scripts/lib/` | `paths.mjs` 專案根目錄與路徑界線、`content.mjs` JSON／款式解析、`templates.mjs` 跳脫與模板替換、`backend-source.mjs` 將共用具名模組宣告轉為 GAS 程式；媒體、作品及發布工具亦在此 |
 | `.github/workflows/` | main 驗證、main Pages 發布及作品工作；見[開發指南](setup.md) |
@@ -77,7 +77,11 @@ GAS 打包共用原生 JavaScript；具名 import 可跨行，未支援的 impor
 
 內部資源及跨頁連結使用相對路徑，支援根路徑與 `/lanlan-pages/` 子路徑。五頁可以直接開啟及重新整理，沒有 SPA 路由依賴；預覽設定見[開發指南](setup.md)。
 
-前端維持靜態架構；沒有付款、分析追蹤、Cookie、遠端字型或第三方播放器。管理員透過 Telegram OIDC 登入 Apps Script，訂單保存在 Google Sheets。公開作品媒體隨倉庫及 Pages 保存，私人附件與發布暫存保存在 Drive；延後載入、暫停、減少動態與無 JavaScript 時的呈現見[設計規格](../design/interface.md)。
+前端維持靜態架構；沒有付款、遠端字型或第三方播放器。管理員透過 Telegram OIDC 登入 Apps Script，訂單保存在 Google Sheets。公開作品媒體隨倉庫及 Pages 保存，私人附件與發布暫存保存在 Drive；延後載入、暫停、減少動態與無 JavaScript 時的呈現見[設計規格](../design/interface.md)。
+
+依使用者 2026-12-01 的 GA 掛載需求，三個公開頁透過 Google 官方 `gtag.js` 提供 GA4 基本統計，並使用限於 `lanlan.kanta.works` 的分析 Cookie。`scripts/lib/analytics.mjs` 讀取 `content/site.json` 的公開設定，由 `src/templates/analytics.html` 注入共用 head；執行時再核對 HTTPS、正式 hostname 與公開路徑白名單。管理頁、收益檢視、舊入口轉址及本機預覽不載入追蹤碼。
+
+分析的 `page_location` 只包含正式網域與公開路徑，移除 query／fragment；`page_referrer` 只保留 HTTP(S) 來源的 origin，標題採建置時的固定頁名。關閉加強型評估、Google signals 與廣告個人化，不建立表單、聯絡、訂單或管理操作事件，也不讀取登入儲存資料。設定與上線驗證見[GA4 流量統計](setup.md#ga4-流量統計)。
 
 送出前的委託資料留在頁面記憶體，重新整理清除；草稿不含檔案本體。設定後由 Apps Script 驗證並保存訂單，公開 API 只回傳核可投影（含暱稱／原公開卡片名稱，排除封存與私人欄位），管理 API 每次驗證工作階段與白名單。`submission.js` 管理冪等重試，`contract.js` 與 `pricing.js` 同時打包到後端，避免兩套規則。設定見[委託服務設定](order-service.md)，資料見[服務契約](../reference/order-api.md)。
 

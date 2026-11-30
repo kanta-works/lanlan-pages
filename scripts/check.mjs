@@ -69,11 +69,17 @@ for (const id of site.featured)
 const html = await readFile(path.join(root, "dist/index.html"), "utf8");
 const commissionHtml = await readFile(path.join(root, "dist/commission/index.html"), "utf8");
 const pages = { "index.html": html, "commission/index.html": commissionHtml };
+const analyticsPages = new Set(["index.html", "commission/index.html", "progress/index.html"]);
 for (const file of ["progress/index.html", "admin/index.html", "artworks/index.html"]) {
   pages[file] = await readFile(path.join(output, file), "utf8");
 }
 for (const [file, page] of Object.entries(pages)) {
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(page), `${file} 模板替換不完整`);
+  assert.equal(
+    [...page.matchAll(/<script id="site-analytics">/g)].length,
+    site.analytics && analyticsPages.has(file) ? 1 : 0,
+    `${file} 分析追蹤必須僅在公開頁注入一次`,
+  );
   const idList = [...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const ids = new Set(idList);
   assert.equal(ids.size, idList.length, `${file} 不可有重複的 DOM ID`);
@@ -97,6 +103,7 @@ for (const [file, page] of Object.entries(pages)) {
   if (file !== "index.html") {
     const legacy = await readFile(path.join(output, path.dirname(file) + ".html"), "utf8");
     assert.ok(!/\{\{[A-Z_]+\}\}/.test(legacy), "舊頁面轉址模板替換不完整");
+    assert.ok(!legacy.includes('id="site-analytics"'), "舊頁面轉址不可重複分析追蹤");
     assert.ok(legacy.includes(`href="${canonical}"`), "新舊頁面 canonical 不一致");
     assert.ok(legacy.includes(`href="./${path.dirname(file)}/"`), "缺少舊頁面轉址目標");
   }
@@ -107,6 +114,10 @@ for (const [file, page] of Object.entries(pages)) {
     "新版不可再連往舊 Google 表單",
   );
 }
+assert.ok(
+  !(await readFile(path.join(output, "404.html"), "utf8")).includes('id="site-analytics"'),
+  "不存在的頁面不可分析任意網址",
+);
 assert.ok(
   !(await readFile(path.join(output, "sitemap.xml"), "utf8")).includes(".html"),
   "sitemap 不應列出舊 HTML 網址",
