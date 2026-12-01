@@ -135,7 +135,7 @@
 
 ## 附錄：已確立的技術決策
 
-- **2026-12-01 管理貼圖複雜稅**：依使用者本次指定，`quote-editor.js` 在貼圖公式報價的原價下方提供百分比／指定金額複雜稅；加收 20% 代表原價乘 1.2，先計複雜稅再扣折扣，之後乘商用及加 PayPal。`contract.js` 於管理 `quote.stickerPricing` 保存輸入並以整數分重算明細與總額，非貼圖及 Trello 不採用此欄位；舊手動報價不自動轉換，省略與清除語意、revision 及歷史保留。公開表單 `estimateCommission()`、倉庫既有費率設定及草稿第 4 版不變；GAS 第 27 版已沿用原部署發布，並補齊遠端第 26 版缺少的 2026-11-16 複雜費設定，前端待發布。詳細契約見 `docs/reference/order-api.md`，本次驗證與部署界線見 `docs/records/sticker-complexity-2026-12-01.md`。此決策不修改第 1–12 節或擴大外部操作授權。
+- **2026-12-01 管理貼圖複雜稅**：依使用者本次指定，`quote-editor.js` 在貼圖公式報價的原價下方提供百分比／指定金額複雜稅；加收 20% 代表原價乘 1.2，先計複雜稅再扣折扣，之後乘商用及加 PayPal。`contract.js` 於管理 `quote.stickerPricing` 保存輸入並以整數分重算明細與總額，非貼圖及 Trello 不採用此欄位；舊手動報價不自動轉換，省略與清除語意、revision 及歷史保留。公開表單 `estimateCommission()`、倉庫既有費率設定及草稿第 4 版不變；GAS 第 27 版已沿用原部署發布，並補齊遠端第 26 版缺少的 2026-11-16 複雜費設定。前端功能發布版本 `c9eaa103ba849da5642ee0c4d351d940ca35e424` 已通過 Pages 部署及線上版本／產物核對。詳細契約見 `docs/reference/order-api.md`，本次驗證、工作流程連結及未重測的正式管理更新界線見 `docs/records/sticker-complexity-2026-12-01.md`。此決策不修改第 1–12 節或擴大外部操作授權。
 
 - **2026-12-01 舊 GitHub Pages 入口恢復**：組織改名後，舊 `kt-productions.github.io/lanlan-pages/` 曾回傳含快取命中的 301，後續轉為 404。依使用者明確要求，保留新組織與正式自訂網域，另以舊 `kt-productions` 組織的 `kt-productions.github.io` 根站提供 HTML／JavaScript 轉址；僅移除 `/lanlan-pages` 前綴並保留 query／hash，目的 origin 固定為 `https://lanlan.kanta.works`。此為瀏覽器轉址，不宣稱伺服器 301；無 JavaScript 保留手動入口。不得建立 `kt-productions/lanlan-pages`，避免覆蓋舊倉庫轉址；舊根站不綁自訂網域、不複製作品或後端、不加入分析追蹤。來源與驗證維護於獨立根站倉庫；已完成 Pages 部署、HTTP 及實際 Chrome 轉址核對，完整結果與未驗證範圍見 `docs/records/legacy-pages-redirect-2026-12-01.md`。
 
