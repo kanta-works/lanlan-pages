@@ -59,6 +59,8 @@
 
 ## 計價來源與契約變更
 
+2026-12-01 管理貼圖報價新增可選 `details.quote.stickerPricing`，只由管理 API 保存；不加入本機草稿、送件填答或 `estimatedPrice`。因此 `content/commission.json` 的 `version` 與 `schemaVersion` 維持 4，公開預估公式不變；管理欄位、複雜稅順序及舊報價相容規則見[服務契約](order-api.md#管理金額與明細2026-09-24)。
+
 2026-11-16 更新複雜費：貼圖的 `estimatedPrice.items` 新增 0% ~ 60% 複雜費明細，小動圖改為每位 0 ~ 400 元，角色動畫維持每位 0 ~ 2,000 元。既有欄位名稱、型別及適用條件不變，維持 `schemaVersion: 4`；舊草稿不回寫。前端與後端共用計價來源，正式生效須同步部署 GAS 與網站。
 
 `estimatedPrice` 由 `src/features/commission/pricing.js` 的 `estimateCommission()` 產生，與預估欄、手機金額列及確認頁共用結果。完整費率、欄位適用條件與前端驗證限制以[表單與計價規格](commission.md)為準。

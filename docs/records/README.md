@@ -4,6 +4,7 @@
 
 ## 2026-12-01
 
+- [管理貼圖複雜稅與 GAS 第 27 版](sticker-complexity-2026-12-01.md)
 - [舊 GitHub Pages 入口恢復](legacy-pages-redirect-2026-12-01.md)
 - [GitHub 組織改名與網站相依核對](github-org-rename-2026-12-01.md)
 - [自訂網域切換與驗證](custom-domain-2026-12-01.md)

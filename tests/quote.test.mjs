@@ -16,6 +16,20 @@ const quote = (
     { label: "複雜費", amount: 150.25 },
   ],
 ) => ({ currency: "TWD", amount: 1, items });
+const stickerQuote = (overrides = {}) => ({
+  currency: "TWD",
+  amount: 1,
+  items: [{ label: "不可信的前端加總", amount: 1 }],
+  stickerPricing: {
+    baseAmount: 1000,
+    complexityType: "percent",
+    complexityValue: 20,
+    discountAmount: 100,
+    commercialMultiplier: 2,
+    paypalPercent: 5,
+    ...overrides,
+  },
+});
 function create(service = "chibi") {
   const app = backend();
   const token = app.session();
@@ -39,6 +53,180 @@ test("明細以整數分加總，支援折扣與零元，不採用客戶端總�
   assert.equal(validateQuote(quote([{ label: "贈送", amount: 0 }])).amount, 0);
   assert.equal(validateQuote({ currency: "TWD", amount: "0", items: null }, true).amount, 0);
   assert.equal(validateQuote(null), null);
+});
+
+test("貼圖複雜稅先加到原價，再折扣、商用及 PayPal，百分比與指定金額可切換", () => {
+  const percent = validateQuote(stickerQuote(), false, "stickers");
+  assert.equal(percent.amount, 2310);
+  assert.deepEqual(percent.items.map((item) => item.amount), [1000, 200, -100, 1100, 110]);
+  assert.equal(percent.stickerPricing.complexityType, "percent");
+  const fixed = validateQuote(
+    stickerQuote({ complexityType: "fixed", complexityValue: "150.25" }),
+    false,
+    "stickers",
+  );
+  assert.equal(fixed.amount, 2205.53);
+  assert.equal(fixed.stickerPricing.complexityValue, 150.25);
+  assert.deepEqual(fixed.items.map((item) => item.amount), [1000, 150.25, -100, 1050.25, 105.03]);
+  for (const result of [percent, fixed]) {
+    assert.equal(
+      result.items.reduce((sum, item) => sum + Math.round(item.amount * 100), 0),
+      Math.round(result.amount * 100),
+    );
+    assert.deepEqual(validateQuote(result, false, "stickers"), result);
+  }
+  const personal = validateQuote(
+    stickerQuote({ commercialMultiplier: "1", paypalPercent: "0", complexityValue: "0" }),
+    false,
+    "stickers",
+  );
+  assert.equal(personal.amount, 900);
+  assert.deepEqual(personal.items.map((item) => item.amount), [1000, 0, -100, 0, 0]);
+});
+
+test("貼圖百分比以整數分逐階段捨入，支援小數百分比、零元及總額上限", () => {
+  const fractional = validateQuote(
+    stickerQuote({ baseAmount: "0.05", complexityValue: "10", discountAmount: 0 }),
+    false,
+    "stickers",
+  );
+  assert.equal(fractional.items[1].amount, 0.01);
+  assert.equal(fractional.amount, 0.13);
+  const decimalPercent = validateQuote(
+    stickerQuote({
+      baseAmount: 200,
+      complexityValue: "12.25",
+      discountAmount: 0,
+      commercialMultiplier: 1,
+      paypalPercent: 0,
+    }),
+    false,
+    "stickers",
+  );
+  assert.equal(decimalPercent.amount, 224.5);
+  const zero = validateQuote(
+    stickerQuote({ baseAmount: 0, complexityValue: 0, discountAmount: 0 }),
+    false,
+    "stickers",
+  );
+  assert.equal(zero.amount, 0);
+  const maximum = validateQuote(
+    stickerQuote({
+      baseAmount: 9999999.99,
+      complexityValue: 0,
+      discountAmount: 0,
+      commercialMultiplier: 1,
+      paypalPercent: 0,
+    }),
+    false,
+    "stickers",
+  );
+  assert.equal(maximum.amount, 9999999.99);
+  const percentMaximum = validateQuote(
+    stickerQuote({
+      baseAmount: 1,
+      complexityValue: 10000,
+      discountAmount: 0,
+      commercialMultiplier: 1,
+      paypalPercent: 0,
+    }),
+    false,
+    "stickers",
+  );
+  assert.equal(percentMaximum.amount, 101);
+});
+
+test("貼圖公式拒絕不適用類型、空值、負值、超額與不合法百分比或倍數", () => {
+  for (const service of ["", "animation", "chibi"]) {
+    assert.throws(() => validateQuote(stickerQuote(), false, service), { code: "VALIDATION" });
+  }
+  assert.throws(() => validateQuote({ ...stickerQuote(), items: null }, true, "stickers"), {
+    code: "VALIDATION",
+  });
+  for (const stickerPricing of [null, [], "", 0]) {
+    assert.throws(() => validateQuote({ ...stickerQuote(), stickerPricing }, false, "stickers"), {
+      code: "VALIDATION",
+    });
+  }
+  for (const overrides of [
+    { baseAmount: "" },
+    { baseAmount: -1 },
+    { baseAmount: 0.001 },
+    { complexityType: "unknown" },
+    { complexityValue: "" },
+    { complexityValue: null },
+    { complexityValue: -1 },
+    { complexityValue: true },
+    { complexityValue: "1e2" },
+    { complexityValue: 0.001 },
+    { complexityValue: 10000.01 },
+    { complexityType: "fixed", complexityValue: -1 },
+    { complexityType: "fixed", complexityValue: 10000000 },
+    { discountAmount: "" },
+    { discountAmount: -1 },
+    { discountAmount: 1200.01 },
+    { commercialMultiplier: 0 },
+    { commercialMultiplier: 1.5 },
+    { commercialMultiplier: [1] },
+    { paypalPercent: 6 },
+    { paypalPercent: [5] },
+    { baseAmount: 9999999.99, complexityValue: 10000 },
+    { baseAmount: 9999999.99, complexityValue: 0, discountAmount: 0 },
+    {
+      baseAmount: 9999999.99,
+      complexityValue: 0,
+      discountAmount: 0,
+      commercialMultiplier: 1,
+      paypalPercent: 5,
+    },
+  ]) {
+    assert.throws(
+      () => validateQuote(stickerQuote(overrides), false, "stickers"),
+      { code: "VALIDATION" },
+      JSON.stringify(overrides),
+    );
+  }
+});
+
+test("貼圖公式由後端重算並保留輸入，拖曳與舊頁保留，轉回明細及清除均留下歷史", () => {
+  const { app, token, order } = create("stickers");
+  const notices = app.calls.length;
+  const saved = app.invoke("admin.update", { ...order, quote: stickerQuote() }, token).data;
+  assert.equal(saved.details.quote.amount, 2310);
+  assert.deepEqual(saved.details.quote.stickerPricing, stickerQuote().stickerPricing);
+  assert.deepEqual(
+    app.invoke("admin.list", {}, token).data.orders[0].details.quote,
+    saved.details.quote,
+  );
+  assert.deepEqual(saved.details.estimatedPrice, order.details.estimatedPrice);
+  const moved = app.invoke("admin.update", statusUpdate(saved, "drafting"), token).data;
+  const oldPage = app.invoke("admin.update", { ...moved, adminNote: "補充製作備註" }, token).data;
+  assert.deepEqual(oldPage.details.quote, saved.details.quote);
+  const fixed = app.invoke(
+    "admin.update",
+    { ...oldPage, quote: stickerQuote({ complexityType: "fixed", complexityValue: 300 }) },
+    token,
+  ).data;
+  assert.equal(fixed.details.quote.amount, 2520);
+  assert.equal(fixed.history.at(-1).before.details.quote.stickerPricing.complexityType, "percent");
+  const manual = app.invoke(
+    "admin.update",
+    { ...fixed, quote: quote(fixed.details.quote.items) },
+    token,
+  ).data;
+  assert.equal(manual.details.quote.amount, 2520);
+  assert.equal(manual.details.quote.stickerPricing, undefined);
+  const cleared = app.invoke("admin.update", { ...manual, quote: null }, token).data;
+  assert.equal(cleared.details.quote, null);
+  assert.equal(cleared.history.at(-1).before.details.quote.amount, 2520);
+  assert.equal(JSON.stringify(app.invoke("progress.list")).includes("stickerPricing"), false);
+  assert.equal(app.calls.length, notices);
+  assert.equal(app.rows[0].length, 32);
+  const other = create("chibi");
+  assert.equal(
+    other.app.invoke("admin.update", { ...other.order, quote: stickerQuote() }, other.token).error.code,
+    "VALIDATION",
+  );
 });
 
 test("拒絕空值、非金額、小數過多、負總額及過大明細，歷史單拒絕明細", () => {

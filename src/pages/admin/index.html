@@ -167,6 +167,93 @@
               <p id="edit-quote-hint" class="field-hint"></p>
               <fieldset id="edit-quote-controls" hidden disabled>
                 <legend>金額編輯</legend>
+                <label id="edit-quote-mode-label" hidden
+                  >計價方式
+                  <select name="quoteMode">
+                    <option value="formula">貼圖公式</option>
+                    <option value="manual">自訂明細</option>
+                  </select>
+                </label>
+                <fieldset id="edit-sticker-pricing" hidden disabled>
+                  <legend>貼圖報價</legend>
+                  <label
+                    >原價（NT$）
+                    <input
+                      name="quoteBaseAmount"
+                      type="number"
+                      inputmode="decimal"
+                      min="0"
+                      max="9999999.99"
+                      step="0.01"
+                      required
+                    />
+                  </label>
+                  <div class="edit-grid">
+                    <label
+                      >複雜稅收費方式
+                      <select name="quoteComplexityType">
+                        <option value="percent">按百分比</option>
+                        <option value="fixed">固定金額</option>
+                      </select>
+                    </label>
+                    <label id="edit-complexity-percent-field"
+                      >複雜稅（%）
+                      <input
+                        name="quoteComplexityPercent"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        step="0.01"
+                        aria-describedby="edit-complexity-hint"
+                        required
+                      />
+                    </label>
+                    <label id="edit-complexity-amount-field" hidden
+                      >複雜稅（NT$）
+                      <input
+                        name="quoteComplexityAmount"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        step="0.01"
+                        aria-describedby="edit-complexity-hint"
+                        required
+                        disabled
+                      />
+                    </label>
+                  </div>
+                  <p id="edit-complexity-hint" class="field-hint"></p>
+                  <label
+                    >折扣（NT$，填正數）
+                    <input
+                      name="quoteDiscountAmount"
+                      type="number"
+                      inputmode="decimal"
+                      min="0"
+                      max="9999999.99"
+                      step="0.01"
+                      required
+                    />
+                  </label>
+                  <div class="edit-grid">
+                    <label
+                      >商用倍數
+                      <select name="quoteCommercialMultiplier">
+                        <option value="1">一般用途（×1）</option>
+                        <option value="2">商業用途（×2）</option>
+                      </select>
+                    </label>
+                    <label
+                      >PayPal 手續費
+                      <select name="quotePaypalPercent">
+                        <option value="0">不加收（×1）</option>
+                        <option value="5">加收 5%（×1.05）</option>
+                      </select>
+                    </label>
+                  </div>
+                  <p id="edit-sticker-formula" class="field-hint"></p>
+                  <ul id="edit-sticker-quote-items" class="estimate-items"></ul>
+                </fieldset>
                 <label id="edit-quote-amount-label"
                   >總金額（NT$）
                   <input

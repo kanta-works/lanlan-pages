@@ -328,7 +328,7 @@ export function validateUpdate(input, current, config) {
   // 附件只能由上傳流程建立；管理欄位更新保留伺服器既有附件，拒絕客戶端換入其他 Drive ID。
   if (currentDetails.attachments) details.attachments = currentDetails.attachments;
   // 管理報價與系統預估分開；拖曳及舊管理頁未傳 quote 時保留已儲存金額。
-  if (input.quote !== undefined) details.quote = validateQuote(input.quote, imported);
+  if (input.quote !== undefined) details.quote = validateQuote(input.quote, imported, details.service);
   else if (Object.hasOwn(currentDetails, "quote")) details.quote = currentDetails.quote;
   // 收款與日期只接受管理欄位；舊頁、拖曳及偽造的表單 details 都不能清掉原值。
   if (input.revenue !== undefined) details.revenue = validateRevenue(input.revenue, details.quote);
@@ -356,6 +356,7 @@ export function validateUpdate(input, current, config) {
 
 export const QUOTE_MAX_AMOUNT = 9999999.99;
 export const QUOTE_MAX_ITEMS = 50;
+export const QUOTE_MAX_PERCENT = 10000;
 
 /** 使用台灣日曆日期，避免 UTC 的月底／跨年偏移；空值表示待補，不猜測日期。 */
 export function revenueDate(value, label = "日期") {
@@ -416,13 +417,88 @@ export function quoteCents(value, label = "金額", allowNegative = false) {
   return Math.round(amount * 100);
 }
 
+/** 管理貼圖報價先對原價加複雜稅，再折扣、商用及 PayPal；與表單範圍預估分開保存。 */
+function stickerQuote(input) {
+  requireValue(
+    input && typeof input === "object" && !Array.isArray(input),
+    "貼圖計價格式不正確。",
+  );
+  const base = quoteCents(input.baseAmount, "貼圖原價");
+  const discount = quoteCents(input.discountAmount, "折扣");
+  requireValue(["percent", "fixed"].includes(input.complexityType), "請選擇複雜稅計算方式。");
+  const percentage = input.complexityType === "percent";
+  const complexityValue = percentage
+    ? quotePercent(input.complexityValue)
+    : quoteCents(input.complexityValue, "複雜稅") / 100;
+  requireValue(
+    ["number", "string"].includes(typeof input.commercialMultiplier) &&
+      ["1", "2"].includes(String(input.commercialMultiplier)),
+    "商用倍數須為 1 或 2。",
+  );
+  requireValue(
+    ["number", "string"].includes(typeof input.paypalPercent) &&
+      ["0", "5"].includes(String(input.paypalPercent)),
+    "PayPal 手續費須為 0% 或 5%。",
+  );
+  const commercialMultiplier = Number(input.commercialMultiplier);
+  const paypalPercent = Number(input.paypalPercent);
+  // 百分比先轉為百分之一單位；乘積仍在安全整數內，各加價階段才捨入至整數分。
+  const complexity = percentage
+    ? Math.round((base * Math.round(complexityValue * 100)) / 10000)
+    : Math.round(complexityValue * 100);
+  requireValue(complexity <= Math.round(QUOTE_MAX_AMOUNT * 100), "複雜稅不可超過 9,999,999.99 元。");
+  const discounted = base + complexity - discount;
+  requireValue(discounted >= 0, "折扣不可超過原價加複雜稅。");
+  const commercial = discounted * (commercialMultiplier - 1);
+  const subtotal = discounted + commercial;
+  const paypal = Math.round((subtotal * paypalPercent) / 100);
+  const cents = subtotal + paypal;
+  requireValue(cents <= Math.round(QUOTE_MAX_AMOUNT * 100), "訂單總金額不可超過 9,999,999.99 元。");
+  return {
+    currency: "TWD",
+    amount: cents / 100,
+    items: [
+      { label: "貼圖原價", amount: base / 100 },
+      {
+        label: percentage ? `複雜稅（原價 +${complexityValue}%）` : "複雜稅（指定金額）",
+        amount: complexity / 100,
+      },
+      { label: "折扣", amount: -discount / 100 || 0 },
+      { label: `商用加價（×${commercialMultiplier}）`, amount: commercial / 100 },
+      { label: `PayPal 手續費（${paypalPercent}%）`, amount: paypal / 100 },
+    ],
+    stickerPricing: {
+      baseAmount: base / 100,
+      complexityType: input.complexityType,
+      complexityValue,
+      discountAmount: discount / 100,
+      commercialMultiplier,
+      paypalPercent,
+    },
+  };
+}
+
+function quotePercent(value) {
+  requireValue(
+    (typeof value === "string" || typeof value === "number") &&
+      /^\d+(?:\.\d{1,2})?$/.test(String(value)) &&
+      Number(value) <= QUOTE_MAX_PERCENT,
+    `複雜稅百分比須介於 0 與 ${QUOTE_MAX_PERCENT}，最多兩位小數。`,
+  );
+  return Number(value);
+}
+
 /** 只有已驗證的管理更新可寫入；收件及公開投影不採用這份資料。 */
-export function validateQuote(input, imported = false) {
+export function validateQuote(input, imported = false, service = "") {
   if (input === null) return null;
   requireValue(
     input && typeof input === "object" && !Array.isArray(input) && input.currency === "TWD",
     "訂單金額格式不正確，幣別須為新台幣。",
   );
+  if (input.stickerPricing !== undefined) {
+    requireValue(!imported && service === "stickers", "貼圖公式僅適用本站貼圖包訂單。");
+    return stickerQuote(input.stickerPricing);
+  }
   if (imported) {
     requireValue(input.items === null, "Trello 歷史訂單只提供總金額，不提供明細。");
     return { currency: "TWD", amount: quoteCents(input.amount, "訂單總金額") / 100, items: null };

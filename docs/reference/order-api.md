@@ -113,6 +113,21 @@ Script Properties 的 `REFERENCE_UPLOAD_<requestId>` 保存內容雜湊、聯絡
 
 明細限 1–50 項，名稱為 1–120 字元；金額最多兩位小數，單項允許負數折扣，絕對值及總額上限為 NT$ 9,999,999.99，總額不可為負。空白與零元分開處理。一般訂單仍保留系統 `estimatedPrice`，預估範圍不得直接當成確定報價；修改需求後，手動金額保留供管理員另行確認。報價更新、清除與其他變更沿用相同 revision、鎖定、歷史快照及權限檢查，沒有新通知或資料批次改寫。
 
+2026-12-01 貼圖管理報價新增可選 `quote.stickerPricing`，僅接受非 Trello 的 `stickers` 訂單。使用公式時可送 `{ currency: "TWD", stickerPricing: { ... } }`；伺服器依下表驗證並重算 `items` 與 `amount`，不採用請求自行提供的明細或總額。保存結果為 `{ currency, amount, items, stickerPricing }`，再次開啟編輯器可還原計價方式與輸入值。
+
+| `stickerPricing` 欄位 | 型別與用途 |
+| --- | --- |
+| `baseAmount` | 非負金額，貼圖原價。 |
+| `complexityType` | `"percent"` 加收百分比，或 `"fixed"` 指定加收金額。 |
+| `complexityValue` | 非負數；百分比模式允許 0–10,000，`20` 代表加收 20%，固定模式以元為單位並沿用金額上限。此百分比上限是輸入驗證界線，不是公開預估費率。 |
+| `discountAmount` | 非負金額，由公式扣除，與自訂明細使用負數折扣的方式不同。 |
+| `commercialMultiplier` | 一般用途 `1`、商用 `2`。 |
+| `paypalPercent` | 轉帳 `0`、PayPal `5`。 |
+
+數值欄位接受數字或欄位字串，保存時正規化為數字；金額及複雜稅百分比最多兩位小數，不接受空白、負數、指數表示或非有限數值。公式先將原價加上複雜稅、扣折扣，再乘商用倍數，最後加 PayPal；百分比 `20` 等於原價乘 `1.2`。各階段以整數分計算，百分比加價四捨五入至分；折扣後小計不可為負，複雜稅金額與總額仍受既有金額上限限制。完整例子見[管理貼圖報價](commission.md#管理貼圖報價2026-12-01)。
+
+未帶 `stickerPricing` 的舊手動明細仍按原契約加總，不自動轉成新公式；整份 `quote` 省略與 `null` 的保留／清除語意不變。公開表單預估與第 4 版草稿不採用此欄位。部署須先更新 GAS 共用契約，再發布前端，避免舊後端將新公式當成普通明細處理。
+
 通知狀態為 `pending`、`sending`、`sent`、`failed`、`unknown`；歷史匯入為 `not_required`，前後端均禁止發送收件通知。先存訂單再傳送，失敗不回滾。傳送中兩分鐘內不允許重試，逾時可人工重試；已通知不重傳。通知不更改業務版本，完成時重新讀取再寫狀態，避免覆蓋同期的管理修改。
 
 `TELEGRAM_NOTIFY_USER_IDS` 支援 1–20 位正整數使用者 ID，去重後逐位傳送；未設定時相容舊 `TELEGRAM_CHAT_ID`。第 30 欄 `notificationRecipientsJson` 保存第一次通知的固定名單，每位含 `id`、`status`、`attempts`、`at`、`error`。逐位保存成功結果，重試不再傳給已送達者；後續名單設定只影響新單。舊版已標記 `sent` 的單不補發。每輪仍更新 `notificationAttempts`，以該輪識別防止過期回應覆寫較新的重試；每位開始與完成時更新 `notificationAt`。

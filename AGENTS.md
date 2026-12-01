@@ -135,6 +135,8 @@
 
 ## 附錄：已確立的技術決策
 
+- **2026-12-01 管理貼圖複雜稅**：依使用者本次指定，`quote-editor.js` 在貼圖公式報價的原價下方提供百分比／指定金額複雜稅；加收 20% 代表原價乘 1.2，先計複雜稅再扣折扣，之後乘商用及加 PayPal。`contract.js` 於管理 `quote.stickerPricing` 保存輸入並以整數分重算明細與總額，非貼圖及 Trello 不採用此欄位；舊手動報價不自動轉換，省略與清除語意、revision 及歷史保留。公開表單 `estimateCommission()`、倉庫既有費率設定及草稿第 4 版不變；GAS 第 27 版已沿用原部署發布，並補齊遠端第 26 版缺少的 2026-11-16 複雜費設定，前端待發布。詳細契約見 `docs/reference/order-api.md`，本次驗證與部署界線見 `docs/records/sticker-complexity-2026-12-01.md`。此決策不修改第 1–12 節或擴大外部操作授權。
+
 - **2026-12-01 舊 GitHub Pages 入口恢復**：組織改名後，舊 `kt-productions.github.io/lanlan-pages/` 曾回傳含快取命中的 301，後續轉為 404。依使用者明確要求，保留新組織與正式自訂網域，另以舊 `kt-productions` 組織的 `kt-productions.github.io` 根站提供 HTML／JavaScript 轉址；僅移除 `/lanlan-pages` 前綴並保留 query／hash，目的 origin 固定為 `https://lanlan.kanta.works`。此為瀏覽器轉址，不宣稱伺服器 301；無 JavaScript 保留手動入口。不得建立 `kt-productions/lanlan-pages`，避免覆蓋舊倉庫轉址；舊根站不綁自訂網域、不複製作品或後端、不加入分析追蹤。來源與驗證維護於獨立根站倉庫；已完成 Pages 部署、HTTP 及實際 Chrome 轉址核對，完整結果與未驗證範圍見 `docs/records/legacy-pages-redirect-2026-12-01.md`。
 
 - **2026-12-01 GA4 公開頁流量統計**：依使用者明確要求掛載 GA，`content/site.json` 保存公開評估設定，`scripts/lib/analytics.mjs` 與 `src/templates/analytics.html` 只為首頁、委託表單及進度頁注入官方 `gtag.js` 初始化。執行時限定正式 HTTPS 網域 `lanlan.kanta.works` 與三個公開目錄；管理頁、收益檢視、轉址頁、404 及本機預覽不追蹤。頁面網址移除 query／fragment，來源網址只保留 HTTP(S) origin，分析 Cookie 限於本站 hostname；加強型評估、Google signals 與廣告個人化關閉，不傳送表單、訂單、附件或登入資料。此為第 9 節分析追蹤限制的明確需求更新，不改變草稿及私人資料保存界線；設定與驗證方式見 `docs/development/setup.md`，正式發布及資料接收狀態另行核對。
