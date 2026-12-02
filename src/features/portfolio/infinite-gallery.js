@@ -18,10 +18,12 @@ export function setupInfiniteGallery(grid, cards, motion) {
   }
 
   function stopAnimation(lane) {
+    clearTimeout(lane.recycleTimer);
+    lane.recycleTimer = 0;
     if (!lane.animation) return;
     // 直接讀動畫時間保存位置，不讀 computed transform，避免拖曳開始時強迫重算樣式。
     const elapsed = Math.min(Number(lane.animation.currentTime) || 0, lane.duration);
-    lane.offset += elapsed * speed;
+    lane.offset = elapsed * speed;
     lane.animation.cancel();
     lane.animation = null;
     draw(lane);
@@ -30,21 +32,45 @@ export function setupInfiniteGallery(grid, cards, motion) {
   function startAnimation(lane) {
     if (!lane.scrollable || lane.animation) return;
     advance(lane, 0);
-    lane.duration = (lane.stride - lane.offset) / speed;
-    // 平常交給瀏覽器處理 transform；只有跨過一張卡片時才回收 DOM。
+    // 終點留在多張卡片之後；回收工作晚到時，合成器仍能繼續位移。
+    // 預留視窗內所需卡片，不把動畫延伸到軌道右側會出現空白的位置。
+    const bufferedCards = Math.max(1, lane.track.children.length - Math.ceil(lane.width / lane.stride));
+    const distance = bufferedCards * lane.stride;
+    lane.duration = distance / speed;
     const animation = lane.track.animate([
-      { transform: `translate3d(${-lane.offset}px, 0, 0)` },
-      { transform: `translate3d(${-lane.stride}px, 0, 0)` },
+      { transform: "translate3d(0, 0, 0)" },
+      { transform: `translate3d(${-distance}px, 0, 0)` },
     ], { duration: lane.duration, easing: "linear", fill: "forwards" });
     lane.animation = animation;
+    animation.startTime = document.timeline.currentTime - lane.offset / speed;
     animation.onfinish = () => {
-      if (lane.animation !== animation) return;
-      lane.offset = lane.stride;
-      animation.cancel();
-      lane.animation = null;
-      advance(lane, 0);
-      if (canRun()) startAnimation(lane);
+      // 極長主執行緒阻塞或作品較少時的後備，平常由跨卡計時器提早回收。
+      if (lane.animation === animation) recycle(lane);
     };
+    scheduleRecycle(lane);
+  }
+
+  function scheduleRecycle(lane) {
+    clearTimeout(lane.recycleTimer);
+    const position = (Number(lane.animation.currentTime) || 0) * speed;
+    const remaining = lane.stride - position % lane.stride;
+    lane.recycleTimer = setTimeout(() => recycle(lane), Math.max(16, remaining / speed));
+  }
+
+  function recycle(lane) {
+    if (!lane.animation) return;
+    if (!canRun()) {
+      sync();
+      return;
+    }
+    const position = Math.min(Number(lane.animation.currentTime) || 0, lane.duration) * speed;
+    if (position >= lane.stride) {
+      lane.offset = position;
+      advance(lane, 0);
+      // 同一條動畫只平移時間原點，與 DOM 回收的距離相抵，不在每張接點停播／重建。
+      lane.animation.startTime += (position - lane.offset) / speed;
+    }
+    scheduleRecycle(lane);
   }
 
   function advance(lane, distance) {
@@ -114,8 +140,9 @@ export function setupInfiniteGallery(grid, cards, motion) {
       if (!card) continue;
       const oldStride = lane.stride;
       lane.stride = card.getBoundingClientRect().width + parseFloat(getComputedStyle(lane.track).gap);
+      lane.width = lane.viewport.clientWidth;
       // 保留一張緩衝卡片，作品不足時維持靜態，避免循環右側出現缺口。
-      lane.scrollable = (lane.track.children.length - 1) * lane.stride >= lane.viewport.clientWidth;
+      lane.scrollable = (lane.track.children.length - 1) * lane.stride >= lane.width;
       lane.viewport.classList.toggle("is-static", !lane.scrollable);
       if (lane.scrollable) lane.viewport.scrollLeft = 0;
       lane.offset = lane.scrollable && oldStride ? lane.offset / oldStride * lane.stride : 0;
@@ -134,7 +161,7 @@ export function setupInfiniteGallery(grid, cards, motion) {
       track.className = "gallery-track";
       viewport.append(track);
       grid.append(viewport);
-      lanes.push({ viewport, track, stride: 0, offset: 0, scrollable: false, animation: null });
+      lanes.push({ viewport, track, stride: 0, width: 0, offset: 0, scrollable: false, animation: null, recycleTimer: 0 });
     }
     cards.forEach((card, index) => lanes[index % lanes.length].track.append(card));
     measure();
