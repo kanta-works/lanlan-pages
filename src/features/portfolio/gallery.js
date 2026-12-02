@@ -1,12 +1,20 @@
-// 保留建置時的完整作品清單；只有 JavaScript 成功初始化後才套用分批顯示。
-export function setupGallery(works, onChange) {
+import { setupInfiniteGallery } from "./infinite-gallery.js";
+
+// 保留建置時的完整作品清單；只有 JavaScript 成功初始化後才套用分類與循環。
+export function setupGallery(works, motion) {
+  const onChange = motion.sync;
   const cards = [...document.querySelectorAll(".artwork")];
   const filters = [...document.querySelectorAll("[data-filter]")];
   const more = document.querySelector("#load-more");
   const count = document.querySelector("#gallery-count");
   const grid = document.querySelector("#art-grid");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const batchSize = () => (activeFilter === "chibi" ? 8 : 6);
+  const batchSize = () => 6;
+  const infinite = setupInfiniteGallery(
+    grid,
+    cards.filter((card) => card.dataset.category === "chibi"),
+    motion,
+  );
   const animations = new Set();
   let activeFilter = "chibi";
   let visibleLimit = batchSize();
@@ -52,7 +60,7 @@ export function setupGallery(works, onChange) {
     grid.style.removeProperty("height");
     if (!reducedMotion.matches && grid.animate) {
       const newHeight = grid.getBoundingClientRect().height;
-      const enteringCards = cards.filter(
+      const enteringCards = activeFilter === "chibi" ? [] : cards.filter(
         (card) => !card.hidden && (replace || !previousCards.has(card)),
       );
       const pending = [];
@@ -96,10 +104,21 @@ export function setupGallery(works, onChange) {
     const oldLimit = visibleLimit - batchSize();
     grid.dataset.filter = activeFilter;
     filteredWorks = works.filter((work) => work.category === activeFilter);
-    const visibleIds = new Set(filteredWorks.slice(0, visibleLimit).map((work) => work.id));
+    const isInfinite = activeFilter === "chibi";
+    const visibleIds = new Set(
+      (isInfinite ? filteredWorks : filteredWorks.slice(0, visibleLimit)).map((work) => work.id),
+    );
+    if (!isInfinite) {
+      infinite.unmount();
+      // 循環會重排 DOM；一般分類仍依建置清單的既定排序呈現。
+      grid.append(...cards);
+    }
     for (const card of cards) card.hidden = !visibleIds.has(card.dataset.id);
-    more.hidden = filteredWorks.length <= visibleLimit;
-    count.textContent = `已顯示 ${Math.min(visibleLimit, filteredWorks.length)} / ${filteredWorks.length} 件作品`;
+    if (isInfinite) infinite.mount();
+    more.hidden = isInfinite || filteredWorks.length <= visibleLimit;
+    count.textContent = isInfinite
+      ? `${filteredWorks.length} 件小動圖・循環展出`
+      : `已顯示 ${Math.min(visibleLimit, filteredWorks.length)} / ${filteredWorks.length} 件作品`;
     onChange();
     if (focusNew) {
       const card = cards.find((item) => item.dataset.id === filteredWorks[oldLimit]?.id);
@@ -127,5 +146,5 @@ export function setupGallery(works, onChange) {
   applyFilter();
 
   document.querySelector(".filters").hidden = false;
-  return { getWorks: () => filteredWorks };
+  return { getWorks: () => filteredWorks, syncMotion: infinite.sync };
 }

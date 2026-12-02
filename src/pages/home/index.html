@@ -93,12 +93,12 @@
           </div>
         </div>
       </section>
-      <section class="portfolio wrap" id="works" aria-labelledby="works-title">
-        <div class="section-heading">
+      <section class="portfolio" id="works" aria-labelledby="works-title">
+        <div class="section-heading wrap">
           <h2 id="works-title" class="accent-heading">作品放映室。</h2>
           <p>歡迎走走逛逛，<br />感謝各位委託人的捧場 óωò</p>
         </div>
-        <div class="gallery-toolbar">
+        <div class="gallery-toolbar wrap">
           <div class="filters" hidden role="group" aria-label="作品分類">
             <button data-filter="animation" aria-pressed="false">
               角色動畫 <span>{{COUNT_ANIMATION}}</span>
@@ -120,9 +120,9 @@
             <svg class="icon" aria-hidden="true"><use href="#pause" /></svg><span>暫停動畫</span>
           </button>
         </div>
-        <p id="playback-status" class="playback-status" role="status" hidden></p>
-        <div class="art-grid" id="art-grid">{{WORKS}}</div>
-        <div class="gallery-footer">
+        <p id="playback-status" class="playback-status wrap" role="status" hidden></p>
+        <div class="art-grid wrap" id="art-grid">{{WORKS}}</div>
+        <div class="gallery-footer wrap">
           <button class="button button-outline" id="load-more" hidden>
             看更多作品
             <svg class="icon" aria-hidden="true">
@@ -132,7 +132,7 @@
           <p id="gallery-count" role="status" aria-live="polite"></p>
         </div>
         <noscript
-          ><p class="fallback-note">
+          ><p class="fallback-note wrap">
             點選作品即可開啟原始影片或圖片。啟用 JavaScript 可使用自動播放、分類與放大檢視。
           </p></noscript
         >

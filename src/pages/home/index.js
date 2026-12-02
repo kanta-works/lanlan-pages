@@ -6,9 +6,20 @@ import { setupLightbox } from "../../features/portfolio/lightbox.js";
 const { works } = JSON.parse(document.querySelector("#portfolio-data").textContent);
 const dialog = document.querySelector("#lightbox");
 let lightbox;
-const motion = setupPlayback({
+let gallery;
+const playback = setupPlayback({
   isModalOpen: () => dialog.open,
-  onMotionChange: () => lightbox?.syncMotion(),
+  onMotionChange: () => {
+    lightbox?.syncMotion();
+    gallery?.syncMotion();
+  },
 });
-const gallery = setupGallery(works, motion.sync);
+const motion = {
+  ...playback,
+  sync() {
+    playback.sync();
+    gallery?.syncMotion();
+  },
+};
+gallery = setupGallery(works, motion);
 lightbox = setupLightbox(gallery.getWorks, motion);

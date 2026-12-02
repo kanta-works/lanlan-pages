@@ -234,12 +234,51 @@ body.modal-open {
   text-align: center;
   pointer-events: none;
 }
-@media (min-width: 761px) {
-  #art-grid[data-filter="chibi"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+/* 三列維持固定卡片高度；每列回收離開左側的原卡片，右側持續接續。 */
+#art-grid.is-infinite {
+  --gallery-card-size: clamp(148px, 19vw, 248px);
+  --gallery-gap: clamp(16px, 2vw, 24px);
+  width: 100%;
+  margin-inline: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gallery-gap);
 }
-
+.gallery-lane {
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px 0;
+  margin: -8px 0;
+  touch-action: pan-y;
+}
+.gallery-track {
+  display: flex;
+  gap: var(--gallery-gap);
+}
+.gallery-track .artwork {
+  flex: 0 0 var(--gallery-card-size);
+}
+.gallery-track .art-link {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.gallery-track .art-caption {
+  display: none;
+}
+.gallery-track .art-link:focus-visible {
+  outline-offset: -3px;
+}
+.is-dragging .art-link {
+  cursor: grabbing;
+}
+.gallery-lane.is-static {
+  overflow-x: auto;
+  touch-action: auto;
+  scrollbar-color: var(--line) var(--paper);
+}
+.gallery-lane.is-static .art-link {
+  touch-action: auto;
+}
 .gallery-footer {
   text-align: center;
   border-top: 1px solid var(--line);
