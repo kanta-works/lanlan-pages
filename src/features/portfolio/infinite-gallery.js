@@ -4,13 +4,47 @@ export function setupInfiniteGallery(grid, cards, motion) {
   const supportsVisibility = "IntersectionObserver" in window;
   const dialog = document.querySelector("#lightbox");
   const lanes = [];
+  const speed = 0.018;
+  const supportsAnimation = typeof grid.animate === "function";
   let frame = 0;
   let previousTime = 0;
+  let dragFrame = 0;
+  let dragDistance = 0;
   let inView = false;
   let pointerStart = null;
 
   function draw(lane) {
     lane.track.style.transform = `translate3d(${-lane.offset}px, 0, 0)`;
+  }
+
+  function stopAnimation(lane) {
+    if (!lane.animation) return;
+    // 直接讀動畫時間保存位置，不讀 computed transform，避免拖曳開始時強迫重算樣式。
+    const elapsed = Math.min(Number(lane.animation.currentTime) || 0, lane.duration);
+    lane.offset += elapsed * speed;
+    lane.animation.cancel();
+    lane.animation = null;
+    draw(lane);
+  }
+
+  function startAnimation(lane) {
+    if (!lane.scrollable || lane.animation) return;
+    advance(lane, 0);
+    lane.duration = (lane.stride - lane.offset) / speed;
+    // 平常交給瀏覽器處理 transform；只有跨過一張卡片時才回收 DOM。
+    const animation = lane.track.animate([
+      { transform: `translate3d(${-lane.offset}px, 0, 0)` },
+      { transform: `translate3d(${-lane.stride}px, 0, 0)` },
+    ], { duration: lane.duration, easing: "linear", fill: "forwards" });
+    lane.animation = animation;
+    animation.onfinish = () => {
+      if (lane.animation !== animation) return;
+      lane.offset = lane.stride;
+      animation.cancel();
+      lane.animation = null;
+      advance(lane, 0);
+      if (canRun()) startAnimation(lane);
+    };
   }
 
   function advance(lane, distance) {
@@ -46,13 +80,21 @@ export function setupInfiniteGallery(grid, cards, motion) {
     frame = 0;
     if (!canRun()) return;
     // 每秒 18px；回到分頁時不補跑離開期間的距離。
-    const distance = previousTime ? Math.min(time - previousTime, 64) * 0.018 : 0;
+    const distance = previousTime ? Math.min(time - previousTime, 64) * speed : 0;
     previousTime = time;
     for (const lane of lanes) advance(lane, distance);
     frame = requestAnimationFrame(tick);
   }
 
   function sync() {
+    if (supportsAnimation) {
+      const running = canRun();
+      for (const lane of lanes) {
+        if (running) startAnimation(lane);
+        else stopAnimation(lane);
+      }
+      return;
+    }
     if (canRun()) {
       if (!frame) {
         previousTime = 0;
@@ -66,6 +108,7 @@ export function setupInfiniteGallery(grid, cards, motion) {
   }
 
   function measure() {
+    for (const lane of lanes) stopAnimation(lane);
     for (const lane of lanes) {
       const card = lane.track.firstElementChild;
       if (!card) continue;
@@ -91,7 +134,7 @@ export function setupInfiniteGallery(grid, cards, motion) {
       track.className = "gallery-track";
       viewport.append(track);
       grid.append(viewport);
-      lanes.push({ viewport, track, stride: 0, offset: 0, scrollable: false });
+      lanes.push({ viewport, track, stride: 0, offset: 0, scrollable: false, animation: null });
     }
     cards.forEach((card, index) => lanes[index % lanes.length].track.append(card));
     measure();
@@ -99,6 +142,10 @@ export function setupInfiniteGallery(grid, cards, motion) {
 
   function unmount() {
     if (!lanes.length) return;
+    cancelAnimationFrame(dragFrame);
+    dragFrame = 0;
+    dragDistance = 0;
+    for (const lane of lanes) stopAnimation(lane);
     for (const card of cards) grid.append(card);
     for (const lane of lanes) lane.viewport.remove();
     lanes.length = 0;
@@ -108,6 +155,13 @@ export function setupInfiniteGallery(grid, cards, motion) {
   }
 
   let suppressClick = false;
+  function flushDrag() {
+    cancelAnimationFrame(dragFrame);
+    dragFrame = 0;
+    const distance = dragDistance;
+    dragDistance = 0;
+    if (distance) for (const lane of lanes) advance(lane, distance);
+  }
   grid.addEventListener("pointerdown", (event) => {
     if (!lanes.length || !event.isPrimary || event.button !== 0 || event.target.closest(".is-static")) return;
     suppressClick = false;
@@ -127,11 +181,14 @@ export function setupInfiniteGallery(grid, cards, motion) {
       if (grid.contains(document.activeElement)) document.activeElement.blur();
     }
     event.preventDefault();
-    for (const lane of lanes) advance(lane, pointerStart.lastX - event.clientX);
+    // 高頻觸控／滑鼠事件累積距離，每個畫面最多更新一次三列與循環順序。
+    dragDistance += pointerStart.lastX - event.clientX;
+    if (!dragFrame) dragFrame = requestAnimationFrame(flushDrag);
     pointerStart.lastX = event.clientX;
   });
   function endDrag(event) {
     if (!pointerStart || event.pointerId !== pointerStart.id) return;
+    flushDrag();
     suppressClick = pointerStart.dragging;
     pointerStart = null;
     grid.classList.remove("is-dragging");
@@ -163,6 +220,7 @@ export function setupInfiniteGallery(grid, cards, motion) {
     if (!card) return;
     const lane = lanes.find((item) => item.track.contains(card));
     if (!lane || !lane.scrollable || pointerStart) return;
+    sync();
     // Tab 可走訪所有原卡片；將焦點卡片完整帶入畫面，不複製可聚焦節點。
     lane.viewport.scrollLeft = 0;
     const index = [...lane.track.children].indexOf(card);

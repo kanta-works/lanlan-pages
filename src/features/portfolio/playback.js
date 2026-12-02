@@ -5,11 +5,13 @@ export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
   const playbackStatus = document.querySelector("#playback-status");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const connection = navigator.connection;
+  const supportsVisibility = "IntersectionObserver" in window;
   const inView = new WeakSet();
   const pendingPlayback = new WeakSet();
   const blockedPlayback = new Set();
   let animationsEnabled = !reducedMotion.matches && !connection?.saveData;
   let motionWasChosen = false;
+  let controlsState = "";
 
   function isNearViewport(video, margin = 0) {
     if (video.closest("[hidden]")) return false;
@@ -36,47 +38,47 @@ export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
     );
   }
 
-  function wantsBackgroundPlayback(video) {
+  function wantsBackgroundPlayback(video, checkPosition = true) {
     return (
       animationsEnabled &&
       !document.hidden &&
       !isModalOpen() &&
       inView.has(video) &&
-      isNearViewport(video)
+      (checkPosition ? isNearViewport(video) : !video.closest("[hidden]"))
     );
   }
-  function updateMotionControls() {
+  function updateMotionControls(checkPosition = true) {
+    const blocked = [...blockedPlayback].some((video) =>
+      wantsBackgroundPlayback(video, checkPosition),
+    );
+    const nextState = `${animationsEnabled}:${blocked}`;
+    if (controlsState === nextState) return;
+    controlsState = nextState;
+    const label = blocked ? "啟動所有動畫" : animationsEnabled ? "暫停所有動畫" : "播放所有動畫";
+    const text = animationsEnabled && !blocked ? "暫停動畫" : "播放動畫";
+    const icon = animationsEnabled && !blocked ? "#pause" : "#play";
     for (const button of motionButtons) {
       button.hidden = false;
       button.setAttribute("aria-pressed", String(!animationsEnabled));
-      button.setAttribute("aria-label", animationsEnabled ? "暫停所有動畫" : "播放所有動畫");
-      button.querySelector("span").textContent = animationsEnabled ? "暫停動畫" : "播放動畫";
-      button.querySelector("use").setAttribute("href", animationsEnabled ? "#pause" : "#play");
+      button.setAttribute("aria-label", label);
+      button.querySelector("span").textContent = text;
+      button.querySelector("use").setAttribute("href", icon);
     }
-    const blocked = [...blockedPlayback].some(wantsBackgroundPlayback);
     playbackStatus.hidden = !blocked;
     playbackStatus.textContent = blocked
       ? "瀏覽器暫時限制自動播放。請點「播放動畫」啟動，或點選作品放大播放。"
       : "";
-    if (blocked) {
-      for (const button of motionButtons) {
-        button.querySelector("span").textContent = "播放動畫";
-        button.setAttribute("aria-label", "啟動所有動畫");
-        button.querySelector("use").setAttribute("href", "#play");
-      }
-    }
   }
   function noticeFor(video, message = "") {
     const notice = video.parentElement.querySelector(".video-notice");
     if (notice) {
-      notice.textContent = message;
-      notice.hidden = !message;
+      if (notice.textContent !== message) notice.textContent = message;
+      if (notice.hidden !== !message) notice.hidden = !message;
     }
   }
-  async function playBackground(video) {
-    if (!wantsBackgroundPlayback(video) || pendingPlayback.has(video) || video.error) return;
-    video.muted = true;
-    video.defaultMuted = true;
+  async function playBackground(video, allowed = wantsBackgroundPlayback(video)) {
+    if (!allowed || pendingPlayback.has(video) || video.error) return;
+    if (!video.muted) video.muted = true;
     loadPoster(video);
     if (!video.hasAttribute("src")) video.src = video.dataset.src;
     if (!video.paused) return;
@@ -103,19 +105,25 @@ export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
       updateMotionControls();
     }
   }
-  function syncBackground() {
+  function syncBackground(videos = backgroundVideos, checkPosition = true) {
     // 舊瀏覽器也依實際位置判斷，不能把整頁的作品都視為可見。
-    if (!("IntersectionObserver" in window)) {
+    if (!supportsVisibility) {
       for (const video of backgroundVideos) {
         if (isNearViewport(video)) inView.add(video);
         else inView.delete(video);
         if (isNearViewport(video, 200)) loadPoster(video);
       }
     }
-    for (const video of backgroundVideos) {
-      if (wantsBackgroundPlayback(video)) void playBackground(video);
+    // 全頁同步仍即時量測位置；先讀完再播放，避免媒體寫入與版面讀取交錯。
+    // IO 已提供最新可見狀態，只處理本次進出畫面的影片，不重掃整份作品。
+    const decisions = videos.map((video) => [
+      video,
+      wantsBackgroundPlayback(video, supportsVisibility && checkPosition),
+    ]);
+    for (const [video, allowed] of decisions) {
+      if (allowed) void playBackground(video, true);
       else {
-        video.pause();
+        if (!video.paused || pendingPlayback.has(video)) video.pause();
         // pause 不會停止下載；中止尚未完成的離屏影片，完整緩衝則保留供返回時使用。
         if (video.hasAttribute("src") && !isFullyBuffered(video)) {
           video.removeAttribute("src");
@@ -123,7 +131,7 @@ export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
         }
       }
     }
-    updateMotionControls();
+    updateMotionControls(supportsVisibility && checkPosition);
   }
   for (const video of backgroundVideos) {
     video.muted = true;
@@ -131,14 +139,18 @@ export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
     video.addEventListener("error", () => noticeFor(video, "動畫載入失敗，點選作品重試"));
   }
   const visibilityObserver =
-    "IntersectionObserver" in window
+    supportsVisibility
       ? new IntersectionObserver(
           (entries) => {
-            for (const { target, isIntersecting } of entries) {
-              if (isIntersecting) inView.add(target);
+            const changedVideos = new Set();
+            for (const { target, isIntersecting, intersectionRect } of entries) {
+              // 邊界相接也可能回報 isIntersecting；面積為零時仍不啟動影片。
+              if (isIntersecting && intersectionRect.width > 0 && intersectionRect.height > 0)
+                inView.add(target);
               else inView.delete(target);
+              changedVideos.add(target);
             }
-            syncBackground();
+            syncBackground([...changedVideos], false);
           },
           { threshold: 0.01 },
         )
@@ -176,7 +188,7 @@ export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
   for (const button of motionButtons) {
     button.addEventListener("click", () => {
       motionWasChosen = true;
-      const blocked = [...blockedPlayback].some(wantsBackgroundPlayback);
+      const blocked = [...blockedPlayback].some((video) => wantsBackgroundPlayback(video));
       animationsEnabled = blocked || !animationsEnabled;
       blockedPlayback.clear();
       syncBackground();
@@ -193,5 +205,5 @@ export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
   reducedMotion.addEventListener("change", syncMotionPreference);
   connection?.addEventListener("change", syncMotionPreference);
 
-  return { sync: syncBackground, isEnabled: () => animationsEnabled };
+  return { sync: () => syncBackground(), isEnabled: () => animationsEnabled };
 }
