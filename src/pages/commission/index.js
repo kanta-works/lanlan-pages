@@ -35,6 +35,8 @@ const referencePreview = setupReference(reference, () => config.services[service
 
 function updateEstimate() {
   const selection = selectionFromData(service, new FormData(form));
+  document.querySelector("#chibi-plan-warning").hidden =
+    service !== "chibi" || selection.chibiPlan !== "illustration";
   renderEstimate(config, service, selection, estimateCommission(config, selection));
   stickers.updateSummary();
 }

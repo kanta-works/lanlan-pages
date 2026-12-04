@@ -158,6 +158,7 @@
                         type="radio"
                         name="chibiPlan"
                         value="illustration"
+                        aria-describedby="chibi-plan-warning"
                         required
                       />插圖・NT$ 600 起</label
                     ><label
@@ -165,10 +166,14 @@
                         type="radio"
                         name="chibiPlan"
                         value="animated"
+                        checked
                         required
                       />插圖＋動畫・NT$ 1,200 起</label
                     >
                   </div>
+                  <p id="chibi-plan-warning" class="plan-warning" role="status" hidden>
+                    選擇插畫並交稿後，無法再加購升級成動畫。
+                  </p>
                   <p class="field-hint">
                     商用不加價。雙人加收所選方案原價的 50%；複雜費與加急費另外計算。
                   </p>

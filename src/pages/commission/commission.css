@@ -451,7 +451,8 @@
   border-radius: 8px;
   margin-bottom: 20px;
 }
-.reference-warning {
+.reference-warning,
+.plan-warning {
   margin: 8px 0 0;
   color: #b42318;
   font-size: 14px;
