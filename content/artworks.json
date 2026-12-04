@@ -2664,6 +2664,48 @@
           }
         ]
       }
+    },
+    {
+      "id": "chibi-98",
+      "category": "chibi",
+      "title": "帕多",
+      "alt": "",
+      "description": "",
+      "revision": 1,
+      "operationId": "6061c830-fd52-49eb-a559-f1f3c9b59984",
+      "deleted": false,
+      "media": {
+        "type": "image",
+        "animated": false,
+        "width": 2560,
+        "height": 2560,
+        "duration": 0,
+        "src": "assets/artworks/chibi-98/0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222/original.png",
+        "poster": "assets/artworks/chibi-98/0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222/poster.png",
+        "playbackSrc": "assets/artworks/chibi-98/0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222/display.png",
+        "source": {
+          "path": "assets/artworks/chibi-98/0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222/original.png",
+          "bytes": 1708757,
+          "sha256": "0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222"
+        },
+        "assets": [
+          {
+            "path": "assets/artworks/chibi-98/0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222/original.png",
+            "bytes": 1708757,
+            "sha256": "0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222"
+          },
+          {
+            "path": "assets/artworks/chibi-98/0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222/poster.png",
+            "bytes": 178011,
+            "sha256": "5c48691f7684b1b775a4303060a678fc8006055f46ec1390e2bb9335a5298150"
+          },
+          {
+            "path": "assets/artworks/chibi-98/0ce9d5fe7278e9a8ba4be1bf30d69b0243ce43d1a91b73f31b7bf0eea6b1a222/display.png",
+            "bytes": 566331,
+            "sha256": "7283c9758ee534a98dc1610e29eabf39a81973ab8f10d0ad91f7c1446371b5b6"
+          }
+        ]
+      }
     }
   ]
 }
