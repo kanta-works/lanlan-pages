@@ -2706,6 +2706,54 @@
           }
         ]
       }
+    },
+    {
+      "id": "chibi-99",
+      "category": "chibi",
+      "title": "江尼",
+      "alt": "",
+      "description": "",
+      "revision": 1,
+      "operationId": "6bb751c2-c638-4676-b4ef-b0f2b061dd85",
+      "deleted": false,
+      "media": {
+        "type": "video",
+        "animated": false,
+        "width": 2560,
+        "height": 2560,
+        "duration": 2,
+        "src": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/original.mp4",
+        "poster": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/poster.png",
+        "playbackSrc": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/display.mp4",
+        "previewSrc": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/preview.mp4",
+        "source": {
+          "path": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/original.mp4",
+          "bytes": 2736403,
+          "sha256": "f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085"
+        },
+        "assets": [
+          {
+            "path": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/original.mp4",
+            "bytes": 2736403,
+            "sha256": "f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085"
+          },
+          {
+            "path": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/poster.png",
+            "bytes": 179536,
+            "sha256": "df1e817b706664a7fe6aea5615ee9598af04a2cc447d3f357261f348a79b8677"
+          },
+          {
+            "path": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/preview.mp4",
+            "bytes": 125534,
+            "sha256": "a34c60fde21a6f77bde8346a32bbe3d750adc27fa68e4c01b8ce14d3b52b205d"
+          },
+          {
+            "path": "assets/artworks/chibi-99/f2d0e38f7c6d0e177e26ea00da8bb75ae9475b0c1fc981757d7dc9ad824c4085/display.mp4",
+            "bytes": 314952,
+            "sha256": "cdfc8ef1aee52c884f056950af32067c30bca47b138d234551adf8c2dcd0b357"
+          }
+        ]
+      }
     }
   ]
 }
