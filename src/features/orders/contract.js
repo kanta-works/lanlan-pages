@@ -186,9 +186,11 @@ export function validateSubmission(
 /** 進度只輸出這份投影，禁止直接序列化 Sheets 完整資料列。 */
 export function publicOrder(order) {
   const source = orderSource(order);
+  const details = order.details || (order.detailsJson ? JSON.parse(order.detailsJson) : {});
   return {
     orderId: order.orderId,
     service: order.service,
+    isIllustrationOnly: order.service === "chibi" && details.chibiPlan === "illustration",
     ...orderWorkflow(order),
     // 舊版隱藏列依現行規則顯示暱稱及工作狀態，但不順帶公開當時隱藏的說明。
     publicNote: order.publicVisible === false ? "" : order.publicNote,

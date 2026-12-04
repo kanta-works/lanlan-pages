@@ -105,6 +105,7 @@ test("公開投影不含聯絡資訊、參考素材、內部備註與通知資�
   assert.deepEqual(Object.keys(projected), [
     "orderId",
     "service",
+    "isIllustrationOnly",
     "status",
     "isRush",
     "isOnHold",
@@ -117,6 +118,60 @@ test("公開投影不含聯絡資訊、參考素材、內部備註與通知資�
   ]);
   assert.ok(!JSON.stringify(projected).includes("private"));
   assert.equal(projected.displayTitle, "公開測試暱稱");
+});
+
+test("只要插圖旗標只採用小動圖的明確方案，並相容資料列與已解析內容", () => {
+  for (const [service, chibiPlan, expected] of [
+    ["chibi", "illustration", true],
+    ["chibi", "animated", false],
+    ["chibi", undefined, false],
+    ["chibi", null, false],
+    ["chibi", "unknown", false],
+    ["animation", "illustration", false],
+    ["stickers", "illustration", false],
+  ]) {
+    const details = { chibiPlan, contact: { value: "private" }, referenceUrl: "private" };
+    for (const saved of [{ details }, { detailsJson: JSON.stringify(details) }]) {
+      const projected = publicOrder({
+        orderId: "LL-fixture",
+        service,
+        status: "queued",
+        isIllustrationOnly: !expected,
+        ...saved,
+      });
+      assert.equal(projected.isIllustrationOnly, expected, `${service}/${chibiPlan}`);
+      assert.ok(!JSON.stringify(projected).includes("private"));
+      assert.equal(projected.details, undefined);
+      assert.equal(projected.detailsJson, undefined);
+      assert.equal(projected.chibiPlan, undefined);
+    }
+  }
+  assert.equal(
+    publicOrder({ orderId: "LL-legacy", service: "chibi", status: "queued" }).isIllustrationOnly,
+    false,
+  );
+});
+
+test("公開與管理 API 同步插圖方案旗標，切換方案後不保留舊標籤", () => {
+  const app = backend();
+  const receipt = app.invoke("orders.submit", {
+    requestId: randomUUID(),
+    details: submission({ service: "chibi", chibiPlan: "illustration" }),
+  });
+  assert.equal(receipt.ok, true);
+  const token = app.session();
+  const order = app.invoke("admin.list", {}, token).data.orders[0];
+  assert.equal(order.isIllustrationOnly, true);
+  assert.equal(app.invoke("progress.list").data.orders[0].isIllustrationOnly, true);
+  const updated = app.invoke(
+    "admin.update",
+    { ...order, details: { ...order.details, chibiPlan: "animated" } },
+    token,
+  );
+  assert.equal(updated.ok, true);
+  assert.equal(updated.data.isIllustrationOnly, false);
+  assert.equal(app.invoke("admin.list", {}, token).data.orders[0].isIllustrationOnly, false);
+  assert.equal(app.invoke("progress.list").data.orders[0].isIllustrationOnly, false);
 });
 
 test("成功先寫入 Sheets 再通知；重送同一內容只有一筆訂單與一次通知", () => {
@@ -656,6 +711,7 @@ test("公開所有工作的篩選先於分頁，包含舊隱藏工作與已交�
   assert.deepEqual(Object.keys(held.orders[0]), [
     "orderId",
     "service",
+    "isIllustrationOnly",
     "status",
     "isRush",
     "isOnHold",

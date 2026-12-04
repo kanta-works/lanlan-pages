@@ -82,7 +82,9 @@ Script Properties 的 `REFERENCE_UPLOAD_<requestId>` 保存內容雜湊、聯絡
 | 通知 | `notificationStatus`、`notificationAttempts`、`notificationError`、`notificationAt`；同日多人通知更新另於第 30 欄加入 `notificationRecipientsJson`。 |
 | 可追溯性 | `lastEditor`、`historyJson` |
 
-新工作初始 `queued`，`isRush` 取收件需求的 `details.rush === true`，`isOnHold` 與 `isArchived` 為 false。新表單的公開回應包含 `orderId`、`service`、`status`、`isRush`、`isOnHold`、`isArchived`、`publicNote`、`createdAt`、`updatedAt`、`sortUpdatedAt`，以及取自暱稱的 `displayTitle`；不含聯絡、素材、金額、歷史或內部備註。經使用者確認公開名稱的 Trello 匯入單另外有 `displayTitle`、`sourceArchived`、`trelloCreatedAt`、`trelloUpdatedAt`、`importedAt`；不輸出付款標籤、附件或完整來源。編號只作工作識別，不是查詢密碼；送件回執連到完整看板。
+新工作初始 `queued`，`isRush` 取收件需求的 `details.rush === true`，`isOnHold` 與 `isArchived` 為 false。新表單的公開回應包含 `orderId`、`service`、`isIllustrationOnly`、`status`、`isRush`、`isOnHold`、`isArchived`、`publicNote`、`createdAt`、`updatedAt`、`sortUpdatedAt`，以及取自暱稱的 `displayTitle`；不含聯絡、素材、金額、歷史或內部備註。經使用者確認公開名稱的 Trello 匯入單另外有 `displayTitle`、`sourceArchived`、`trelloCreatedAt`、`trelloUpdatedAt`、`importedAt`；不輸出付款標籤、附件或完整來源。編號只作工作識別，不是查詢密碼；送件回執連到完整看板。
+
+`isIllustrationOnly` 僅在 `service === "chibi"` 且已保存的 `details.chibiPlan === "illustration"` 時為 true，供公開進度與委託管理在「小動圖」右側顯示紫色「只要插圖」標籤。其他類型、動畫方案或缺少方案的舊單均為 false，不從 Trello 名稱或標籤推測，也不公開完整需求。此為新增的唯讀投影，無須新增 Sheets 欄位或改寫訂單；正式公開進度須先部署新版 GAS 才能取得此欄位。
 
 | 工作階段 | 代碼 |
 | --- | --- |

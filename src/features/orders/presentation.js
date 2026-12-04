@@ -40,9 +40,17 @@ export function renderProgress(order) {
   article.id = order.orderId;
   article.classList.toggle("is-rush", order.isRush === true);
   article.classList.toggle("is-on-hold", order.isOnHold === true);
-  article.append(
+  const labels = element("div", undefined, "card-labels");
+  labels.append(
     element("span", serviceNames[order.service] || "委託", `card-service service-${order.service}`),
   );
+  const illustrationOnly = order.details
+    ? order.details.chibiPlan === "illustration"
+    : order.isIllustrationOnly === true;
+  if (order.service === "chibi" && illustrationOnly) {
+    labels.append(element("span", "只要插圖", "card-service service-illustration"));
+  }
+  article.append(labels);
   const flags = renderFlags(order);
   if (flags.childElementCount) article.append(flags);
   article.append(element("h3", order.displayTitle || order.orderId));
