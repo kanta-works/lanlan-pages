@@ -2850,6 +2850,54 @@
           }
         ]
       }
+    },
+    {
+      "id": "animation-40",
+      "category": "animation",
+      "title": "骸孩",
+      "alt": "",
+      "description": "(可以單獨分成左右兩半)",
+      "revision": 1,
+      "operationId": "a48a0592-fa6d-457d-ad61-ff6efe00bbfb",
+      "deleted": false,
+      "media": {
+        "type": "video",
+        "animated": false,
+        "width": 1920,
+        "height": 1080,
+        "duration": 3,
+        "src": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/original.mp4",
+        "poster": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/poster.png",
+        "playbackSrc": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/display.mp4",
+        "previewSrc": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/preview.mp4",
+        "source": {
+          "path": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/original.mp4",
+          "bytes": 4261630,
+          "sha256": "7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3"
+        },
+        "assets": [
+          {
+            "path": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/original.mp4",
+            "bytes": 4261630,
+            "sha256": "7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3"
+          },
+          {
+            "path": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/poster.png",
+            "bytes": 387096,
+            "sha256": "e201083b828c8026e19d39254d6e7bc914bd8e9d5f51aa0f363dfb3d031dc244"
+          },
+          {
+            "path": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/preview.mp4",
+            "bytes": 327716,
+            "sha256": "222f654ef94a35a473d6a785614764390202dfd534896bbe1b59fbc383357673"
+          },
+          {
+            "path": "assets/artworks/animation-40/7eddf5f7ae75f53faecc2090b8cf7f9679063365d2330ab9c00fd5c3fc11a7c3/display.mp4",
+            "bytes": 790902,
+            "sha256": "2c2d86917714ae5a22d9ece10ce5c174a8a779f515151d2ee6fde6e1aeb8f844"
+          }
+        ]
+      }
     }
   ]
 }
