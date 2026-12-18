@@ -31,7 +31,7 @@ jobs:
           cache: npm
       - name: 取得 Pages 網址
         id: pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: 安裝鎖定的相依套件
         run: npm ci
       - name: 執行離線測試
@@ -43,7 +43,7 @@ jobs:
       - name: 驗證網站產物
         run: npm run check
       - name: 上傳網站產物
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
 
@@ -78,7 +78,7 @@ jobs:
       - name: 部署 GitHub Pages
         if: steps.version.outputs.current == 'true'
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: 核對上線版本並回報作品狀態
         if: steps.version.outputs.current == 'true'
         run: node scripts/artwork-deployment.mjs report
