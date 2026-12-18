@@ -54,9 +54,11 @@
 
 ## 介面語言與翻譯維護
 
-`src/shared/language-picker.js` 在頁面初始化時執行 `src/shared/i18n.js` 的語言設定。網址的 `lang` 只接受 `zh-Hant`、`zh-Hans`、`ja`、`ko`、`en`。若未指定或不支援，依序比對瀏覽器偏好，找不到時採繁體中文。中文優先採用明確的 Hans 或 Hant，沒有指定時，CN、SG、MY 使用簡體，其餘使用繁體。關閉 JavaScript 時保留原始繁中 HTML。
+`src/shared/language-picker.js` 在頁面初始化時執行 `src/shared/i18n.js` 的語言設定。優先採用網址的 `lang`，其次是上次手動選擇的語言。兩者只接受 `zh-Hant`、`zh-Hans`、`ja`、`ko`、`en`。兩者都無效時，依序比對瀏覽器偏好，找不到時採繁體中文。中文優先採用明確的 Hans 或 Hant，沒有指定時，CN、SG、MY 使用簡體，其餘使用繁體。關閉 JavaScript 時保留原始繁中 HTML。
 
-手動切換以 `history.replaceState` 更新目前網址，保留其他參數及錨點。站內跨頁連結用 `data-page-link` 標記，讓語言隨連結傳遞。選「跟隨瀏覽器」會移除 `lang`，並跟隨瀏覽器偏好的變化。語言選擇不寫入 Cookie 或瀏覽器儲存空間。
+只有頁首選單的變更會透過 `createLanguagePreference()` 將語言代碼寫入本站的 `localStorage`，鍵名為 `lanlan-language`。選「跟隨瀏覽器」會刪除此鍵和網址的 `lang`。開啟指定語言的連結、自動偵測及瀏覽器上一頁／下一頁都不改寫偏好。
+
+手動切換以 `history.replaceState` 更新目前網址，保留其他參數及錨點。`data-page-link` 標記的站內連結只沿用網址明確指定的語言。瀏覽器禁止儲存時仍可切換及跨頁沿用，清除網站資料後需重新選擇。語言偏好與管理登入分開保存，不含表單或訂單資料。
 
 1. 修改繁中文案時同步更新 `content/i18n/` 對應檔案。每個完整句子保留變數名稱與個數，可依語序調整位置。`scripts/lib/languages.mjs` 依頁面合併字典，檢查重複的鍵、缺少的譯文及變數，再由建置腳本跳脫後內嵌。
 2. 靜態模板使用原文，保留原作名稱等文字時標示 `translate="no"`。動態介面用 `setText`、`setAttribute` 或 `bindTextNode` 綁定，需組合多段譯文時在回呼內呼叫 `t()`，切換時只更新文字及屬性。僅顯示一次的對話提示可直接呼叫 `t()`。

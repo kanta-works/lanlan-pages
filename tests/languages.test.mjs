@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { readCommission, readContent } from "../scripts/lib/content.mjs";
 import { pageMessages } from "../scripts/lib/languages.mjs";
 import {
+  createLanguagePreference,
   languages,
   languageOverride,
   languageUrl,
@@ -50,6 +51,61 @@ test("手動選擇只更新語言，保留子目錄、管理檢視與錨點；�
   for (const value of ["", "fr", "__proto__", "constructor"]) {
     assert.equal(languageUrl(selected, value), url);
     assert.equal(languageOverride("?lang=" + value), "");
+  }
+});
+
+function languageStorage(data) {
+  return () => ({
+    getItem: (key) => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, value),
+    removeItem: (key) => data.delete(key),
+  });
+}
+
+test("手動選擇跨次造訪保留，分享連結優先顯示且不覆寫偏好，跟隨瀏覽器只清除語言", () => {
+  const data = new Map([["other", "keep"]]);
+  const storage = languageStorage(data);
+  const first = createLanguagePreference(storage);
+  assert.equal(first.read(""), "");
+  assert.equal(first.read("?lang=ja"), "ja");
+  assert.equal(data.size, 1);
+
+  for (const language of locales) {
+    assert.equal(first.save(language), true);
+    assert.equal(data.get("lanlan-language"), language);
+    const next = createLanguagePreference(storage);
+    assert.equal(next.read("?view=revenue"), language);
+    assert.equal(next.read("?lang=invalid"), language);
+    assert.equal(next.read("?lang=ko"), "ko");
+    assert.equal(next.read(""), language);
+  }
+  assert.equal(first.save(""), true);
+  assert.deepEqual([...data], [["other", "keep"]]);
+  assert.equal(createLanguagePreference(storage).read(""), "");
+});
+
+test("忽略損壞或不支援的語言代碼，避免把無效值寫入偏好", () => {
+  for (const value of ["zh-TW", "de", "constructor", "__proto__", '{"lang":"ja"}']) {
+    const data = new Map([["lanlan-language", value]]);
+    const preference = createLanguagePreference(languageStorage(data));
+    assert.equal(preference.read(""), "");
+    assert.equal(preference.save("ja"), true);
+    assert.equal(preference.save(value), false);
+    assert.equal(preference.read(""), "ja");
+  }
+});
+
+test("瀏覽器封鎖本機儲存或寫入失敗時仍能指定網址語言或跟隨瀏覽器", () => {
+  const blocked = () => {
+    throw new Error("無法存取");
+  };
+  const unavailable = () => ({ getItem: blocked, setItem: blocked, removeItem: blocked });
+  for (const storage of [blocked, unavailable]) {
+    const preference = createLanguagePreference(storage);
+    assert.equal(preference.read(""), "");
+    assert.equal(preference.save("en"), false);
+    assert.equal(preference.read("?lang=en"), "en");
+    assert.equal(preference.save(""), false);
   }
 });
 

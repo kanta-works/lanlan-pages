@@ -30,6 +30,39 @@ export function languageOverride(search) {
   return Object.hasOwn(languages, value) ? value : "";
 }
 
+/** 只有操作頁首選單才改寫偏好，開啟別人分享的指定語言連結仍保留原設定。 */
+export function createLanguagePreference(storage = () => window.localStorage) {
+  const key = "lanlan-language";
+
+  function read(search) {
+    const requested = languageOverride(search);
+    if (requested) return requested;
+    try {
+      const saved = storage().getItem(key);
+      return Object.hasOwn(languages, saved) ? saved : "";
+    } catch {
+      // 瀏覽器可能連取得 localStorage 都會拒絕，此時仍可跟隨瀏覽器語言。
+      return "";
+    }
+  }
+
+  function save(language) {
+    if (typeof language !== "string" || (language !== "" && !Object.hasOwn(languages, language))) {
+      return false;
+    }
+    try {
+      if (language) storage().setItem(key, language);
+      else storage().removeItem(key);
+      return true;
+    } catch {
+      // 儲存受限時，仍由目前頁面及站內連結的 lang 保留這次選擇。
+      return false;
+    }
+  }
+
+  return { read, save };
+}
+
 export function languageUrl(href, language) {
   const url = new URL(href);
   if (Object.hasOwn(languages, language)) url.searchParams.set("lang", language);
@@ -114,12 +147,13 @@ function visitText(callback) {
 export function setupLanguage() {
   messages = JSON.parse(document.getElementById("language-data").textContent);
   const picker = document.getElementById("language");
-  let override = languageOverride(location.search);
+  const preference = createLanguagePreference();
+  let selection = preference.read(location.search);
   const links = [...document.querySelectorAll("a[data-page-link]")];
   const languageName = document.getElementById("language-name");
 
   function applyLanguage() {
-    locale = override || preferredLanguage([...(navigator.languages || []), navigator.language]);
+    locale = selection || preferredLanguage([...(navigator.languages || []), navigator.language]);
     document.documentElement.lang = locale === "zh-Hant" ? "zh-Hant-TW" : locale;
     const og = document.querySelector('meta[property="og:locale"]');
     if (og)
@@ -131,11 +165,13 @@ export function setupLanguage() {
         en: "en_US",
       }[locale];
     if (picker) {
-      picker.value = override;
+      picker.value = selection;
       languageName.lang = locale;
       languageName.textContent = languages[locale];
     }
-    for (const link of links) link.href = languageUrl(link.href, override);
+    // 僅轉傳網址明確指定的語言，避免將本機偏好加到每個可分享的連結上。
+    const requested = languageOverride(location.search);
+    for (const link of links) link.href = languageUrl(link.href, requested);
   }
 
   applyLanguage();
@@ -161,7 +197,10 @@ export function setupLanguage() {
   }
 
   function refresh() {
+    const previous = locale;
     applyLanguage();
+    // 同一語言仍可能在手動與自動模式間切換，選單及連結需更新，文案則可沿用。
+    if (previous === locale) return;
     visitText((node) => {
       const render = bindings.get(node);
       if (render) node.nodeValue = render();
@@ -170,19 +209,22 @@ export function setupLanguage() {
   if (picker) {
     picker.closest("label").hidden = false;
     picker.addEventListener("change", () => {
-      override = picker.value;
-      history.replaceState(history.state, "", languageUrl(location.href, override));
+      selection = picker.value;
+      preference.save(selection);
+      history.replaceState(history.state, "", languageUrl(location.href, selection));
       refresh();
     });
   }
-  // 返回較早的頁內錨點時，瀏覽器可能沿用同一份文件，但還原先前的查詢參數。
-  window.addEventListener("popstate", () => {
-    const restored = languageOverride(location.search);
-    if (restored === override) return;
-    override = restored;
+  // 返回舊錨點或從往返快取恢復時，網址與上次選擇都可能已變更。
+  function restoreLanguage() {
+    selection = preference.read(location.search);
     refresh();
+  }
+  window.addEventListener("popstate", restoreLanguage);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restoreLanguage();
   });
   window.addEventListener("languagechange", () => {
-    if (!override) refresh();
+    if (!selection) refresh();
   });
 }
