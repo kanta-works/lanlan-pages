@@ -123,6 +123,14 @@ assert.ok(
   "sitemap 不應列出舊 HTML 網址",
 );
 assert.equal([...html.matchAll(/class="artwork"/g)].length, catalogWorks.length);
+const heroPoster = `./${heroVideo.poster.src}`;
+const heroTag = html.match(/<video\b[^>]*\sid="hero-video"[^>]*>/)?.[0];
+assert.equal(heroTag?.match(/\sposter="([^"]+)"/)?.[1], heroPoster, "首頁中央影片封面與清單不符");
+// 作品牆縮圖即使存在，也不一定會在首屏使用，不能只檢查預載檔案是否存在。
+const imagePreloads = (html.match(/<link\b[^>]*>/g) ?? [])
+  .filter((link) => link.includes('rel="preload"') && link.includes('as="image"'))
+  .map((link) => link.match(/\shref="([^"]+)"/)?.[1]);
+assert.deepEqual(imagePreloads, [heroPoster], "首頁應只預載中央影片的封面");
 assert.equal(
   [...html.matchAll(/<video\b/g)].length,
   catalogWorks.filter((work) => work.type === "video").length + 3,

@@ -192,7 +192,7 @@ for (const page of pages) {
       : "",
     PRELOAD:
       page.source === "home"
-        ? '<link rel="preload" href="./assets/posters/animation-02.webp" as="image" fetchpriority="high" />'
+        ? `<link rel="preload" href="./${replacements.HERO_MAIN_POSTER}" as="image" fetchpriority="high" />`
         : "",
     FOOTER_HOME: page.source === "home" ? "#about" : rootPrefix,
     TITLE: escape(page.title),
