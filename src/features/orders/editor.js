@@ -1,5 +1,6 @@
+import { setText, t } from "../../shared/i18n.js";
 import { ORDER_STATUSES, validateUpdate } from "./contract.js";
-import { element, serviceNames, dateLabel, notificationNames } from "./presentation.js";
+import { element, uiElement, serviceNames, dateLabel, notificationNames } from "./presentation.js";
 import { formatPriceRange } from "../commission/pricing.js";
 import { setupQuoteEditor } from "./quote-editor.js";
 import { setupRevenueEditor } from "./revenue-editor.js";
@@ -40,7 +41,7 @@ export function setupEditor(form, config) {
   const options = form.querySelector("#edit-options");
   const fields = form.elements;
   for (const [value, label] of Object.entries(ORDER_STATUSES)) {
-    const option = element("option", label);
+    const option = uiElement("option", label);
     option.value = value;
     fields.status.append(option);
   }
@@ -48,12 +49,20 @@ export function setupEditor(form, config) {
     form.hidden = false;
     const details = order.details;
     const imported = Boolean(order.source);
-    form.querySelector("#edit-heading").textContent =
-      `${order.source?.cardName || details.nickname} · ${serviceNames[order.service]}`;
-    form.querySelector("#edit-order-id").textContent = `委託編號：${order.orderId}`;
-    form.querySelector("#edit-estimate").textContent = imported
-      ? "Trello 歷史訂單；原始聯絡方式、需求、報價與授權未提供，可另外記錄訂單金額。"
-      : `目前預估 ${formatPriceRange(details.estimatedPrice.min, details.estimatedPrice.max, details.estimatedPrice.currency)}；仍需由繪師確認報價。`;
+    const title = order.source?.cardName || details.nickname;
+    setText(
+      form.querySelector("#edit-heading"),
+      () => title + " · " + t(serviceNames[order.service]),
+    );
+    setText(form.querySelector("#edit-order-id"), "委託編號：{id}", { id: order.orderId });
+    const estimate = details.estimatedPrice;
+    setText(
+      form.querySelector("#edit-estimate"),
+      imported
+        ? "Trello 歷史訂單；原始聯絡方式、需求、報價與授權未提供，可另外記錄訂單金額。"
+        : "目前預估 {price}；仍需由繪師確認報價。",
+      { price: !imported && formatPriceRange(estimate.min, estimate.max, estimate.currency) },
+    );
     quote.fill(order);
     for (const key of ["status", "publicNote", "adminNote"]) fields[key].value = order[key];
     revenue.fill(order);
@@ -68,31 +77,41 @@ export function setupEditor(form, config) {
     if (imported) {
       sourcePanel.append(
         element("h3", order.source.cardName),
-        element("p", `${order.source.boardName} · 原欄位：${order.source.listName}`),
-        element(
-          "p",
-          `原標籤：${order.source.labels.join("、") || "無"}${order.source.archived ? " · 原卡片已封存" : ""}`,
+        element("p", () =>
+          [order.source.boardName, t("原欄位"), order.source.listName].join(" · "),
         ),
-        element("p", `Trello 建立：${dateLabel(order.source.createdAt)}`),
-        element("p", `Trello 最後活動：${dateLabel(order.source.lastActivity)}`),
-        element("p", `匯入本站：${dateLabel(order.source.importedAt)}`),
-        element(
+        element("p", () =>
+          [
+            t("原標籤"),
+            order.source.labels.join("、") || t("無"),
+            order.source.archived && t("原卡片已封存"),
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        ),
+        element("p", () => t("Trello 建立") + " · " + dateLabel(order.source.createdAt)),
+        element("p", () => t("Trello 最後活動") + " · " + dateLabel(order.source.lastActivity)),
+        element("p", () => t("匯入本站") + " · " + dateLabel(order.source.importedAt)),
+        uiElement(
           "p",
           "以上為台灣時間。Trello 最後活動包含卡片移動、內容或標籤等異動，不一定代表製作進度更新。",
         ),
-        element(
+        uiElement(
           "p",
           "可更新製作進度、金額與備註；原標籤只作來源紀錄，不代表本站確認的付款或報價。",
         ),
       );
-      const link = element("a", "查看原 Trello 卡片");
+      const link = uiElement("a", "查看原 Trello 卡片");
       link.href = order.source.cardUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       sourcePanel.append(link);
       for (const attachment of order.source.attachments || []) {
         const row = element("p");
-        const attachmentLink = element("a", `來源附件：${attachment.name || "圖片"}`);
+        const attachmentLink = element(
+          "a",
+          () => t("來源附件") + " · " + (attachment.name || t("圖片")),
+        );
         attachmentLink.href = attachment.url;
         attachmentLink.target = "_blank";
         attachmentLink.rel = "noopener noreferrer";
@@ -113,7 +132,7 @@ export function setupEditor(form, config) {
       form.querySelector("#edit-notes-label").hidden = details.notes === null;
       options.replaceChildren();
       if (order.service === "stickers") {
-        const label = element("label", "貼圖編號（以逗號分隔）");
+        const label = uiElement("label", "貼圖編號（以逗號分隔）");
         const input = element("input");
         input.name = "stickerIds";
         input.value = details.stickerIds.join(", ");
@@ -124,14 +143,14 @@ export function setupEditor(form, config) {
       }
       for (const [key, [name, values]] of Object.entries(choices)) {
         if (details[key] === null) continue;
-        const label = element("label", name);
+        const label = uiElement("label", name);
         const select = element("select");
         select.name = key;
         for (const [value, text] of values || [
           ["yes", "是"],
           ["no", "否"],
         ]) {
-          const option = element("option", text);
+          const option = uiElement("option", text);
           option.value = value;
           select.append(option);
         }
@@ -141,8 +160,12 @@ export function setupEditor(form, config) {
         options.append(label);
       }
     }
-    form.querySelector("#notification-status").textContent =
-      `Telegram：${notificationNames[order.notificationStatus] || "待確認"}（已嘗試 ${order.notificationAttempts} 次）`;
+    setText(form.querySelector("#notification-status"), () =>
+      t("Telegram：{state}（已嘗試 {count} 次）", {
+        state: t(notificationNames[order.notificationStatus] || "待確認"),
+        count: order.notificationAttempts,
+      }),
+    );
     form.querySelector("#admin-retry").disabled = ["sent", "not_required"].includes(
       order.notificationStatus,
     );
@@ -153,10 +176,19 @@ export function setupEditor(form, config) {
         .slice()
         .reverse()
         .map((event) =>
-          element(
-            "li",
-            `${dateLabel(event.at)} · ${event.action === "created" ? "收到委託" : event.action === "imported" ? "從 Trello 匯入" : "管理員 " + event.actor + " 更新"} · 第 ${event.revision} 版`,
-          ),
+          element("li", () => {
+            const action =
+              event.action === "created"
+                ? t("收到委託")
+                : event.action === "imported"
+                  ? t("從 Trello 匯入")
+                  : t("管理員 {actor} 更新", { actor: event.actor });
+            return [
+              dateLabel(event.at),
+              action,
+              t("第 {number} 版", { number: event.revision }),
+            ].join(" · ");
+          }),
         ),
     );
   }

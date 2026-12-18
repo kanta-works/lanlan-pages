@@ -1,0 +1,320 @@
+{
+  "顯示語言": {
+    "zh-Hans": "显示语言",
+    "ja": "表示言語",
+    "ko": "표시 언어",
+    "en": "Language"
+  },
+  "跟隨瀏覽器": {
+    "zh-Hans": "跟随浏览器",
+    "ja": "ブラウザに合わせる",
+    "ko": "브라우저 설정 따르기",
+    "en": "Use browser language"
+  },
+  "跳到主要內容": {
+    "zh-Hans": "跳到主要内容",
+    "ja": "本文へスキップ",
+    "ko": "본문으로 건너뛰기",
+    "en": "Skip to content"
+  },
+  "爛爛 LANLAN 首頁": {
+    "zh-Hans": "爛爛 LANLAN 首页",
+    "ja": "爛爛 LANLAN ホーム",
+    "ko": "爛爛 LANLAN 홈",
+    "en": "爛爛 LANLAN home"
+  },
+  "選單": {
+    "zh-Hans": "菜单",
+    "ja": "メニュー",
+    "ko": "메뉴",
+    "en": "Menu"
+  },
+  "主要導覽": {
+    "zh-Hans": "主要导览",
+    "ja": "メインナビゲーション",
+    "ko": "주 메뉴",
+    "en": "Main navigation"
+  },
+  "首頁": {
+    "zh-Hans": "首页",
+    "ja": "ホーム",
+    "ko": "홈",
+    "en": "Home"
+  },
+  "委託表單": {
+    "zh-Hans": "委托表单",
+    "ja": "ご依頼",
+    "ko": "의뢰하기",
+    "en": "Commissions"
+  },
+  "委託進度": {
+    "zh-Hans": "委托进度",
+    "ja": "進捗状況",
+    "ko": "진행 현황",
+    "en": "Progress"
+  },
+  "委託管理": {
+    "zh-Hans": "委托管理",
+    "ja": "依頼管理",
+    "ko": "의뢰 관리",
+    "en": "Orders"
+  },
+  "作品管理": {
+    "zh-Hans": "作品管理",
+    "ja": "作品管理",
+    "ko": "작품 관리",
+    "en": "Artworks"
+  },
+  "收益報表": {
+    "zh-Hans": "收益报表",
+    "ja": "収益レポート",
+    "ko": "수익 보고서",
+    "en": "Revenue"
+  },
+  "有個": {
+    "zh-Hans": "有个",
+    "ja": "ちょっと",
+    "ko": "혹시 ",
+    "en": "Got a "
+  },
+  "奇怪的點子": {
+    "zh-Hans": "奇怪的点子",
+    "ja": "変わったアイデア",
+    "ko": "엉뚱한 아이디어가 있나요",
+    "en": "quirky idea"
+  },
+  "？": {
+    "zh-Hans": "？",
+    "ja": "、ある？",
+    "ko": "?",
+    "en": "?"
+  },
+  "你想委託什麼，都可以先聊聊 óωò": {
+    "zh-Hans": "你想委托什么，都可以先聊聊 óωò",
+    "ja": "どんなご依頼でも、まずは話してみましょう óωò",
+    "ko": "어떤 의뢰든 편하게 이야기해요 óωò",
+    "en": "Tell me what you have in mind óωò"
+  },
+  "透過 {name} 聯絡爛爛（另開視窗）": {
+    "zh-Hans": "通过 {name} 联系爛爛（在新窗口打开）",
+    "ja": "{name} で LANLAN に連絡（新しいウィンドウ）",
+    "ko": "{name}에서 LANLAN에게 문의하기 (새 창)",
+    "en": "Contact LANLAN on {name} (opens in a new window)"
+  },
+  "角色動畫": {
+    "zh-Hans": "角色动画",
+    "ja": "キャラアニメ",
+    "ko": "캐릭터 애니메이션",
+    "en": "Character animation"
+  },
+  "小動圖": {
+    "zh-Hans": "小动图",
+    "ja": "ミニアニメ",
+    "ko": "미니 애니메이션",
+    "en": "Chibi animation"
+  },
+  "貼圖包": {
+    "zh-Hans": "贴图包",
+    "ja": "スタンプセット",
+    "ko": "스티커 세트",
+    "en": "Sticker pack"
+  },
+  "貼圖": {
+    "zh-Hans": "贴图",
+    "ja": "スタンプ",
+    "ko": "스티커",
+    "en": "Stickers"
+  },
+  "委託類型": {
+    "zh-Hans": "委托类型",
+    "ja": "依頼の種類",
+    "ko": "의뢰 유형",
+    "en": "Commission type"
+  },
+  "開始填寫委託": {
+    "zh-Hans": "开始填写委托",
+    "ja": "依頼フォームへ",
+    "ko": "의뢰서 작성하기",
+    "en": "Start a commission"
+  },
+  "作品分類": {
+    "zh-Hans": "作品分类",
+    "ja": "作品のカテゴリー",
+    "ko": "작품 분류",
+    "en": "Categories"
+  },
+  "參考檔案": {
+    "zh-Hans": "参考文件",
+    "ja": "参考ファイル",
+    "ko": "참고 파일",
+    "en": "Reference files"
+  },
+  "參考素材連結": {
+    "zh-Hans": "参考素材链接",
+    "ja": "参考資料のリンク",
+    "ko": "참고 자료 링크",
+    "en": "Reference link"
+  },
+  "暱稱": {
+    "zh-Hans": "昵称",
+    "ja": "ニックネーム",
+    "ko": "닉네임",
+    "en": "Nickname"
+  },
+  "聯絡平台": {
+    "zh-Hans": "联系平台",
+    "ja": "連絡先のサービス",
+    "ko": "연락 플랫폼",
+    "en": "Contact platform"
+  },
+  "聯絡方式": {
+    "zh-Hans": "联系方式",
+    "ja": "連絡先",
+    "ko": "연락처",
+    "en": "Contact details"
+  },
+  "委託內容": {
+    "zh-Hans": "委托内容",
+    "ja": "依頼内容",
+    "ko": "의뢰 내용",
+    "en": "Details"
+  },
+  "特殊需求": {
+    "zh-Hans": "特殊需求",
+    "ja": "特別なご希望",
+    "ko": "특별 요청",
+    "en": "Special requests"
+  },
+  "⚠️ 不接受透過 AI 產生的設定圖或參考素材，請勿提供相關連結。": {
+    "zh-Hans": "⚠️ 不接受通过 AI 产生的设定图或参考素材，请勿提供相关链接。",
+    "ja": "⚠️ AI 生成の設定画や参考資料はお受けできません。リンクも送らないでください。",
+    "ko": "⚠️ AI로 생성한 설정화나 참고 자료는 받지 않습니다. 관련 링크를 보내지 마세요.",
+    "en": "⚠️ AI-generated character sheets and references are not accepted. Please leave out links to them."
+  },
+  "是": {
+    "zh-Hans": "是",
+    "ja": "はい",
+    "ko": "예",
+    "en": "Yes"
+  },
+  "否": {
+    "zh-Hans": "否",
+    "ja": "いいえ",
+    "ko": "아니요",
+    "en": "No"
+  },
+  "急件": {
+    "zh-Hans": "急件",
+    "ja": "お急ぎ",
+    "ko": "급행",
+    "en": "Rush"
+  },
+  "付款方式": {
+    "zh-Hans": "付款方式",
+    "ja": "お支払い方法",
+    "ko": "결제 방법",
+    "en": "Payment method"
+  },
+  "轉帳／匯款": {
+    "zh-Hans": "转账／汇款",
+    "ja": "銀行振込",
+    "ko": "계좌 이체",
+    "en": "Bank transfer"
+  },
+  "角色人數": {
+    "zh-Hans": "角色人数",
+    "ja": "キャラクター数",
+    "ko": "캐릭터 수",
+    "en": "Characters"
+  },
+  "單人": {
+    "zh-Hans": "单人",
+    "ja": "1人",
+    "ko": "1명",
+    "en": "One character"
+  },
+  "雙人": {
+    "zh-Hans": "双人",
+    "ja": "2人",
+    "ko": "2명",
+    "en": "Two characters"
+  },
+  "需要背景與特效": {
+    "zh-Hans": "需要背景与特效",
+    "ja": "背景・エフェクトあり",
+    "ko": "배경 및 효과 포함",
+    "en": "Background and effects"
+  },
+  "服務尚未開放，請先透過頁尾的聯絡方式洽詢。": {
+    "zh-Hans": "服务尚未开放，请先通过页尾的联系方式咨询。",
+    "ja": "現在ご利用いただけません。ページ下部の連絡先からお問い合わせください。",
+    "ko": "지금은 이용할 수 없습니다. 페이지 하단의 연락처로 문의해 주세요.",
+    "en": "This service is unavailable. Please use the contact links below."
+  },
+  "服務暫時無法使用。": {
+    "zh-Hans": "服务暂时无法使用。",
+    "ja": "一時的にご利用いただけません。",
+    "ko": "일시적으로 서비스를 이용할 수 없습니다.",
+    "en": "Service temporarily unavailable."
+  },
+  "無法確認伺服器回應，請保留此頁後重試。重試同一份內容不會重複建立委託。": {
+    "zh-Hans": "无法确认服务器响应，请保留此页后重试。重试同一份内容不会重复建立委托。",
+    "ja": "サーバーの応答を確認できません。このページを閉じずに再試行してください。同じ内容の再送で依頼が重複することはありません。",
+    "ko": "서버 응답을 확인할 수 없습니다. 이 페이지를 닫지 말고 다시 시도하세요. 같은 내용으로 재시도해도 중복 접수되지 않습니다.",
+    "en": "No confirmation from the server. Keep this page open and retry. Retrying the same request won't create a duplicate."
+  },
+  "{field}格式不正確。": {
+    "zh-Hans": "{field}格式不正确。",
+    "ja": "{field}の形式が正しくありません。",
+    "ko": "{field} 형식이 잘못되었습니다.",
+    "en": "Check the format of “{field}”."
+  },
+  "{field}含有無效字元。": {
+    "zh-Hans": "{field}含有无效字元。",
+    "ja": "{field}に無効な文字があります。",
+    "ko": "{field}에 잘못된 문자가 있습니다.",
+    "en": "“{field}” contains invalid characters."
+  },
+  "{field}不可留白，且不可超過 {max} 字元。": {
+    "zh-Hans": "{field}不可留白，且不可超过 {max} 字元。",
+    "ja": "{field}は必須です。{max}文字以内で入力してください。",
+    "ko": "{field}은(는) 필수입니다. {max}자 이내로 입력하세요.",
+    "en": "“{field}” is required and must be at most {max} characters."
+  },
+  "{field}不可超過 {max} 字元。": {
+    "zh-Hans": "{field}不可超过 {max} 字元。",
+    "ja": "{field}は{max}文字以内で入力してください。",
+    "ko": "{field}은(는) {max}자 이내로 입력하세요.",
+    "en": "Limit “{field}” to {max} characters."
+  },
+  "檔名": {
+    "zh-Hans": "文件名",
+    "ja": "ファイル名",
+    "ko": "파일명",
+    "en": "Filename"
+  },
+  "檔名不可包含路徑。": {
+    "zh-Hans": "文件名中不能包含路径。",
+    "ja": "ファイル名にパスは指定できません。",
+    "ko": "파일명에 경로를 포함할 수 없습니다.",
+    "en": "File names cannot contain a path."
+  },
+  "請提供不含帳號密碼的 HTTPS 參考素材連結。": {
+    "zh-Hans": "请提供不含账号密码的 HTTPS 参考素材链接。",
+    "ja": "ユーザー名やパスワードを含まないHTTPSの参考資料リンクを入力してください。",
+    "ko": "계정이나 비밀번호가 포함되지 않은 HTTPS 참고 링크를 입력하세요.",
+    "en": "Enter an HTTPS reference link without a username or password."
+  },
+  "請提供有效的 Facebook 個人頁面 HTTPS 連結。": {
+    "zh-Hans": "请提供有效的 Facebook 个人页面 HTTPS 链接。",
+    "ja": "Facebookプロフィールの有効なHTTPSリンクを入力してください。",
+    "ko": "유효한 Facebook 프로필 HTTPS 링크를 입력하세요.",
+    "en": "Enter a valid HTTPS link to your Facebook profile."
+  },
+  "請上傳至少一個參考檔案，或提供參考素材連結。": {
+    "zh-Hans": "请上传至少一个参考文件，或提供参考素材链接。",
+    "ja": "参考ファイルを1件以上選ぶか、リンクを入力してください。",
+    "ko": "참고 파일을 하나 이상 선택하거나 링크를 입력하세요.",
+    "en": "Choose at least one reference file or provide a link."
+  }
+}

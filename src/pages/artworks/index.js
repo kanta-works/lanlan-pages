@@ -1,3 +1,4 @@
+import { setText } from "../../shared/i18n.js";
 import {
   confirmAdminNavigation,
   clearAdminNavigation,
@@ -35,7 +36,7 @@ async function api(action, payload, requestToken) {
 const artworks = setupArtworkAdmin({ api, getToken: () => token, report });
 
 function message(text) {
-  status.textContent = text;
+  setText(status, text);
   status.focus();
 }
 
@@ -104,5 +105,5 @@ if (session) {
   artworks.activate();
 } else if (!apiUrl) {
   document.querySelector("#artwork-login").hidden = true;
-  status.textContent = "管理服務尚未設定，請由維護者完成串接。";
+  setText(status, "管理服務尚未設定，請由維護者完成串接。");
 }

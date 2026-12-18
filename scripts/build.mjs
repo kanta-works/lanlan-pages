@@ -5,6 +5,8 @@ import { readContent, readCommission } from "./lib/content.mjs";
 import { siteAssetVersion } from "./lib/site-assets.mjs";
 import { readVideoAssets, readHeroVideo } from "./lib/video-assets.mjs";
 import { readArtworkCatalog } from "./lib/artworks.mjs";
+import { pageMessages } from "./lib/languages.mjs";
+import { languages } from "../src/shared/i18n.js";
 import { renderAnalytics } from "./lib/analytics.mjs";
 import { escapeHtml as escape, inlineJson, renderTemplate } from "./lib/templates.mjs";
 
@@ -32,7 +34,7 @@ const htmlWorks = works
       work.type === "video"
         ? `<video data-autoplay data-src="./${escape(work.previewSrc)}" data-poster="./${escape(work.poster)}" width="${work.width}" height="${work.height}" muted loop playsinline preload="none" aria-label="${escape(work.title)}"></video><noscript><img src="./${escape(work.poster)}" alt="${escape(work.title)}" width="${work.width}" height="${work.height}" loading="lazy" decoding="async"></noscript><span class="video-notice" hidden></span>`
         : `<img src="./${escape(work.poster)}" alt="${escape(work.alt || work.title)}" width="${work.width}" height="${work.height}" loading="lazy" decoding="async">`;
-    return `<article class="artwork" data-id="${escape(work.id)}" data-category="${escape(work.category)}"><a class="art-link" href="./${escape(work.src)}" data-work="${escape(work.id)}" aria-label="放大${escape(work.title)}"><div class="art-image">${media}</div><div class="art-caption"><span class="art-category">${categories[work.category]}</span><span class="art-title">${escape(work.title)}</span><svg class="icon art-open" aria-hidden="true"><use href="#arrow-up-right"/></svg></div></a></article>`;
+    return `<article class="artwork" data-id="${escape(work.id)}" data-category="${escape(work.category)}"><a class="art-link" href="./${escape(work.src)}" data-work="${escape(work.id)}" aria-label="放大${escape(work.title)}"><div class="art-image" translate="no">${media}</div><div class="art-caption"><span class="art-category">${categories[work.category]}</span><span class="art-title" translate="no">${escape(work.title)}</span><svg class="icon art-open" aria-hidden="true"><use href="#arrow-up-right"/></svg></div></a></article>`;
   })
   .join("\n");
 const replacements = {
@@ -176,6 +178,13 @@ for (const page of pages) {
     ROOT: rootPrefix,
     ASSET_VERSION: assetVersion,
     PAGE: page.source,
+    LANGUAGE_DATA: inlineJson(await pageMessages(page.source)),
+    LANGUAGE_OPTIONS: Object.entries(languages)
+      .map(
+        ([lang, label]) =>
+          `<option value="${lang}" lang="${lang}" translate="no">${escape(label)}</option>`,
+      )
+      .join(""),
     ANALYTICS: renderAnalytics(analyticsTemplate, site.analytics, page),
     ROBOTS: ["admin", "artworks"].includes(page.source)
       ? '<meta name="robots" content="noindex,nofollow" />'
@@ -191,7 +200,7 @@ for (const page of pages) {
     NAV_LINKS: navigation
       .map(
         (item) =>
-          `<a href="${rootPrefix}${item.route}"${["admin", "artworks", "revenue"].includes(item.source) ? " data-admin-link hidden" : ""}${item.source === page.source ? ' aria-current="page"' : ""}>${item.label}</a>`,
+          `<a data-page-link href="${rootPrefix}${item.route}"${["admin", "artworks", "revenue"].includes(item.source) ? " data-admin-link hidden" : ""}${item.source === page.source ? ' aria-current="page"' : ""}>${item.label}</a>`,
       )
       .join(""),
   };
@@ -223,6 +232,8 @@ await writeFile(
 );
 await writeFile(
   path.join(out, "404.html"),
-  `<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>這裡還沒有作品｜爛爛</title><style>body{background:#f5edc5;color:#46301f;font-family:system-ui;text-align:center;padding:15vh 24px}a{color:#765039}</style><h1>這裡還沒有作品 óωò</h1><p>也許你想找的是另一個小角落。</p><a href="${escape(siteUrl.pathname)}">回到爛爛的作品集 ↗</a></html>`,
+  `<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>這裡還沒有作品｜爛爛</title>
+<script id="language-data" type="application/json">${inlineJson(await pageMessages("missing"))}</script>
+<script type="module" src="${escape(siteUrl.pathname)}assets/site/${assetVersion}/shared/language-picker.js"></script><style>body{background:#f5edc5;color:#46301f;font-family:system-ui;text-align:center;padding:15vh 24px}a{color:#765039}</style><h1>這裡還沒有作品 óωò</h1><p>也許你想找的是另一個小角落。</p><a data-page-link href="${escape(siteUrl.pathname)}">回到爛爛的作品集 ↗</a></html>`,
 );
 console.log(`已建置 ${works.length} 件作品至 dist；網站位置：${siteUrl.href}`);

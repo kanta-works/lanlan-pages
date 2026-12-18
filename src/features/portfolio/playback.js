@@ -1,3 +1,4 @@
+import { setAttribute, setText, t } from "../../shared/i18n.js";
 // 播放許可由可見範圍、使用者選擇、分頁及檢視器共同決定，避免背景影片持續下載或播放。
 export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
   const backgroundVideos = [...document.querySelectorAll("video[data-autoplay]")];
@@ -60,19 +61,20 @@ export function setupPlayback({ isModalOpen, onMotionChange = () => {} }) {
     for (const button of motionButtons) {
       button.hidden = false;
       button.setAttribute("aria-pressed", String(!animationsEnabled));
-      button.setAttribute("aria-label", label);
-      button.querySelector("span").textContent = text;
+      setAttribute(button, "aria-label", label);
+      setText(button.querySelector("span"), text);
       button.querySelector("use").setAttribute("href", icon);
     }
     playbackStatus.hidden = !blocked;
-    playbackStatus.textContent = blocked
-      ? "瀏覽器暫時限制自動播放。請點「播放動畫」啟動，或點選作品放大播放。"
-      : "";
+    setText(
+      playbackStatus,
+      blocked ? "瀏覽器暫時限制自動播放。請點「播放動畫」啟動，或點選作品放大播放。" : "",
+    );
   }
   function noticeFor(video, message = "") {
     const notice = video.parentElement.querySelector(".video-notice");
     if (notice) {
-      if (notice.textContent !== message) notice.textContent = message;
+      if (notice.textContent !== t(message)) setText(notice, message);
       if (notice.hidden !== !message) notice.hidden = !message;
     }
   }

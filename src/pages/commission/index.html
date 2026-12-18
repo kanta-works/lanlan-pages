@@ -13,7 +13,7 @@
         id="commission"
         aria-labelledby="commission-title"
       >
-        <a class="commission-back" href="../#works"
+        <a class="commission-back" data-page-link href="../#works"
           ><svg class="icon" aria-hidden="true"><use href="#arrow-left" /></svg>返回作品集</a
         >
         <div class="commission-heading">
@@ -147,10 +147,15 @@
                         height="457"
                         loading="lazy"
                         decoding="async"
-                        alt="插圖提供 2560×2560 的 PNG 與去背 PNG；插圖＋動畫另提供 2560×2560 的 MP4 及 1280×1280 的 GIF。"
+                        alt="查看小動圖交付格式說明原圖（另開分頁）"
                       />
                     </a>
-                    <figcaption>小動圖交付格式說明・點圖查看原圖</figcaption>
+                    <figcaption>
+                      小動圖交付格式說明・點圖查看原圖
+                      <br />
+                      插圖提供 2560×2560 的 PNG 與去背 PNG；插圖＋動畫另提供 2560×2560 的 MP4 及
+                      1280×1280 的 GIF。
+                    </figcaption>
                   </figure>
                   <div class="choice-stack">
                     <label
@@ -406,7 +411,7 @@
                 </p>
                 <p id="download-status" role="status"></p>
                 <p id="submit-status" role="status" tabindex="-1"></p>
-                <a id="progress-link" href="../progress/" hidden>查看所有工作進度</a>
+                <a id="progress-link" data-page-link href="../progress/" hidden>查看所有工作進度</a>
               </div>
               <div class="form-actions">
                 <button type="button" id="commission-back" class="text-button" hidden>

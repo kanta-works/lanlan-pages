@@ -1,0 +1,260 @@
+{
+  "爛爛 LANLAN｜角色動畫・貼圖・小動圖": {
+    "zh-Hans": "爛爛 LANLAN｜角色动画・贴图・小动图",
+    "ja": "爛爛 LANLAN｜キャラアニメ・スタンプ・ミニアニメ",
+    "ko": "爛爛 LANLAN · 캐릭터 애니메이션, 스티커, 미니 애니메이션",
+    "en": "爛爛 LANLAN · Character animation, stickers & chibis"
+  },
+  "我是爛爛，這裡放著我的貼圖、角色動畫與 Q 版小動圖。一起讓你的角色，多一點小表情。作品展示、委託價目與聯絡方式都在這裡。": {
+    "zh-Hans": "我是爛爛，这里有我的贴图、角色动画与 Q 版小动图。一起让你的角色多一点小表情。作品展示、委托价格和联系方式都在这里。",
+    "ja": "LANLAN です。スタンプ、キャラアニメ、ミニアニメであなたのキャラに表情をプラス。作品や料金、お問い合わせ先はこちらです。",
+    "ko": "안녕하세요, LANLAN입니다. 스티커, 캐릭터 애니메이션, 귀여운 SD 애니메이션으로 캐릭터에 표정을 더해요. 작품과 의뢰 가격, 연락처를 확인하세요.",
+    "en": "I’m LANLAN. I make stickers, character animations and animated chibis. Explore the gallery, check commission rates and get in touch."
+  },
+  "有點爛爛的，": {
+    "zh-Hans": "有点烂烂的，",
+    "ja": "ちょっとゆるくて、",
+    "ko": "살짝 엉성해도",
+    "en": "A little wonky,"
+  },
+  "僅止於能用（？）": {
+    "zh-Hans": "仅止于能用（？）",
+    "ja": "一応動く（？）",
+    "ko": "쓸 만해요 (?)",
+    "en": "but it works (?)"
+  },
+  "基本上，只要我能做出來的": {
+    "zh-Hans": "基本上，只要我能做出来的",
+    "ja": "イラスト、落書き、",
+    "ko": "일러스트, 낙서, 밈, 애니메이션까지",
+    "en": "Illustrations, doodles, memes, animations…"
+  },
+  "插畫、小廢圖、梗圖、動畫": {
+    "zh-Hans": "插画、小废图、梗图、动画",
+    "ja": "ネタ絵、アニメなど、作れるものなら",
+    "ko": "제가 만들 수 있는 거라면 뭐든",
+    "en": "If I can make it, you can ask for it!"
+  },
+  "你想要委託什麼，都可以唷 óωò（價格另計)": {
+    "zh-Hans": "你想要委托什么，都可以唷 óωò（价格另计)",
+    "ja": "何でもご相談を óωò（別途見積）",
+    "ko": "편하게 의뢰해 주세요 óωò (별도 견적)",
+    "en": "I’ll quote these separately óωò"
+  },
+  "逛逛作品": {
+    "zh-Hans": "逛逛作品",
+    "ja": "作品を見る",
+    "ko": "작품 둘러보기",
+    "en": "Browse my work"
+  },
+  "精選動畫": {
+    "zh-Hans": "精选动画",
+    "ja": "おすすめアニメ",
+    "ko": "추천 애니메이션",
+    "en": "Featured animations"
+  },
+  "暫停所有動畫": {
+    "zh-Hans": "暂停所有动画",
+    "ja": "すべてのアニメを一時停止",
+    "ko": "모든 애니메이션 일시 정지",
+    "en": "Pause all animations"
+  },
+  "暫停動畫": {
+    "zh-Hans": "暂停动画",
+    "ja": "一時停止",
+    "ko": "일시 정지",
+    "en": "Pause animations"
+  },
+  "播放所有動畫": {
+    "zh-Hans": "播放所有动画",
+    "ja": "すべてのアニメを再生",
+    "ko": "모든 애니메이션 재생",
+    "en": "Play all animations"
+  },
+  "啟動所有動畫": {
+    "zh-Hans": "启动所有动画",
+    "ja": "すべてのアニメを開始",
+    "ko": "모든 애니메이션 시작",
+    "en": "Start all animations"
+  },
+  "播放動畫": {
+    "zh-Hans": "播放动画",
+    "ja": "アニメ再生",
+    "ko": "재생",
+    "en": "Play animations"
+  },
+  "作品放映室。": {
+    "zh-Hans": "作品放映室。",
+    "ja": "作品上映室。",
+    "ko": "작품 상영관",
+    "en": "Gallery."
+  },
+  "歡迎走走逛逛，": {
+    "zh-Hans": "欢迎走走逛逛，",
+    "ja": "どうぞごゆっくり。",
+    "ko": "편하게 구경하세요.",
+    "en": "Have a look around! "
+  },
+  "感謝各位委託人的捧場 óωò": {
+    "zh-Hans": "感谢各位委托人的捧场 óωò",
+    "ja": "ご依頼くださった皆さま、ありがとう óωò",
+    "ko": "의뢰해 주신 모든 분께 감사드려요 óωò",
+    "en": "Thanks to everyone who commissioned me óωò"
+  },
+  "放大{title}": {
+    "zh-Hans": "放大{title}",
+    "ja": "「{title}」を拡大",
+    "ko": "{title} 확대하기",
+    "en": "Enlarge {title}"
+  },
+  "看更多作品": {
+    "zh-Hans": "看更多作品",
+    "ja": "もっと見る",
+    "ko": "작품 더 보기",
+    "en": "Show more work"
+  },
+  "委託價目": {
+    "zh-Hans": "委托价目",
+    "ja": "ご依頼料金",
+    "ko": "의뢰 가격",
+    "en": "Commission rates"
+  },
+  "目前開放的": {
+    "zh-Hans": "目前开放的",
+    "ja": "現在受付中の",
+    "ko": "지금 의뢰할 수 있는",
+    "en": "Open for"
+  },
+  "一些委託 >ωó✨": {
+    "zh-Hans": "一些委托 >ωó✨",
+    "ja": "ご依頼 >ωó✨",
+    "ko": "작업 >ωó✨",
+    "en": "commissions >ωó✨"
+  },
+  "想委託什麼，": {
+    "zh-Hans": "想委托什么，",
+    "ja": "どんなご依頼でも、",
+    "ko": "어떤 의뢰든",
+    "en": "Have a project in mind? "
+  },
+  "都可以先聊聊 óωò": {
+    "zh-Hans": "都可以先聊聊 óωò",
+    "ja": "まずはご相談を óωò",
+    "ko": "편하게 이야기해요 óωò",
+    "en": "Let’s talk óωò"
+  },
+  "起": {
+    "zh-Hans": "起",
+    "ja": "〜",
+    "ko": "부터",
+    "en": "From"
+  },
+  "插圖、小廢圖、梗圖、動畫……其他需求價格另計。": {
+    "zh-Hans": "插图、小废图、梗图、动画……其他需求价格另计。",
+    "ja": "イラスト、落書き、ネタ絵、アニメなど、その他のご依頼は別途お見積もりします。",
+    "ko": "일러스트, 낙서, 밈, 애니메이션 등 기타 의뢰는 별도 견적을 드려요.",
+    "en": "I quote other requests separately, including illustrations, doodles, memes and animations."
+  },
+  "實際報價、價格單位、交期與使用範圍，請以繪師回覆及委託說明為準。": {
+    "zh-Hans": "实际报价、价格单位、交付时间与使用范围，请以画师回复及委托说明为准。",
+    "ja": "正式な料金、通貨、納期、使用範囲は、制作者の回答と依頼要項をご確認ください。",
+    "ko": "최종 견적, 가격 단위, 납기 및 사용 범위는 작가 답변과 의뢰 안내를 확인해 주세요.",
+    "en": "Please check the commission terms and the artist’s reply for the final price, currency, delivery date and usage rights."
+  },
+  "第一次委託，可以先準備什麼？": {
+    "zh-Hans": "第一次委托，可以先准备什么？",
+    "ja": "初めての依頼、何を準備すればいい？",
+    "ko": "첫 의뢰라면 무엇을 준비할까요?",
+    "en": "First commission? Here’s what to prepare."
+  },
+  "可以先整理角色參考圖、想委託的類型、希望的表情或動作，以及預計的使用方式，方便向爛爛說明需求。": {
+    "zh-Hans": "可以先整理角色参考图、想委托的类型、希望的表情或动作，以及预计的使用方式，方便向爛爛说明需求。",
+    "ja": "キャラの参考画像、依頼の種類、ご希望の表情や動き、使い道をまとめておくとスムーズです。",
+    "ko": "캐릭터 참고 이미지와 의뢰 유형, 원하는 표정이나 동작, 사용 목적을 정리해 두면 설명하기 쉬워요.",
+    "en": "Gather your character references and pick a commission type. Describe the expression or movement you’d like and how you plan to use the artwork."
+  },
+  "有預算、希望完成的時間，或商用、直播相關需求，也請一併說明，方便討論。": {
+    "zh-Hans": "有预算、希望完成的时间，或商用、直播相关需求，也请一并说明，方便讨论。",
+    "ja": "ご予算、希望納期、商用利用や配信のご予定もあればお知らせください。",
+    "ko": "예산과 희망 마감일, 상업적 이용이나 방송 관련 요청도 함께 알려 주세요.",
+    "en": "Let me know about your budget, preferred deadline and any plans for commercial use or streaming."
+  },
+  "關閉作品": {
+    "zh-Hans": "关闭作品",
+    "ja": "作品を閉じる",
+    "ko": "작품 닫기",
+    "en": "Close viewer"
+  },
+  "作品暫時無法播放，請稍後重試。": {
+    "zh-Hans": "作品暂时无法播放，请稍后重试。",
+    "ja": "作品を再生できません。しばらくしてからお試しください。",
+    "ko": "지금은 작품을 재생할 수 없습니다. 잠시 후 다시 시도하세요.",
+    "en": "Can’t play this work right now. Try again later."
+  },
+  "上一件作品": {
+    "zh-Hans": "上一件作品",
+    "ja": "前の作品",
+    "ko": "이전 작품",
+    "en": "Previous work"
+  },
+  "下一件作品": {
+    "zh-Hans": "下一件作品",
+    "ja": "次の作品",
+    "ko": "다음 작품",
+    "en": "Next work"
+  },
+  "聊聊這個類型": {
+    "zh-Hans": "聊聊这个类型",
+    "ja": "この種類の依頼を相談",
+    "ko": "이 유형 문의하기",
+    "en": "Ask about this style"
+  },
+  "{count} 件小動圖・循環展出": {
+    "zh-Hans": "{count} 件小动图・循环展出",
+    "ja": "ミニアニメ {count} 点をループ展示中",
+    "ko": "미니 애니메이션 {count}개 반복 전시 중",
+    "en": "Chibi animations on loop · {count}"
+  },
+  "已顯示 {shown} / {count} 件作品": {
+    "zh-Hans": "已显示 {shown} / {count} 件作品",
+    "ja": "全 {count} 点中 {shown} 点を表示",
+    "ko": "작품 {count}개 중 {shown}개 표시",
+    "en": "Showing {shown} / {count} works"
+  },
+  "瀏覽器暫時限制自動播放。請點「播放動畫」啟動，或點選作品放大播放。": {
+    "zh-Hans": "浏览器暂时限制自动播放。请点击「播放动画」启动，或点击作品放大播放。",
+    "ja": "自動再生が制限されています。「アニメ再生」を押すか、作品を開いて再生してください。",
+    "ko": "자동 재생이 차단되었습니다. ‘재생’을 누르거나 작품을 열어 재생하세요.",
+    "en": "Autoplay is blocked. Select “Play animations” or open a work to play it."
+  },
+  "點「播放動畫」或放大作品觀看": {
+    "zh-Hans": "点击「播放动画」或放大作品观看",
+    "ja": "「アニメ再生」を押すか作品を開いてください",
+    "ko": "‘재생’을 누르거나 작품을 열어 보세요",
+    "en": "Select “Play animations” or open the work"
+  },
+  "動畫無法播放，請放大作品後重試。": {
+    "zh-Hans": "动画无法播放，请放大作品后重试。",
+    "ja": "作品を開いて、もう一度再生してください。",
+    "ko": "작품을 열어 다시 재생하세요.",
+    "en": "Open the work to retry playback."
+  },
+  "動畫載入失敗，點選作品重試": {
+    "zh-Hans": "动画加载失败，点击作品重试",
+    "ja": "読み込みに失敗しました。作品を押して再試行",
+    "ko": "불러오지 못했습니다. 작품을 눌러 다시 시도하세요",
+    "en": "Loading failed. Open the work to retry."
+  },
+  "瀏覽器限制自動播放，請使用影片的播放鍵。": {
+    "zh-Hans": "浏览器限制自动播放，请使用视频的播放键。",
+    "ja": "自動再生が制限されています。動画の再生ボタンを押してください。",
+    "ko": "자동 재생이 차단되었습니다. 영상 재생 버튼을 누르세요.",
+    "en": "Autoplay is blocked. Use the video’s play button."
+  },
+  "影片無法播放，請使用播放鍵重試或稍後再試。": {
+    "zh-Hans": "视频无法播放，请使用播放键重试或稍后再试。",
+    "ja": "動画を再生できません。再生ボタンを押すか、後でもう一度お試しください。",
+    "ko": "영상을 재생할 수 없습니다. 재생 버튼을 누르거나 나중에 다시 시도하세요.",
+    "en": "Can’t play this video. Press play to retry, or try again later."
+  }
+}

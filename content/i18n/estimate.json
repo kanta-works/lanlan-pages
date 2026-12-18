@@ -1,0 +1,152 @@
+{
+  "單人角色動畫": {
+    "zh-Hans": "单人角色动画",
+    "ja": "キャラアニメ（1人）",
+    "ko": "캐릭터 애니메이션 (1명)",
+    "en": "Character animation · one character"
+  },
+  "雙人動畫（第二角色）": {
+    "zh-Hans": "双人动画（第二角色）",
+    "ja": "2人目の追加",
+    "ko": "두 번째 캐릭터 추가",
+    "en": "Second character"
+  },
+  "循環動畫加購轉場": {
+    "zh-Hans": "循环动画加购转场",
+    "ja": "ループアニメにトランジションを追加",
+    "ko": "반복 애니메이션에 전환 효과 추가",
+    "en": "Transition for a looping animation"
+  },
+  "商業用途": {
+    "zh-Hans": "商业用途",
+    "ja": "商用利用",
+    "ko": "상업적 이용",
+    "en": "Commercial use"
+  },
+  "單色／無背景": {
+    "zh-Hans": "单色／无背景",
+    "ja": "単色・背景なし",
+    "ko": "단색 또는 배경 없음",
+    "en": "Solid color or no background"
+  },
+  "插圖＋動畫": {
+    "zh-Hans": "插图＋动画",
+    "ja": "イラスト＋アニメ",
+    "ko": "일러스트 + 애니메이션",
+    "en": "Illustration + animation"
+  },
+  "插圖": {
+    "zh-Hans": "插图",
+    "ja": "イラスト",
+    "ko": "일러스트",
+    "en": "Illustration"
+  },
+  "插圖／含動畫（方案待選）": {
+    "zh-Hans": "插图／含动画（方案待选）",
+    "ja": "イラスト／アニメ付き（未選択）",
+    "ko": "일러스트 또는 애니메이션 포함 (미선택)",
+    "en": "Illustration or animation (choose a plan)"
+  },
+  "加急插隊": {
+    "zh-Hans": "加急插队",
+    "ja": "特急対応",
+    "ko": "급행 작업",
+    "en": "Rush priority"
+  },
+  "No.33–35 第 2、3 款半價": {
+    "zh-Hans": "No.33–35 第 2、3 款半价",
+    "ja": "No.33～35の2・3点目は半額",
+    "ko": "33~35번 중 두 번째와 세 번째는 반값",
+    "en": "Half off the second and third picks from No. 33–35"
+  },
+  "角色 {0} 複雜費": {
+    "zh-Hans": "角色 {0} 复杂费",
+    "ja": "キャラ{0}の描き込み料",
+    "ko": "캐릭터 {0} 복잡도 추가 요금",
+    "en": "Complexity · character {0}"
+  },
+  "已按 {0} 位角色分別計入複雜費範圍；確切金額由繪師依角色設定確認。": {
+    "zh-Hans": "已按 {0} 位角色分别计入复杂费范围；确切金额由画师依角色设定确认。",
+    "ja": "{0}人分の描き込み料を個別に見積もっています。設定に応じて制作者が金額を確定します。",
+    "ko": "캐릭터 {0}명의 복잡도 추가 요금을 각각 반영했습니다. 작가가 설정을 확인하고 최종 금액을 알려 드립니다.",
+    "en": "The estimate includes a separate complexity range for each character ({0} total). The artist will confirm the fee after reviewing the designs."
+  },
+  "第二角色（方案原價 +{0}%）": {
+    "zh-Hans": "第二角色（方案原价 +{0}%）",
+    "ja": "2人目（基本料金の +{0}%）",
+    "ko": "두 번째 캐릭터 (기본가의 +{0}%)",
+    "en": "Second character (+{0}% of base price)"
+  },
+  "貼圖原價（{0} 款）": {
+    "zh-Hans": "贴图原价（{0} 款）",
+    "ja": "スタンプ基本料金（{0}点）",
+    "ko": "스티커 정가 ({0}종)",
+    "en": "Sticker base price · {0} selected"
+  },
+  "滿 {0} 張數量折扣": {
+    "zh-Hans": "满 {0} 张数量折扣",
+    "ja": "{0}点以上のまとめ割引",
+    "ko": "{0}장 이상 수량 할인",
+    "en": "Volume discount ({0}+)"
+  },
+  "商用加價（折扣後總價 ×{0}）": {
+    "zh-Hans": "商用加价（折扣后总价 ×{0}）",
+    "ja": "商用利用（割引後の価格 ×{0}）",
+    "ko": "상업적 이용 (할인 후 금액 ×{0})",
+    "en": "Commercial use (discounted price ×{0})"
+  },
+  "角色複雜費（{0}% ~ {1}%）": {
+    "zh-Hans": "角色复杂费（{0}% ~ {1}%）",
+    "ja": "キャラの描き込み料（{0}%～{1}%）",
+    "ko": "캐릭터 복잡도 추가 요금 ({0}% ~ {1}%)",
+    "en": "Character complexity ({0}% ~ {1}%)"
+  },
+  "角色複雜費按折扣與商用加價後小計計算，已列入預估範圍；確切費用由繪師依設定確認。": {
+    "zh-Hans": "角色复杂费按折扣与商用加价后小计计算，已列入预估范围；确切费用由画师依设定确认。",
+    "ja": "割引・商用料金の適用後に描き込み料を計算し、見積もりに含めています。設定に応じて制作者が確定します。",
+    "ko": "할인 및 상업적 이용 요금을 적용한 소계에 복잡도 추가 요금을 계산해 견적에 반영했습니다. 작가가 설정을 보고 금액을 확정합니다.",
+    "en": "The estimate includes a complexity fee based on the subtotal after discounts and commercial use. The artist will confirm it after reviewing the design."
+  },
+  "加購轉場費依需求估算，確切金額由繪師確認。": {
+    "zh-Hans": "加购转场费依需求估算，确切金额由画师确认。",
+    "ja": "トランジションの追加料金は概算です。内容に応じて制作者が確定します。",
+    "ko": "전환 효과 비용은 요청에 따라 달라지며 작가가 확정합니다.",
+    "en": "The transition fee is an estimate. The artist will confirm the cost based on your request."
+  },
+  "選擇插圖或插圖＋動畫後，會更新方案金額。": {
+    "zh-Hans": "选择插图或插图＋动画后，会更新方案金额。",
+    "ja": "イラストのみ、またはアニメ付きの選択で料金が更新されます。",
+    "ko": "일러스트 또는 애니메이션 포함 상품을 선택하면 금액이 바뀝니다.",
+    "en": "Choose an illustration with or without animation to update the price."
+  },
+  "PayPal 手續費（{0}%）": {
+    "zh-Hans": "PayPal 手续费（{0}%）",
+    "ja": "PayPal 手数料（{0}%）",
+    "ko": "PayPal 수수료 ({0}%)",
+    "en": "PayPal fee ({0}%)"
+  },
+  "PayPal 手續費（{0}–{1}%）": {
+    "zh-Hans": "PayPal 手续费（{0}–{1}%）",
+    "ja": "PayPal 手数料（{0}～{1}%）",
+    "ko": "PayPal 수수료 ({0}~{1}%)",
+    "en": "PayPal fee ({0}–{1}%)"
+  },
+  "PayPal 費率待確認，暫以 {0}–{1}% 估算。": {
+    "zh-Hans": "PayPal 费率待确认，暂以 {0}–{1}% 估算。",
+    "ja": "PayPal 手数料は未確定のため、{0}～{1}%で計算しています。",
+    "ko": "PayPal 수수료가 미정이라 {0}~{1}%로 계산했습니다.",
+    "en": "The PayPal rate is pending confirmation. This estimate uses {0}–{1}%."
+  },
+  "尚未選擇的加減價選項未計入，請完成選擇以更新預估。": {
+    "zh-Hans": "尚未选择的加减价选项未计入，请完成选择以更新预估。",
+    "ja": "未選択のオプションは含まれていません。選択すると見積もりが更新されます。",
+    "ko": "아직 선택하지 않은 항목은 계산에 포함되지 않았습니다. 선택을 마치면 견적이 갱신됩니다.",
+    "en": "Options you haven’t selected yet are excluded. Finish your choices to update the estimate."
+  },
+  "其他客製需求另行報價；實際報價以繪師回覆為準。": {
+    "zh-Hans": "其他定制需求另行报价；实际报价以画师回复为准。",
+    "ja": "その他のご要望は別途お見積もりします。正式な料金は制作者の回答をご確認ください。",
+    "ko": "기타 맞춤 요청은 별도 견적이며 최종 금액은 작가 답변을 기준으로 합니다.",
+    "en": "Other custom requests are quoted separately. The artist will confirm the final price."
+  }
+}

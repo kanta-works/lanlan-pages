@@ -1,3 +1,4 @@
+import { locale, setText, t } from "../../shared/i18n.js";
 export const serviceNames = {
   animation: "角色動畫",
   stickers: "貼圖包",
@@ -14,17 +15,23 @@ export const notificationNames = {
 
 export function element(tag, text, className) {
   const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
+  if (typeof text === "function") setText(node, text);
+  else if (text !== undefined) node.textContent = text;
   if (className) node.className = className;
   return node;
 }
 
+// API 傳回的標題與公開備註維持原文，只有介面產生的標籤使用翻譯。
+export function uiElement(tag, source, className) {
+  return element(tag, typeof source === "function" ? source : () => t(source), className);
+}
+
 export function dateLabel(value) {
-  if (typeof value !== "string" || !value) return "尚無時間";
+  if (typeof value !== "string" || !value) return t("尚無時間");
   const date = new Date(value);
   return Number.isNaN(date.getTime())
-    ? "尚無更新時間"
-    : new Intl.DateTimeFormat("zh-TW", {
+    ? t("尚無更新時間")
+    : new Intl.DateTimeFormat(locale, {
         year: "numeric",
         month: "2-digit",
         day: "2-digit",
@@ -42,13 +49,17 @@ export function renderProgress(order) {
   article.classList.toggle("is-on-hold", order.isOnHold === true);
   const labels = element("div", undefined, "card-labels");
   labels.append(
-    element("span", serviceNames[order.service] || "委託", `card-service service-${order.service}`),
+    uiElement(
+      "span",
+      serviceNames[order.service] || "委託",
+      `card-service service-${order.service}`,
+    ),
   );
   const illustrationOnly = order.details
     ? order.details.chibiPlan === "illustration"
     : order.isIllustrationOnly === true;
   if (order.service === "chibi" && illustrationOnly) {
-    labels.append(element("span", "只要插圖", "card-service service-illustration"));
+    labels.append(uiElement("span", "只要插圖", "card-service service-illustration"));
   }
   article.append(labels);
   const flags = renderFlags(order);
@@ -60,8 +71,8 @@ export function renderProgress(order) {
 
 export function renderFlags(order) {
   const flags = element("span", undefined, "order-flags");
-  if (order.isRush) flags.append(element("span", "急件", "order-flag flag-rush"));
-  if (order.isOnHold) flags.append(element("span", "擱置", "order-flag flag-hold"));
-  if (order.isArchived) flags.append(element("span", "封存", "order-flag flag-hold"));
+  if (order.isRush) flags.append(uiElement("span", "急件", "order-flag flag-rush"));
+  if (order.isOnHold) flags.append(uiElement("span", "擱置", "order-flag flag-hold"));
+  if (order.isArchived) flags.append(uiElement("span", "封存", "order-flag flag-hold"));
   return flags;
 }

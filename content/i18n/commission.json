@@ -1,0 +1,1112 @@
+{
+  "委託表單｜爛爛 LANLAN": {
+    "zh-Hans": "委托表单｜爛爛 LANLAN",
+    "ja": "ご依頼フォーム｜爛爛 LANLAN",
+    "ko": "의뢰서 · 爛爛 LANLAN",
+    "en": "Commission form · 爛爛 LANLAN"
+  },
+  "選擇貼圖包、角色動畫或小動圖，整理你的委託需求與角色設定。": {
+    "zh-Hans": "选择贴图包、角色动画或小动图，整理你的委托需求与角色设定。",
+    "ja": "スタンプ、キャラアニメ、ミニアニメから選び、ご希望やキャラ設定をお知らせください。",
+    "ko": "스티커 세트, 캐릭터 애니메이션, 미니 애니메이션 중에서 선택하고 요청 사항과 캐릭터 설정을 알려 주세요.",
+    "en": "Choose stickers, character animation or a chibi and share your request and character references."
+  },
+  "返回作品集": {
+    "zh-Hans": "返回作品集",
+    "ja": "作品集に戻る",
+    "ko": "포트폴리오로 돌아가기",
+    "en": "Back to gallery"
+  },
+  "想委託": {
+    "zh-Hans": "想委托",
+    "ja": "どんな",
+    "ko": "어떤 작업을 ",
+    "en": "What can I "
+  },
+  "什麼呢？": {
+    "zh-Hans": "什么呢？",
+    "ja": "ご依頼ですか？",
+    "ko": "의뢰할까요?",
+    "en": "make for you?"
+  },
+  "服務尚未開放・可先整理需求": {
+    "zh-Hans": "服务尚未开放・可先整理需求",
+    "ja": "受付開始前・内容を準備できます",
+    "ko": "접수 전 · 요청 사항을 준비할 수 있어요",
+    "en": "Submissions unavailable · Prepare your request"
+  },
+  "填寫需求・確認後送出": {
+    "zh-Hans": "填写需求・确认后提交",
+    "ja": "内容を入力・確認して送信",
+    "ko": "요청 작성 후 확인하고 제출",
+    "en": "Review before submitting"
+  },
+  "服務尚未開放・可先下載草稿": {
+    "zh-Hans": "服务尚未开放・可先下载草稿",
+    "ja": "受付開始前・下書きを保存できます",
+    "ko": "접수 전 · 초안 다운로드 가능",
+    "en": "Submissions unavailable · Download a draft"
+  },
+  "填寫進度": {
+    "zh-Hans": "填写进度",
+    "ja": "入力の進捗",
+    "ko": "작성 단계",
+    "en": "Form progress"
+  },
+  "聯絡與設定": {
+    "zh-Hans": "联系与设定",
+    "ja": "連絡先と設定",
+    "ko": "연락처 및 설정",
+    "en": "Contact & references"
+  },
+  "確認內容": {
+    "zh-Hans": "确认内容",
+    "ja": "内容確認",
+    "ko": "내용 확인",
+    "en": "Review"
+  },
+  "目前委託類型說明": {
+    "zh-Hans": "目前委托类型说明",
+    "ja": "選択中の依頼について",
+    "ko": "선택한 의뢰 안내",
+    "en": "Selected commission details"
+  },
+  "預估金額": {
+    "zh-Hans": "预估金额",
+    "ja": "お見積もり",
+    "ko": "예상 금액",
+    "en": "Estimate"
+  },
+  "NT$ 4,500 起": {
+    "zh-Hans": "NT$ 4,500 起",
+    "ja": "NT$ 4,500～",
+    "ko": "NT$ 4,500부터",
+    "en": "From NT$ 4,500"
+  },
+  "依目前選項估算，並非正式報價。": {
+    "zh-Hans": "根据当前选项估算，并非正式报价。",
+    "ja": "現在の選択に基づく概算です。正式な見積もりは別途ご案内します。",
+    "ko": "현재 선택에 따른 예상 금액으로 최종 견적과 다를 수 있습니다.",
+    "en": "Based on your selections. The final quote may vary."
+  },
+  "請先準備以下內容": {
+    "zh-Hans": "请先准备以下内容",
+    "ja": "ご用意いただくもの",
+    "ko": "미리 준비해 주세요",
+    "en": "What to prepare"
+  },
+  "角色參考圖": {
+    "zh-Hans": "角色参考图",
+    "ja": "キャラの参考画像",
+    "ko": "캐릭터 참고 이미지",
+    "en": "Character references"
+  },
+  "想要的動作與氛圍": {
+    "zh-Hans": "想要的动作与氛围",
+    "ja": "ご希望の動きや雰囲気",
+    "ko": "원하는 동작과 분위기",
+    "en": "Movement and mood"
+  },
+  "預計的使用方式": {
+    "zh-Hans": "预计的使用方式",
+    "ja": "ご利用目的",
+    "ko": "사용 목적",
+    "en": "Intended use"
+  },
+  "委託說明與製作流程": {
+    "zh-Hans": "委托说明与制作流程",
+    "ja": "依頼要項と制作の流れ",
+    "ko": "의뢰 안내 및 제작 과정",
+    "en": "Terms and process"
+  },
+  "選擇想委託的貼圖": {
+    "zh-Hans": "选择想委托的贴图",
+    "ja": "スタンプを選択",
+    "ko": "스티커 선택",
+    "en": "Choose your stickers"
+  },
+  "必填": {
+    "zh-Hans": "必填",
+    "ja": "必須",
+    "ko": "필수",
+    "en": "Required"
+  },
+  "選填": {
+    "zh-Hans": "选填",
+    "ja": "任意",
+    "ko": "선택",
+    "en": "Optional"
+  },
+  "可選多款。每款價格以新台幣計；點選圖片下方的選項即可加入。": {
+    "zh-Hans": "可选多款。每款价格以新台币计；点击图片下方的选项即可加入。",
+    "ja": "複数選択できます。料金は台湾ドルです。画像下のチェック欄で選んでください。",
+    "ko": "여러 개를 선택할 수 있습니다. 가격은 대만 달러이며 이미지 아래를 눌러 추가하세요.",
+    "en": "Select as many as you like using the boxes under the images. Prices are in Taiwan dollars."
+  },
+  "查看貼圖數量折扣說明原圖（另開分頁）": {
+    "zh-Hans": "查看贴图数量折扣说明原图（新标签页）",
+    "ja": "スタンプまとめ割引の画像を開く（新しいタブ）",
+    "ko": "스티커 수량 할인 안내 원본 보기 (새 탭)",
+    "en": "Open the sticker discount chart in a new tab"
+  },
+  "每張貼圖各有標價；滿 12、24、36、48 張分別折 100、250、400、600 元。": {
+    "zh-Hans": "每张贴图各有标价；满 12、24、36、48 张分别折 100、250、400、600 元。",
+    "ja": "各スタンプに価格があります。12・24・36・48点でそれぞれNT$100・250・400・600引き。",
+    "ko": "각 스티커에 가격이 표시됩니다. 12, 24, 36, 48장부터 각각 NT$100, 250, 400, 600 할인됩니다.",
+    "en": "Each sticker has a price. At 12, 24, 36 or 48 stickers, save NT$100, 250, 400 or 600 respectively."
+  },
+  "貼圖數量折扣說明・點圖查看原圖": {
+    "zh-Hans": "贴图数量折扣说明・点图查看原图",
+    "ja": "スタンプまとめ割引・画像で原寸表示",
+    "ko": "스티커 수량 할인 · 이미지를 눌러 원본 보기",
+    "en": "Volume discounts · Select the image to enlarge"
+  },
+  "貼圖數量折扣": {
+    "zh-Hans": "贴图数量折扣",
+    "ja": "スタンプまとめ割引",
+    "ko": "스티커 수량 할인",
+    "en": "Sticker volume discounts"
+  },
+  "數量折扣只套用已達成的最高門檻，不累加。": {
+    "zh-Hans": "数量折扣只应用已达成的最高门槛，不累加。",
+    "ja": "まとめ割引は条件を満たす最大の割引のみ適用されます。",
+    "ko": "수량 할인은 달성한 가장 높은 단계만 적용됩니다.",
+    "en": "Only the highest volume discount you qualify for applies."
+  },
+  "全選 48 款": {
+    "zh-Hans": "全选 48 款",
+    "ja": "全48種を選択",
+    "ko": "48종 모두 선택",
+    "en": "Select all 48 designs"
+  },
+  "包含三個分頁的全部款式；再次點選可全部取消。": {
+    "zh-Hans": "包含三个分页的全部款式；再次点击可全部取消。",
+    "ja": "全3ページが対象です。もう一度押すとすべて解除できます。",
+    "ko": "세 페이지의 모든 스티커를 선택합니다. 다시 누르면 모두 해제됩니다.",
+    "en": "Includes all three pages. Select again to clear all."
+  },
+  "貼圖款式分頁": {
+    "zh-Hans": "贴图款式分页",
+    "ja": "スタンプのページ",
+    "ko": "스티커 페이지",
+    "en": "Sticker pages"
+  },
+  "滿 12／24／36／48 張分別折 100／250／400／600 元，可再併用 No.33–35 第二、三張半價。全選 48 款共折 800 元（600＋200）。商用先套用兩種折扣，再將折扣後總價 ×2。": {
+    "zh-Hans": "满 12／24／36／48 张分别折 100／250／400／600 元，可再并用 No.33–35 第二、三张半价。全选 48 款共折 800 元（600＋200）。商用先应用两种折扣，再将折扣后总价 ×2。",
+    "ja": "12／24／36／48点でNT$100／250／400／600引き。No.33～35の2・3点目半額と併用でき、全48種でNT$800引き（600＋200）。商用は両方の割引後の価格を2倍にします。",
+    "ko": "12/24/36/48장부터 각각 NT$100/250/400/600 할인되며 33~35번 중 두 번째와 세 번째 반값과 중복 적용됩니다. 48종 전부 선택 시 총 NT$800(600+200) 할인됩니다. 상업적 이용은 두 할인 적용 후 금액의 2배입니다.",
+    "en": "Save NT$100/250/400/600 at 12/24/36/48 stickers, plus half off the second and third picks from No. 33–35. All 48 save NT$800 (600 + 200). Commercial use doubles the price after both discounts."
+  },
+  "委託方案": {
+    "zh-Hans": "委托方案",
+    "ja": "プラン",
+    "ko": "상품",
+    "en": "Plan"
+  },
+  "查看小動圖交付格式說明原圖（另開分頁）": {
+    "zh-Hans": "查看小动图交付格式说明原图（新标签页）",
+    "ja": "ミニアニメの納品形式を開く（新しいタブ）",
+    "ko": "미니 애니메이션 납품 형식 원본 보기 (새 탭)",
+    "en": "Open the chibi delivery formats in a new tab"
+  },
+  "插圖提供 2560×2560 的 PNG 與去背 PNG；插圖＋動畫另提供 2560×2560 的 MP4 及 1280×1280 的 GIF。": {
+    "zh-Hans": "插图提供 2560×2560 的 PNG 与透明背景 PNG；插图＋动画另提供 2560×2560 的 MP4 及 1280×1280 的 GIF。",
+    "ja": "イラストは2560×2560のPNGと透過PNG。アニメ付きはさらに2560×2560のMP4と1280×1280のGIFを納品します。",
+    "ko": "일러스트는 2560×2560 PNG와 투명 PNG로 제공됩니다. 애니메이션 포함 시 2560×2560 MP4와 1280×1280 GIF도 제공합니다.",
+    "en": "Illustrations include a 2560×2560 PNG and a transparent PNG. Animation adds a 2560×2560 MP4 and a 1280×1280 GIF."
+  },
+  "小動圖交付格式說明・點圖查看原圖": {
+    "zh-Hans": "小动图交付格式说明・点图查看原图",
+    "ja": "ミニアニメの納品形式・画像で原寸表示",
+    "ko": "미니 애니메이션 납품 형식 · 이미지를 눌러 원본 보기",
+    "en": "Chibi file formats · Select the image to enlarge"
+  },
+  "插圖・NT$ 600 起": {
+    "zh-Hans": "插图・NT$ 600 起",
+    "ja": "イラスト・NT$ 600～",
+    "ko": "일러스트 · NT$ 600부터",
+    "en": "Illustration · from NT$ 600"
+  },
+  "插圖＋動畫・NT$ 1,200 起": {
+    "zh-Hans": "插图＋动画・NT$ 1,200 起",
+    "ja": "イラスト＋アニメ・NT$ 1,200～",
+    "ko": "일러스트 + 애니메이션 · NT$ 1,200부터",
+    "en": "Illustration + animation · from NT$ 1,200"
+  },
+  "選擇插畫並交稿後，無法再加購升級成動畫。": {
+    "zh-Hans": "选择插画并交稿后，无法再加购升级成动画。",
+    "ja": "イラストのみで納品した後にアニメを追加することはできません。",
+    "ko": "일러스트 납품 후에는 애니메이션을 추가할 수 없습니다.",
+    "en": "Once the illustration is delivered, you can’t upgrade it to an animation."
+  },
+  "商用不加價。雙人加收所選方案原價的 50%；複雜費與加急費另外計算。": {
+    "zh-Hans": "商用不加价。双人加收所选方案原价的 50%；复杂费与加急费另外计算。",
+    "ja": "商用の追加料金なし。2人目はプラン基本料金の50%増し。描き込み料・特急料金は別途計算します。",
+    "ko": "상업적 이용 추가 요금은 없습니다. 두 번째 캐릭터는 기본가의 50%가 추가되며 복잡도 및 급행 요금은 별도입니다.",
+    "en": "Commercial use is included. A second character adds 50% of the base price. Complexity and rush fees are separate."
+  },
+  "雙人（+3,000）": {
+    "zh-Hans": "双人（+3,000）",
+    "ja": "2人（+3,000）",
+    "ko": "2명 (+3,000)",
+    "en": "Two characters (+3,000)"
+  },
+  "角色複雜費": {
+    "zh-Hans": "角色复杂费",
+    "ja": "キャラの描き込み料",
+    "ko": "캐릭터 복잡도 추가 요금",
+    "en": "Character complexity fee"
+  },
+  "已列入預估範圍；角色動畫與小動圖每位角色分開計算，由繪師依角色設定確認實際費用。": {
+    "zh-Hans": "已列入预估范围；角色动画与小动图每位角色分开计算，由画师依角色设定确认实际费用。",
+    "ja": "概算に含まれます。キャラアニメとミニアニメは1人ずつ計算し、設定に応じて制作者が確定します。",
+    "ko": "예상 금액에 포함됩니다. 캐릭터 및 미니 애니메이션은 캐릭터마다 계산하며 작가가 설정을 보고 확정합니다.",
+    "en": "Included in the estimate. For character and chibi animations, the artist assesses each character separately and confirms the fee."
+  },
+  "加購（+NT$ 500 ~ 1,000）": {
+    "zh-Hans": "加购（+NT$ 500 ~ 1,000）",
+    "ja": "追加する（+NT$ 500～1,000）",
+    "ko": "추가 (+NT$ 500 ~ 1,000)",
+    "en": "Add (+NT$ 500 ~ 1,000)"
+  },
+  "加購": {
+    "zh-Hans": "加购",
+    "ja": "追加する",
+    "ko": "추가",
+    "en": "Add"
+  },
+  "不加購": {
+    "zh-Hans": "不加购",
+    "ja": "追加しない",
+    "ko": "추가 안 함",
+    "en": "No extra"
+  },
+  "依轉場需求計價，選取後列入預估範圍。": {
+    "zh-Hans": "根据转场需求计价，选择后列入预估范围。",
+    "ja": "内容により料金が変わります。選択すると概算に含まれます。",
+    "ko": "요청한 전환 효과에 따라 달라지며 선택 시 예상 금액에 포함됩니다.",
+    "en": "The estimate includes this option when selected. Its cost depends on the transition."
+  },
+  "是否作為商業用途？": {
+    "zh-Hans": "是否作为商业用途？",
+    "ja": "商用利用ですか？",
+    "ko": "상업적 용도인가요?",
+    "en": "Commercial use?"
+  },
+  "需要背景與特效嗎？": {
+    "zh-Hans": "需要背景与特效吗？",
+    "ja": "背景・エフェクトは必要ですか？",
+    "ko": "배경과 효과가 필요한가요?",
+    "en": "Include a background and effects?"
+  },
+  "需要": {
+    "zh-Hans": "需要",
+    "ja": "必要",
+    "ko": "필요함",
+    "en": "Include them"
+  },
+  "單色／無背景（-NT$ 1,500）": {
+    "zh-Hans": "单色／无背景（-NT$ 1,500）",
+    "ja": "単色・背景なし（-NT$ 1,500）",
+    "ko": "단색 또는 배경 없음 (-NT$ 1,500)",
+    "en": "Solid color or no background (−NT$ 1,500)"
+  },
+  "是否為急件？": {
+    "zh-Hans": "是否为急件？",
+    "ja": "お急ぎですか？",
+    "ko": "급행 의뢰인가요?",
+    "en": "Is this a rush order?"
+  },
+  "是，請聯絡我討論": {
+    "zh-Hans": "是，请联系我讨论",
+    "ja": "はい、相談を希望します",
+    "ko": "예, 상담을 위해 연락해 주세요",
+    "en": "Yes, contact me to discuss"
+  },
+  "特殊需求或想說的話": {
+    "zh-Hans": "特殊需求或想说的话",
+    "ja": "ご要望・メッセージ",
+    "ko": "요청 사항이나 전할 말",
+    "en": "Special requests or comments"
+  },
+  "貼圖請註明款式編號；動畫可說明動作、轉場、格式或用途。": {
+    "zh-Hans": "贴图请注明款式编号；动画可说明动作、转场、格式或用途。",
+    "ja": "スタンプは番号を、アニメは動き・トランジション・形式・用途などをご記入ください。",
+    "ko": "스티커는 번호를, 애니메이션은 동작, 전환 효과, 형식이나 용도를 적어 주세요.",
+    "en": "For stickers, include the design numbers. For animation, describe the motion, transition, format or intended use."
+  },
+  "我已閱讀這個類型的委託說明與製作流程。": {
+    "zh-Hans": "我已阅读这个类型的委托说明与制作流程。",
+    "ja": "この依頼の要項と制作の流れを読みました。",
+    "ko": "이 유형의 의뢰 안내와 제작 과정을 읽었습니다.",
+    "en": "I’ve read the terms and process for this commission type."
+  },
+  "你的暱稱": {
+    "zh-Hans": "你的昵称",
+    "ja": "ニックネーム",
+    "ko": "닉네임",
+    "en": "Your nickname"
+  },
+  "此暱稱會顯示於公開委託進度，請使用你希望公開的名稱。": {
+    "zh-Hans": "此昵称会显示于公开委托进度，请使用你希望公开的名称。",
+    "ja": "この名前は進捗ページで公開されます。公開してもよい名前をお使いください。",
+    "ko": "진행 현황에 공개되는 이름입니다. 공개해도 되는 이름을 사용하세요.",
+    "en": "This name appears on the public progress board. Choose one you’re comfortable sharing."
+  },
+  "請選擇": {
+    "zh-Hans": "请选择",
+    "ja": "選択してください",
+    "ko": "선택하세요",
+    "en": "Select"
+  },
+  "請填寫可聯絡到你的帳號或個人頁面連結。": {
+    "zh-Hans": "请填写可联系到你的账号或个人页面链接。",
+    "ja": "連絡可能なアカウントまたはプロフィールのリンクをご記入ください。",
+    "ko": "연락 가능한 계정이나 프로필 링크를 입력하세요.",
+    "en": "Enter an account or profile link where I can reach you."
+  },
+  "最多 5 個": {
+    "zh-Hans": "最多 5 个",
+    "ja": "5件まで",
+    "ko": "최대 5개",
+    "en": "Up to 5"
+  },
+  "⚠️ 不接受透過 AI 產生的設定圖或參考素材，請勿上傳相關檔案。": {
+    "zh-Hans": "⚠️ 不接受通过 AI 产生的设定图或参考素材，请勿上传相关文件。",
+    "ja": "⚠️ AI 生成の設定画や参考資料はお受けできません。アップロードしないでください。",
+    "ko": "⚠️ AI로 생성한 설정화나 참고 자료는 받지 않습니다. 관련 파일을 올리지 마세요.",
+    "en": "⚠️ Please don’t upload AI-generated character sheets or references. They are not accepted."
+  },
+  "已選取的參考檔案": {
+    "zh-Hans": "已选择的参考文件",
+    "ja": "選択した参考ファイル",
+    "ko": "선택한 참고 파일",
+    "en": "Selected reference files"
+  },
+  "參考檔案、參考素材連結二擇一必填": {
+    "zh-Hans": "参考文件、参考素材链接二择一必填",
+    "ja": "ファイルかリンクのどちらかが必須です",
+    "ko": "파일이나 링크 중 하나는 필수입니다",
+    "en": "Provide a file or a link"
+  },
+  "請提供可供繪師查看的 HTTPS 連結，並確認分享權限。參考檔案與連結至少提供一項，素材僅供繪師查看。": {
+    "zh-Hans": "请提供可供画师查看的 HTTPS 链接，并确认分享权限。参考文件与链接至少提供一项，素材仅供画师查看。",
+    "ja": "制作者が閲覧できるHTTPSリンクを入力し、共有設定をご確認ください。ファイルかリンクの一方は必須です。資料は制作者のみが閲覧します。",
+    "ko": "작가가 볼 수 있는 HTTPS 링크를 입력하고 공유 권한을 확인하세요. 파일이나 링크를 하나 이상 제공해야 하며 작가만 열람합니다.",
+    "en": "Use an HTTPS link the artist can open and check its sharing permissions. Provide at least one file or link. Only the artist will view the references."
+  },
+  "網站": {
+    "zh-Hans": "网站",
+    "ja": "ウェブサイト",
+    "ko": "웹사이트",
+    "en": "Website"
+  },
+  "可在直播繪製嗎？": {
+    "zh-Hans": "可在直播绘制吗？",
+    "ja": "制作を配信してもいいですか？",
+    "ko": "작업을 생방송으로 진행해도 될까요?",
+    "en": "May I draw this on stream?"
+  },
+  "可用作作品範例嗎？": {
+    "zh-Hans": "可用作作品范例吗？",
+    "ja": "作品例として掲載してもいいですか？",
+    "ko": "작품 예시로 공개해도 될까요?",
+    "en": "May I show this in my portfolio?"
+  },
+  "確認填寫內容": {
+    "zh-Hans": "确认填写内容",
+    "ja": "入力内容の確認",
+    "ko": "작성 내용 확인",
+    "en": "Review your request"
+  },
+  "請確認填寫內容。收件不代表確認報價、付款或排定交期。": {
+    "zh-Hans": "请确认填写内容。收件不代表确认报价、付款或排定交付时间。",
+    "ja": "内容をご確認ください。受付の時点では料金・お支払い・納期は確定しません。",
+    "ko": "내용을 확인하세요. 접수만으로 견적, 결제 또는 납기가 확정되지 않습니다.",
+    "en": "Review your request. Submission alone doesn’t confirm the quote, payment or deadline."
+  },
+  "送出後將保存委託內容，並通知繪師。未封存委託的暱稱、類型、工作階段、急件／擱置標記與公開說明可在進度頁瀏覽，不公開聯絡方式或參考素材。送出前資料只保留於此頁；下載草稿不代表送件。": {
+    "zh-Hans": "提交后将保存委托内容，并通知画师。未封存委托的昵称、类型、工作阶段、急件／搁置标记与公开说明可在进度页浏览，不公开联系方式或参考素材。提交前数据只保留于此页；下载草稿不代表提交。",
+    "ja": "送信すると依頼内容を保存し、制作者に通知します。アーカイブ前はニックネーム、種類、進捗、お急ぎ・保留の表示、公開メモが進捗ページに掲載されます。連絡先と資料は非公開です。送信前の内容はこのページ内だけに保持され、下書きの保存では送信されません。",
+    "ko": "제출하면 의뢰가 저장되고 작가에게 알림이 전송됩니다. 보관 처리 전에는 닉네임, 유형, 단계, 급행 및 보류 표시와 공개 메모가 진행 현황에 공개됩니다. 연락처와 참고 자료는 비공개입니다. 제출 전에는 이 페이지에만 보관되며 초안 다운로드로는 접수되지 않습니다.",
+    "en": "Submitting saves your request and notifies the artist. Until archived, your nickname, commission type, stage, rush and hold flags and public notes appear on the progress board. Contact details and references stay private. Before submission, your data stays on this page. Downloading a draft doesn’t submit it."
+  },
+  "查看所有工作進度": {
+    "zh-Hans": "查看所有工作进度",
+    "ja": "すべての進捗を見る",
+    "ko": "전체 진행 현황 보기",
+    "en": "View all progress"
+  },
+  "返回": {
+    "zh-Hans": "返回",
+    "ja": "戻る",
+    "ko": "이전",
+    "en": "Back"
+  },
+  "下一步": {
+    "zh-Hans": "下一步",
+    "ja": "次へ",
+    "ko": "다음",
+    "en": "Next"
+  },
+  "檢查填寫內容": {
+    "zh-Hans": "检查填写内容",
+    "ja": "内容を確認",
+    "ko": "작성 내용 확인",
+    "en": "Review request"
+  },
+  "下載填寫內容": {
+    "zh-Hans": "下载填写内容",
+    "ja": "下書きを保存",
+    "ko": "초안 다운로드",
+    "en": "Download draft"
+  },
+  "送出委託": {
+    "zh-Hans": "提交委托",
+    "ja": "依頼を送信",
+    "ko": "의뢰 제출",
+    "en": "Submit request"
+  },
+  "查看明細": {
+    "zh-Hans": "查看明细",
+    "ja": "明細を見る",
+    "ko": "상세 보기",
+    "en": "Details"
+  },
+  "一份表單限同一角色，若有多個角色請分開填寫": {
+    "zh-Hans": "一份表单限同一角色，若有多个角色请分开填写",
+    "ja": "1件につき1キャラまで。複数の場合は別々にご依頼ください",
+    "ko": "의뢰서 한 장에 캐릭터 한 명만 가능합니다. 여러 캐릭터는 따로 작성하세요",
+    "en": "One character per form. Submit separate forms for different characters"
+  },
+  "最多 5 個圖片，單檔 10 MB、合計 45 MB（PNG、JPEG、GIF、WebP、AVIF）。送出委託時會一併上傳。": {
+    "zh-Hans": "最多 5 张图片，单个文件 10 MB、合计 45 MB（PNG、JPEG、GIF、WebP、AVIF）。提交委托时会一并上传。",
+    "ja": "画像5点まで、各10 MB・合計45 MBまで（PNG、JPEG、GIF、WebP、AVIF）。送信時にアップロードします。",
+    "ko": "이미지 최대 5개, 개당 10 MB, 총 45 MB까지 (PNG, JPEG, GIF, WebP, AVIF). 의뢰 제출 시 업로드합니다.",
+    "en": "Up to 5 images, 10 MB each and 45 MB total (PNG, JPEG, GIF, WebP, AVIF). They’ll upload when you submit."
+  },
+  "最多 5 個檔案，單檔 10 MB、合計 45 MB。送出委託時會一併上傳；較大檔案可改用下方素材連結。": {
+    "zh-Hans": "最多 5 个文件，单个文件 10 MB、合计 45 MB。提交委托时会一并上传；较大文件可改用下方素材链接。",
+    "ja": "ファイル5件まで、各10 MB・合計45 MBまで。依頼送信時にアップロードします。大きい場合は下のリンク欄をご利用ください。",
+    "ko": "최대 5개, 개당 10 MB, 총 45 MB까지. 제출할 때 업로드합니다. 더 큰 파일은 아래 링크로 공유하세요.",
+    "en": "Up to 5 files, 10 MB each and 45 MB total. Files upload on submission. Use the link below for larger files."
+  },
+  "先扣除數量與款式折扣，再將折扣後總價 ×{factor}。": {
+    "zh-Hans": "先扣除数量与款式折扣，再将折扣后总价 ×{factor}。",
+    "ja": "まとめ割引と種類別割引を適用後、合計額を{factor}倍にします。",
+    "ko": "수량 및 디자인 할인 후 총액에 {factor}를 곱합니다.",
+    "en": "Both discounts apply first. The discounted price is then multiplied by {factor}."
+  },
+  "商業用途加收 {price}。": {
+    "zh-Hans": "商业用途加收 {price}。",
+    "ja": "商用利用は {price} 追加です。",
+    "ko": "상업적 이용 시 {price} 추가됩니다.",
+    "en": "Commercial use adds {price}."
+  },
+  "雙人（+{price}）": {
+    "zh-Hans": "双人（+{price}）",
+    "ja": "2人（+{price}）",
+    "ko": "2명 (+{price})",
+    "en": "Two (+{price})"
+  },
+  "最多雙人，第二角色的複雜費另外計算。": {
+    "zh-Hans": "最多双人，第二角色的复杂费另外计算。",
+    "ja": "最大2人。2人目の描き込み料は別途計算します。",
+    "ko": "최대 2명이며 두 번째 캐릭터의 복잡도 요금은 별도입니다.",
+    "en": "Up to two characters. The second character’s complexity fee is calculated separately."
+  },
+  "最多雙人；第二角色加收所選方案原價的 {rate}%，不包含複雜費或加急費。": {
+    "zh-Hans": "最多双人；第二角色加收所选方案原价的 {rate}%，不包含复杂费或加急费。",
+    "ja": "最大2人。2人目は基本料金の{rate}%増し。描き込み料・特急料金は別です。",
+    "ko": "최대 2명이며 두 번째 캐릭터는 기본가의 {rate}%가 추가됩니다. 복잡도 및 급행 요금은 별도입니다.",
+    "en": "Up to two characters. A second adds {rate}% of the base price, excluding complexity and rush fees."
+  },
+  "急件加收 {price}，需先聯絡確認是否能安排。": {
+    "zh-Hans": "急件加收 {price}，需先联系确认是否能安排。",
+    "ja": "お急ぎは {price} 追加です。事前に対応可能かお問い合わせください。",
+    "ko": "급행은 {price} 추가됩니다. 가능 여부를 먼저 문의하세요.",
+    "en": "Rush orders add {price}. Please ask about availability first."
+  },
+  "PayPal 按加減價後的小計加收 {rate}% 手續費。": {
+    "zh-Hans": "PayPal 按加减价后的小计加收 {rate}% 手续费。",
+    "ja": "PayPalは割増・割引後の小計に{rate}%の手数料がかかります。",
+    "ko": "PayPal은 할인과 추가 요금 적용 후 소계에 {rate}% 수수료가 붙습니다.",
+    "en": "PayPal adds {rate}% to the subtotal after discounts and surcharges."
+  },
+  "請填寫 Telegram ID，例如 @yourname；也可填寫 t.me 個人連結。": {
+    "zh-Hans": "请填写 Telegram ID，例如 @yourname；也可填写 t.me 个人链接。",
+    "ja": "Telegram ID（例：@yourname）または t.me のリンクをご記入ください。",
+    "ko": "Telegram ID(예: @yourname)나 t.me 프로필 링크를 입력하세요.",
+    "en": "Enter your Telegram ID (e.g. @yourname) or t.me profile link."
+  },
+  "請貼上 Facebook 個人頁面連結，例如 https://www.facebook.com/yourname。": {
+    "zh-Hans": "请粘贴 Facebook 个人页面链接，例如 https://www.facebook.com/yourname。",
+    "ja": "Facebookのプロフィールリンク（例：https://www.facebook.com/yourname）を貼り付けてください。",
+    "ko": "Facebook 프로필 링크를 입력하세요 (예: https://www.facebook.com/yourname).",
+    "en": "Paste your Facebook profile link, e.g. https://www.facebook.com/yourname."
+  },
+  "請填寫 Discord 的英文使用者 ID，不是暱稱喔！": {
+    "zh-Hans": "请填写 Discord 的英文用户 ID，不是昵称喔！",
+    "ja": "Discordの英数字のユーザー名（ニックネーム以外）をご記入ください。",
+    "ko": "Discord 닉네임 대신 영문 사용자 ID를 입력하세요.",
+    "en": "Enter your Discord username in Latin characters. Leave out the display name."
+  },
+  "@你的帳號": {
+    "zh-Hans": "@你的账号",
+    "ja": "@ユーザー名",
+    "ko": "@사용자아이디",
+    "en": "@yourname"
+  },
+  "你的使用者 ID，是英文 ID，不是暱稱喔！": {
+    "zh-Hans": "你的用户 ID，是英文 ID，不是昵称喔！",
+    "ja": "英数字のユーザー名",
+    "ko": "영문 사용자 ID",
+    "en": "Discord username"
+  },
+  "背景與特效": {
+    "zh-Hans": "背景与特效",
+    "ja": "背景とエフェクト",
+    "ko": "배경 및 효과",
+    "en": "Background & effects"
+  },
+  "尚未填寫": {
+    "zh-Hans": "尚未填写",
+    "ja": "未記入",
+    "ko": "미입력",
+    "en": "Not provided"
+  },
+  "未選擇": {
+    "zh-Hans": "未选择",
+    "ja": "未選択",
+    "ko": "미선택",
+    "en": "None selected"
+  },
+  "（送出時上傳）": {
+    "zh-Hans": "（提交时上传）",
+    "ja": "（送信時にアップロード）",
+    "ko": "(제출 시 업로드)",
+    "en": "(Uploads on submission)"
+  },
+  "貼圖款式": {
+    "zh-Hans": "贴图款式",
+    "ja": "スタンプの種類",
+    "ko": "스티커 디자인",
+    "en": "Sticker designs"
+  },
+  "是，需討論": {
+    "zh-Hans": "是，需讨论",
+    "ja": "はい、要相談",
+    "ko": "예, 상담 필요",
+    "en": "Yes, to discuss"
+  },
+  "可在直播繪製": {
+    "zh-Hans": "可在直播绘制",
+    "ja": "制作の配信",
+    "ko": "작업 방송 허용",
+    "en": "Drawing on stream"
+  },
+  "可作作品範例": {
+    "zh-Hans": "可作作品范例",
+    "ja": "作品例への掲載",
+    "ko": "작품 예시 허용",
+    "en": "Portfolio use"
+  },
+  "計價明細": {
+    "zh-Hans": "计价明细",
+    "ja": "料金の内訳",
+    "ko": "견적 내역",
+    "en": "Price breakdown"
+  },
+  "報價說明": {
+    "zh-Hans": "报价说明",
+    "ja": "見積もりの補足",
+    "ko": "견적 안내",
+    "en": "Quote notes"
+  },
+  "請先選擇貼圖": {
+    "zh-Hans": "请先选择贴图",
+    "ja": "スタンプを選択",
+    "ko": "스티커를 선택하세요",
+    "en": "Choose stickers first"
+  },
+  "預估金額：{price}": {
+    "zh-Hans": "预估金额：{price}",
+    "ja": "概算：{price}",
+    "ko": "예상 금액 {price}",
+    "en": "Estimated total {price}"
+  },
+  "角色 {number}：+{price}": {
+    "zh-Hans": "角色 {number}：+{price}",
+    "ja": "キャラ{number}：+{price}",
+    "ko": "캐릭터 {number} +{price}",
+    "en": "Character {number} · +{price}"
+  },
+  "角色複雜費：+{min}% ~ {max}%（折扣與商用加價後小計）": {
+    "zh-Hans": "角色复杂费：+{min}% ~ {max}%（折扣与商用加价后小计）",
+    "ja": "描き込み料：+{min}%～{max}%（割引・商用料金適用後の小計）",
+    "ko": "복잡도 요금 +{min}% ~ {max}% (할인 및 상업적 이용 적용 후 소계)",
+    "en": "Complexity adds {min}% ~ {max}% after discounts and commercial use"
+  },
+  "已選 {count} 款・原價小計 NT${total}": {
+    "zh-Hans": "已选 {count} 款・原价小计 NT${total}",
+    "ja": "{count}点選択・割引前 NT${total}",
+    "ko": "{count}개 선택 · 정가 합계 NT${total}",
+    "en": "{count} selected · base price NT${total}"
+  },
+  "已達滿 {count} 張，數量折扣 {amount} 元。": {
+    "zh-Hans": "已达满 {count} 张，数量折扣 {amount} 元。",
+    "ja": "{count}点以上でNT${amount}引き。",
+    "ko": "{count}장 이상으로 NT${amount} 할인됩니다.",
+    "en": "{count}+ stickers selected. You save NT${amount} on volume."
+  },
+  "未滿 {count} 張，尚未適用數量折扣。": {
+    "zh-Hans": "未满 {count} 张，尚未适用数量折扣。",
+    "ja": "{count}点からまとめ割引が適用されます。",
+    "ko": "{count}장부터 수량 할인이 적용됩니다.",
+    "en": "Volume discounts start at {count} stickers."
+  },
+  "滿 {count} 張折 {amount}": {
+    "zh-Hans": "满 {count} 张折 {amount}",
+    "ja": "{count}点で{amount}引き",
+    "ko": "{count}장 이상 {amount} 할인",
+    "en": "{count}+ save {amount}"
+  },
+  "貼圖 No.{number}，NT${price}": {
+    "zh-Hans": "贴图 No.{number}，NT${price}",
+    "ja": "スタンプ No.{number}、NT${price}",
+    "ko": "스티커 {number}번, NT${price}",
+    "en": "Sticker No. {number}, NT${price}"
+  },
+  "貼圖 No.{number} 原始示例": {
+    "zh-Hans": "贴图 No.{number} 示例原图",
+    "ja": "スタンプ No.{number} の見本",
+    "ko": "스티커 {number}번 예시",
+    "en": "Sticker No. {number} sample"
+  },
+  "請至少選擇一款貼圖。": {
+    "zh-Hans": "请至少选择一款贴图。",
+    "ja": "スタンプを1つ以上選んでください。",
+    "ko": "스티커를 하나 이상 선택하세요.",
+    "en": "Choose at least one sticker."
+  },
+  "請填寫你的暱稱。": {
+    "zh-Hans": "请填写你的昵称。",
+    "ja": "ニックネームを入力してください。",
+    "ko": "닉네임을 입력하세요.",
+    "en": "Enter your nickname."
+  },
+  "請填寫聯絡方式。": {
+    "zh-Hans": "请填写联系方式。",
+    "ja": "連絡先を入力してください。",
+    "ko": "연락처를 입력하세요.",
+    "en": "Enter your contact details."
+  },
+  "請選擇委託方案。": {
+    "zh-Hans": "请选择委托方案。",
+    "ja": "プランを選んでください。",
+    "ko": "상품을 선택하세요.",
+    "en": "Choose a plan."
+  },
+  "請選擇角色人數。": {
+    "zh-Hans": "请选择角色人数。",
+    "ja": "キャラクター数を選んでください。",
+    "ko": "캐릭터 수를 선택하세요.",
+    "en": "Choose the number of characters."
+  },
+  "請選擇是否加購轉場。": {
+    "zh-Hans": "请选择是否加购转场。",
+    "ja": "トランジションを追加するか選んでください。",
+    "ko": "전환 효과 추가 여부를 선택하세요.",
+    "en": "Choose whether to add a transition."
+  },
+  "請選擇是否作為商業用途。": {
+    "zh-Hans": "请选择是否作为商业用途。",
+    "ja": "商用利用の有無を選んでください。",
+    "ko": "상업적 이용 여부를 선택하세요.",
+    "en": "Indicate whether this is for commercial use."
+  },
+  "請選擇是否需要背景與特效。": {
+    "zh-Hans": "请选择是否需要背景与特效。",
+    "ja": "背景とエフェクトの有無を選んでください。",
+    "ko": "배경과 효과가 필요한지 선택하세요.",
+    "en": "Choose whether to include a background and effects."
+  },
+  "請選擇是否為急件。": {
+    "zh-Hans": "请选择是否为急件。",
+    "ja": "お急ぎかどうか選んでください。",
+    "ko": "급행 여부를 선택하세요.",
+    "en": "Indicate whether this is a rush order."
+  },
+  "請選擇付款方式。": {
+    "zh-Hans": "请选择付款方式。",
+    "ja": "お支払い方法を選んでください。",
+    "ko": "결제 방법을 선택하세요.",
+    "en": "Choose a payment method."
+  },
+  "請選擇聯絡平台。": {
+    "zh-Hans": "请选择联系平台。",
+    "ja": "連絡用のサービスを選んでください。",
+    "ko": "연락 플랫폼을 선택하세요.",
+    "en": "Choose a contact platform."
+  },
+  "請選擇是否同意直播繪製。": {
+    "zh-Hans": "请选择是否同意直播绘制。",
+    "ja": "制作の配信を許可するか選んでください。",
+    "ko": "작업 방송 허용 여부를 선택하세요.",
+    "en": "Indicate whether the artist may draw this on stream."
+  },
+  "請選擇是否同意用作作品範例。": {
+    "zh-Hans": "请选择是否同意用作作品范例。",
+    "ja": "作品例としての掲載を許可するか選んでください。",
+    "ko": "작품 예시 공개 허용 여부를 선택하세요.",
+    "en": "Indicate whether the artist may show this in their portfolio."
+  },
+  "請閱讀並勾選這個類型的委託說明與製作流程。": {
+    "zh-Hans": "请阅读并勾选这个类型的委托说明与制作流程。",
+    "ja": "この依頼の要項と制作の流れを読み、チェックを入れてください。",
+    "ko": "의뢰 안내와 제작 과정을 읽고 확인란을 선택하세요.",
+    "en": "Read the terms and process for this commission type, then check the box."
+  },
+  "請完成這個必填欄位。": {
+    "zh-Hans": "请完成这个必填项。",
+    "ja": "必須項目を入力してください。",
+    "ko": "필수 항목을 입력하세요.",
+    "en": "Fill in this required field."
+  },
+  "請將內容縮短至 {0} 字元以內。": {
+    "zh-Hans": "请将内容缩短至 {0} 字元以内。",
+    "ja": "{0}文字以内で入力してください。",
+    "ko": "{0}자 이내로 입력하세요.",
+    "en": "Use no more than {0} characters."
+  },
+  "請檢查這個欄位的格式。": {
+    "zh-Hans": "请检查这个字段的格式。",
+    "ja": "入力形式をご確認ください。",
+    "ko": "입력 형식을 확인하세요.",
+    "en": "Check the format of this field."
+  },
+  "請選擇有內容的檔案。": {
+    "zh-Hans": "请选择有内容的文件。",
+    "ja": "空でないファイルを選択してください。",
+    "ko": "빈 파일은 사용할 수 없습니다.",
+    "en": "Choose a non-empty file."
+  },
+  "每個檔案最多 10 MB；較大檔案請改填參考素材連結。": {
+    "zh-Hans": "每个文件最多 10 MB；较大文件请改填参考素材链接。",
+    "ja": "1ファイル10 MBまでです。大きい場合はリンクを入力してください。",
+    "ko": "파일당 10 MB까지입니다. 더 큰 파일은 링크로 공유하세요.",
+    "en": "Each file must be 10 MB or smaller. Use a link for larger files."
+  },
+  "貼圖包請上傳 PNG、JPEG、GIF、WebP 或 AVIF 圖片。": {
+    "zh-Hans": "贴图包请上传 PNG、JPEG、GIF、WebP 或 AVIF 图片。",
+    "ja": "スタンプの場合はPNG、JPEG、GIF、WebP、AVIFの画像をアップロードしてください。",
+    "ko": "스티커는 PNG, JPEG, GIF, WebP 또는 AVIF 이미지를 올려 주세요.",
+    "en": "For stickers, upload PNG, JPEG, GIF, WebP or AVIF images."
+  },
+  "最多可上傳 5 個參考檔案。": {
+    "zh-Hans": "最多可上传 5 个参考文件。",
+    "ja": "参考ファイルは5件までです。",
+    "ko": "참고 파일은 최대 5개까지 올릴 수 있습니다.",
+    "en": "Upload up to 5 reference files."
+  },
+  "參考檔案合計最多 45 MB；較大素材請改用連結。": {
+    "zh-Hans": "参考文件合计最多 45 MB；较大素材请改用链接。",
+    "ja": "参考ファイルは合計45 MBまでです。大きい場合はリンクをご利用ください。",
+    "ko": "참고 파일은 총 45 MB까지입니다. 더 큰 자료는 링크를 사용하세요.",
+    "en": "Reference files can total up to 45 MB. Use a link for larger files."
+  },
+  "{count}／5 個檔案，送出委託時才會上傳。": {
+    "zh-Hans": "{count}／5 个文件，提交委托时才会上传。",
+    "ja": "{count}／5件。依頼の送信時にアップロードします。",
+    "ko": "파일 {count}/5개. 의뢰를 제출할 때 업로드합니다.",
+    "en": "{count}/5 files. Upload starts when you submit."
+  },
+  "{name} 預覽": {
+    "zh-Hans": "{name} 预览",
+    "ja": "{name} のプレビュー",
+    "ko": "{name} 미리보기",
+    "en": "Preview of {name}"
+  },
+  "已產生本機草稿。下載不會送出委託；送件結果請以此頁收件訊息為準。": {
+    "zh-Hans": "已生成本地草稿。下载不会提交委托；提交结果请以此页收件消息为准。",
+    "ja": "下書きを作成しました。保存だけでは送信されません。受付結果はこのページでご確認ください。",
+    "ko": "로컬 초안이 생성되었습니다. 다운로드해도 제출되지 않습니다. 접수 결과는 이 페이지에서 확인하세요.",
+    "en": "Local draft created. Downloading it doesn’t submit your request. Check this page for confirmation."
+  },
+  "收件不代表確認報價、付款或排定交期，請等候繪師聯絡。": {
+    "zh-Hans": "收件不代表确认报价、付款或排定交付时间，请等候画师联系。",
+    "ja": "受付の時点では料金・お支払い・納期は確定しません。制作者からの連絡をお待ちください。",
+    "ko": "접수만으로 견적, 결제, 납기가 확정되지 않습니다. 작가의 연락을 기다려 주세요.",
+    "en": "Submission alone doesn’t confirm the price, payment or schedule. Please wait for the artist to contact you."
+  },
+  "目前服務尚未開放，可下載草稿；內容不會送出或加入排單。": {
+    "zh-Hans": "目前服务尚未开放，可下载草稿；内容不会提交或加入排单。",
+    "ja": "現在は受付前です。下書きを保存できますが、送信や順番待ちへの追加は行われません。",
+    "ko": "지금은 접수할 수 없습니다. 초안 다운로드만 가능하며 제출되거나 대기열에 추가되지 않습니다.",
+    "en": "Submissions are unavailable. You can download a draft. Your request won’t be sent or added to the queue."
+  },
+  "正在送出，請保留此頁……": {
+    "zh-Hans": "正在提交，请保留此页……",
+    "ja": "送信中です。このページを閉じないでください…",
+    "ko": "제출 중입니다. 페이지를 닫지 마세요…",
+    "en": "Submitting. Keep this page open…"
+  },
+  "正在準備參考檔案 {index}／{count}……": {
+    "zh-Hans": "正在准备参考文件 {index}／{count}……",
+    "ja": "参考ファイルを準備中（{index}／{count}）…",
+    "ko": "참고 파일 준비 중 {index}/{count}…",
+    "en": "Preparing reference {index} of {count}…"
+  },
+  "正在上傳參考檔案 {index}／{count}，請保留此頁……": {
+    "zh-Hans": "正在上传参考文件 {index}／{count}，请保留此页……",
+    "ja": "参考ファイルをアップロード中（{index}／{count}）。このページを閉じないでください…",
+    "ko": "참고 파일 업로드 중 {index}/{count}. 페이지를 닫지 마세요…",
+    "en": "Uploading reference {index} of {count}. Keep this page open…"
+  },
+  "檔案已準備完成，正在建立委託與傳送通知……": {
+    "zh-Hans": "文件已准备完成，正在建立委托与发送通知……",
+    "ja": "準備が完了しました。依頼を登録し、通知を送信しています…",
+    "ko": "파일 준비 완료. 의뢰를 등록하고 알림을 보내고 있습니다…",
+    "en": "Files ready. Creating your commission and notifying the artist…"
+  },
+  "已收到委託，編號 {id}。請保存編號，等候繪師確認需求與報價。": {
+    "zh-Hans": "已收到委托，编号 {id}。请保存编号，等候画师确认需求与报价。",
+    "ja": "ご依頼を受け付けました。番号 {id} を控えて、内容とお見積もりについての連絡をお待ちください。",
+    "ko": "의뢰가 접수되었습니다. 번호 {id}를 보관하고 작가가 요청과 견적을 확인할 때까지 기다려 주세요.",
+    "en": "Request received. Save your ID {id} and wait for the artist to confirm the details and quote."
+  },
+  "已收件": {
+    "zh-Hans": "已收件",
+    "ja": "受付済み",
+    "ko": "접수 완료",
+    "en": "Received"
+  },
+  "重試送出": {
+    "zh-Hans": "重试提交",
+    "ja": "再送信",
+    "ko": "제출 재시도",
+    "en": "Retry submission"
+  },
+  "無法讀取參考檔案，請保留此頁並重試。": {
+    "zh-Hans": "无法读取参考文件，请保留此页并重试。",
+    "ja": "参考ファイルを読み込めません。このページを閉じずに再試行してください。",
+    "ko": "참고 파일을 읽을 수 없습니다. 이 페이지에서 다시 시도하세요.",
+    "en": "Can’t read the reference file. Keep this page open and retry."
+  },
+  "無法確認附件上傳結果，請重試送出。": {
+    "zh-Hans": "无法确认附件上传结果，请重试提交。",
+    "ja": "添付ファイルのアップロードを確認できません。再送信してください。",
+    "ko": "첨부 파일 업로드를 확인할 수 없습니다. 제출을 다시 시도하세요.",
+    "en": "Can’t confirm the upload. Retry submission."
+  },
+  "收件回執格式不正確。": {
+    "zh-Hans": "收件回执格式不正确。",
+    "ja": "受付結果の形式が正しくありません。",
+    "ko": "접수 확인 형식이 올바르지 않습니다.",
+    "en": "Invalid receipt format."
+  },
+  "無法確認收件結果，請保留此頁並重試。": {
+    "zh-Hans": "无法确认收件结果，请保留此页并重试。",
+    "ja": "受付を確認できません。このページを閉じずに再試行してください。",
+    "ko": "접수를 확인할 수 없습니다. 이 페이지에서 다시 시도하세요.",
+    "en": "Can’t confirm receipt. Keep this page open and retry."
+  },
+  "目前暫停收件，請先聯絡繪師。": {
+    "zh-Hans": "目前暂停收件，请先联系画师。",
+    "ja": "現在受付を休止しています。制作者にご連絡ください。",
+    "ko": "현재 접수가 중단되었습니다. 작가에게 먼저 문의하세요.",
+    "en": "Submissions are paused. Please contact the artist first."
+  },
+  "今日收件已達上限，請稍後再試或聯絡繪師。": {
+    "zh-Hans": "今日收件已达上限，请稍后再试或联系画师。",
+    "ja": "本日の受付上限に達しました。後日お試しいただくか、制作者にご連絡ください。",
+    "ko": "오늘 접수 한도에 도달했습니다. 나중에 다시 시도하거나 작가에게 문의하세요.",
+    "en": "Today’s submission limit has been reached. Try later or contact the artist."
+  },
+  "這個聯絡方式短時間內送件較多，請稍後再試。": {
+    "zh-Hans": "这个联系方式短时间内提交较多，请稍后再试。",
+    "ja": "この連絡先からの送信が続いています。しばらくお待ちください。",
+    "ko": "이 연락처로 접수가 많았습니다. 잠시 후 다시 시도하세요.",
+    "en": "Too many requests from this contact. Please try later."
+  },
+  "表單版本已更新，請重新整理後填寫。": {
+    "zh-Hans": "表单版本已更新，请刷新后填写。",
+    "ja": "フォームが更新されました。再読み込みしてご記入ください。",
+    "ko": "양식이 업데이트되었습니다. 새로고침 후 다시 작성하세요.",
+    "en": "The form has changed. Reload and fill it out again."
+  },
+  "一份表單限同一角色，若有多個角色請分開填寫。": {
+    "zh-Hans": "一份表单限同一角色，若有多个角色请分开填写。",
+    "ja": "1件の依頼につき1キャラまで。複数の場合は別々にご依頼ください。",
+    "ko": "의뢰서 한 장에 캐릭터 한 명만 가능합니다. 여러 캐릭터는 따로 작성하세요.",
+    "en": "Use a separate form for each character."
+  },
+  "可能簡化角色設定；角色複雜費 +0% ~ 60%，由繪師依設定確認，特殊需求另行報價。": {
+    "zh-Hans": "可能简化角色设定；角色复杂费 +0% ~ 60%，由画师依设定确认，特殊需求另行报价。",
+    "ja": "設定を簡略化する場合があります。描き込み料は設定に応じて+0%～60%。特別なご要望は別途お見積もりします。",
+    "ko": "설정을 단순화할 수 있습니다. 작가가 설정에 따라 복잡도 요금 +0% ~ 60%를 정하며 특수 요청은 별도 견적입니다.",
+    "en": "Designs may be simplified. The artist sets a 0% ~ 60% complexity fee based on the design. Special requests are quoted separately."
+  },
+  "12／24／36／48 張分別折 100／250／400／600 元。": {
+    "zh-Hans": "12／24／36／48 张分别折 100／250／400／600 元。",
+    "ja": "12／24／36／48点でそれぞれNT$100／250／400／600引き。",
+    "ko": "12/24/36/48장부터 각각 NT$100/250/400/600 할인됩니다.",
+    "en": "Save NT$100/250/400/600 at 12/24/36/48 stickers respectively."
+  },
+  "No.33–35 第 2、3 張半價，可與數量折扣併用；全選 48 款折 600 + 200，共 800 元。": {
+    "zh-Hans": "No.33–35 第 2、3 张半价，可与数量折扣并用；全选 48 款折 600 + 200，共 800 元。",
+    "ja": "No.33～35の2・3点目半額とまとめ割引は併用可能。全48種でNT$600＋200、計800引き。",
+    "ko": "33~35번 중 두 번째와 세 번째 반값은 수량 할인과 중복 적용됩니다. 48종 모두 선택 시 NT$600+200, 총 800 할인됩니다.",
+    "en": "Get half off the second and third selections from No. 33–35, in addition to the volume discount. All 48 save NT$600 + 200, a total of NT$800."
+  },
+  "商業用途先扣除數量與款式折扣，再將折扣後總價 ×2；角色複雜費依此小計加收 0% ~ 60%，PayPal 最後加收 5%。": {
+    "zh-Hans": "商业用途先扣除数量与款式折扣，再将折扣后总价 ×2；角色复杂费依此小计加收 0% ~ 60%，PayPal 最后加收 5%。",
+    "ja": "商用利用は両割引適用後の合計を2倍にします。その小計に描き込み料0%～60%を加算し、最後にPayPal利用時は5%を加算します。",
+    "ko": "수량 및 디자인 할인 후 상업적 이용 시 총액을 2배로 계산합니다. 이 소계에 복잡도 요금 0% ~ 60%를 더하고 PayPal은 마지막에 5%를 더합니다.",
+    "en": "Apply both discounts first, then double the discounted total for commercial use. Add 0% ~ 60% for complexity on that subtotal. PayPal adds 5% last."
+  },
+  "線稿與完稿各可免費修改一次；額外修改或修改量過多則每次 100 元起，設定畫錯不計次。": {
+    "zh-Hans": "线稿与完稿各可免费修改一次；额外修改或修改量过多则每次 100 元起，设定画错不计次。",
+    "ja": "線画・完成時に各1回無料で修正できます。追加・大幅な修正は1回NT$100から。設定の描き間違いは回数に含めません。",
+    "ko": "선화와 완성 단계에서 각 1회 무료 수정 가능합니다. 추가 또는 대규모 수정은 회당 NT$100부터이며 설정 오류는 횟수에 포함되지 않습니다.",
+    "en": "One free revision each at line art and final stages. Additional or extensive revisions start at NT$100 each. Corrections to design errors don’t count."
+  },
+  "填單加入排隊，輪到時由繪師聯絡討論。": {
+    "zh-Hans": "填单加入排队，轮到时由画师联系讨论。",
+    "ja": "フォーム送信後は順番待ちとなり、順番が来たら制作者からご連絡します。",
+    "ko": "제출하면 대기열에 등록되며 차례가 오면 작가가 연락드립니다.",
+    "en": "Submit to join the queue. The artist will contact you when it’s your turn."
+  },
+  "確認線稿、報價後付款；可先付 50% 訂金。": {
+    "zh-Hans": "确认线稿、报价后付款；可先付 50% 订金。",
+    "ja": "線画と見積もりの確認後にお支払いください。先に50%の内金でも構いません。",
+    "ko": "선화와 견적 확인 후 결제합니다. 계약금 50%를 먼저 낼 수도 있습니다.",
+    "en": "Pay after approving the line art and quote. You may start with a 50% deposit."
+  },
+  "確認完稿、付清尾款後，以 Google Drive 交付。": {
+    "zh-Hans": "确认完稿、付清尾款后，以 Google Drive 交付。",
+    "ja": "完成品の確認と残金のお支払い後、Google Driveで納品します。",
+    "ko": "완성본 확인 및 잔금 결제 후 Google Drive로 전달합니다.",
+    "en": "After final approval and payment of the balance, delivery is via Google Drive."
+  },
+  "只畫 Q 版；可能調整設定，不擅長肌肉、寫實或帥氣風格。": {
+    "zh-Hans": "只画 Q 版；可能调整设定，不擅长肌肉、写实或帅气风格。",
+    "ja": "デフォルメのみ。設定を調整する場合があります。筋肉質・写実的・かっこいい絵柄は苦手です。",
+    "ko": "SD 스타일만 작업하며 설정을 조정할 수 있습니다. 근육질, 사실적이거나 멋진 스타일은 잘 그리지 못합니다.",
+    "en": "I draw in a chibi style only and may adapt the design. Muscular, realistic and cool styles aren’t my specialty."
+  },
+  "製作約 4–7 個工作天；排隊可能需數月以上，並非填單後立即起算。": {
+    "zh-Hans": "制作约 4–7 个工作日；排队可能需数月以上，并非填单后立即起算。",
+    "ja": "制作は約4～7営業日です。送信直後からの計算ではなく、順番待ちが数か月以上になる場合があります。",
+    "ko": "제작은 약 4~7영업일이며 대기 기간은 수개월 이상일 수 있습니다. 제출 시점부터 계산하지 않습니다.",
+    "en": "Production takes about 4–7 working days once work begins. The queue can take several months or longer."
+  },
+  "單人 NT$ 4,500；加一人 +NT$ 3,000（最多雙人）。": {
+    "zh-Hans": "单人 NT$ 4,500；加一人 +NT$ 3,000（最多双人）。",
+    "ja": "1人NT$4,500。2人目は+NT$3,000（最大2人）。",
+    "ko": "1명 NT$4,500, 두 번째 캐릭터 +NT$3,000 (최대 2명).",
+    "en": "NT$4,500 for one character. A second adds NT$3,000 (two maximum)."
+  },
+  "角色複雜費每位 +NT$ 0 ~ 2,000，逐位計算，由繪師依設定確認。": {
+    "zh-Hans": "角色复杂费每位 +NT$ 0 ~ 2,000，逐位计算，由画师依设定确认。",
+    "ja": "描き込み料は1人につき+NT$0～2,000。設定に応じて個別に確定します。",
+    "ko": "캐릭터당 복잡도 추가 요금은 NT$0 ~ 2,000이며 작가가 각 설정을 보고 정합니다.",
+    "en": "Complexity adds NT$0 ~ 2,000 per character. The artist assesses each design separately."
+  },
+  "商用 +NT$ 1,000；單色／無背景 -NT$ 1,500；循環動畫加購轉場 +NT$ 500 ~ 1,000；急件 +NT$ 2,500。": {
+    "zh-Hans": "商用 +NT$ 1,000；单色／无背景 -NT$ 1,500；循环动画加购转场 +NT$ 500 ~ 1,000；急件 +NT$ 2,500。",
+    "ja": "商用+NT$1,000、単色・背景なし−NT$1,500、ループアニメのトランジション+NT$500～1,000、特急+NT$2,500。",
+    "ko": "상업적 이용 +NT$1,000, 단색 또는 배경 없음 −NT$1,500, 반복 애니메이션 전환 효과 +NT$500 ~ 1,000, 급행 +NT$2,500.",
+    "en": "Commercial use +NT$1,000, solid color or no background −NT$1,500, loop transition +NT$500 ~ 1,000, rush +NT$2,500."
+  },
+  "PayPal 加收 5%。": {
+    "zh-Hans": "PayPal 加收 5%。",
+    "ja": "PayPalは5%加算します。",
+    "ko": "PayPal은 5% 추가됩니다.",
+    "en": "PayPal adds 5%."
+  },
+  "角色與動畫確認階段各可免費修改一次；額外修改 NT$ 100 起，設定畫錯不計次。": {
+    "zh-Hans": "角色与动画确认阶段各可免费修改一次；额外修改 NT$ 100 起，设定画错不计次。",
+    "ja": "キャラ確認・アニメ確認時に各1回無料で修正できます。追加はNT$100から。設定の描き間違いは回数に含めません。",
+    "ko": "캐릭터 및 애니메이션 확인 단계에서 각 1회 무료 수정 가능합니다. 추가 수정은 NT$100부터이며 설정 오류는 횟수에 포함되지 않습니다.",
+    "en": "One free revision each at character and animation review. Additional revisions start at NT$100. Corrections to design errors don’t count."
+  },
+  "提交需求後排隊，輪到時聯絡討論。": {
+    "zh-Hans": "提交需求后排队，轮到时联系讨论。",
+    "ja": "送信後は順番待ちとなり、順番が来たら打ち合わせのご連絡をします。",
+    "ko": "요청을 제출하면 대기열에 등록됩니다. 차례가 되면 상담을 위해 연락드립니다.",
+    "en": "Submit to join the queue. I’ll contact you to discuss the details when it’s your turn."
+  },
+  "確認草稿動作及報價，付全款或 50% 訂金。": {
+    "zh-Hans": "确认草稿动作及报价，付全款或 50% 订金。",
+    "ja": "ラフの動きと見積もりを確認し、全額または50%の内金をお支払いください。",
+    "ko": "러프 동작과 견적을 확인한 뒤 전액 또는 계약금 50%를 결제합니다.",
+    "en": "Approve the rough motion and quote, then pay in full or make a 50% deposit."
+  },
+  "確認角色與動畫，付清尾款後以 Google Drive 交付。": {
+    "zh-Hans": "确认角色与动画，付清尾款后以 Google Drive 交付。",
+    "ja": "キャラとアニメの確認、残金のお支払い後、Google Driveで納品します。",
+    "ko": "캐릭터와 애니메이션 확인 및 잔금 결제 후 Google Drive로 전달합니다.",
+    "en": "Approve the character and animation, then pay any balance for delivery via Google Drive."
+  },
+  "只畫 Q 版，可能調整角色設定；雙人動作需避免過多肢體接觸。": {
+    "zh-Hans": "只画 Q 版，可能调整角色设定；双人动作需避免过多肢体接触。",
+    "ja": "デフォルメのみ。設定を調整する場合があります。2人の動きは身体の接触が多くならないようにしてください。",
+    "ko": "SD 스타일만 작업하며 설정을 조정할 수 있습니다. 2인 동작은 과도한 신체 접촉을 피해주세요.",
+    "en": "Chibi style only. Designs may be adjusted. For two characters, avoid movements with extensive physical contact."
+  },
+  "製作約 1–3 個工作天；排隊可能需數月以上。": {
+    "zh-Hans": "制作约 1–3 个工作日；排队可能需数月以上。",
+    "ja": "制作は約1～3営業日。順番待ちが数か月以上になる場合があります。",
+    "ko": "제작은 약 1~3영업일이며 대기 기간은 수개월 이상일 수 있습니다.",
+    "en": "Production takes about 1–3 working days. The queue can take several months or longer."
+  },
+  "插圖 600 元；加動畫 +600；第二角色 +原價 50%，最多雙人。": {
+    "zh-Hans": "插图 600 元；加动画 +600；第二角色 +原价 50%，最多双人。",
+    "ja": "イラストNT$600、アニメ追加+600。2人目は基本料金の50%増し（最大2人）。",
+    "ko": "일러스트 NT$600, 애니메이션 추가 +600. 두 번째 캐릭터는 기본가의 50% 추가 (최대 2명).",
+    "en": "Illustration NT$600. Animation adds NT$600. A second character adds 50% of the base price (two maximum)."
+  },
+  "每位角色複雜費 +0 ~ 400 元，其他需求另計。": {
+    "zh-Hans": "每位角色复杂费 +0 ~ 400 元，其他需求另计。",
+    "ja": "描き込み料は1人につき+NT$0～400。その他のご要望は別料金です。",
+    "ko": "캐릭터당 복잡도 추가 요금은 NT$0 ~ 400이며 기타 요청은 별도입니다.",
+    "en": "Complexity adds NT$0 ~ 400 per character. Other requests cost extra."
+  },
+  "商用不加價；PayPal 加收 5%。": {
+    "zh-Hans": "商用不加价；PayPal 加收 5%。",
+    "ja": "商用追加料金なし。PayPalは5%加算します。",
+    "ko": "상업적 이용은 추가 요금이 없습니다. PayPal은 5% 추가됩니다.",
+    "en": "Commercial use is included. PayPal adds 5%."
+  },
+  "加急插隊 +600 元，需先聯絡確認是否能安排。": {
+    "zh-Hans": "加急插队 +600 元，需先联系确认是否能安排。",
+    "ja": "特急対応は+NT$600。事前に対応可能かお問い合わせください。",
+    "ko": "급행은 +NT$600입니다. 일정 조정이 가능한지 먼저 문의하세요.",
+    "en": "Rush priority adds NT$600. Check availability first."
+  },
+  "草稿確認後收全款；完成插圖後，除設定畫錯及背景外不接受修改。": {
+    "zh-Hans": "草稿确认后收全款；完成插图后，除设定画错及背景外不接受修改。",
+    "ja": "ラフ確認後に全額お支払いください。イラスト完成後の修正は設定の描き間違いと背景のみです。",
+    "ko": "러프 확인 후 전액 결제합니다. 일러스트 완성 후에는 설정 오류 및 배경만 수정 가능합니다.",
+    "en": "Pay in full after approving the sketch. Once the illustration is finished, revisions are limited to design errors and the background."
+  },
+  "填寫需求，輪到時聯絡討論動作與氛圍。": {
+    "zh-Hans": "填写需求，轮到时联系讨论动作与氛围。",
+    "ja": "ご希望を記入してください。順番が来たら動きや雰囲気についてご連絡します。",
+    "ko": "요청을 작성하세요. 차례가 되면 동작과 분위기를 논의하기 위해 연락드립니다.",
+    "en": "Describe your request. I’ll contact you about the motion and mood when it’s your turn."
+  },
+  "確認草稿、報價後收全款。": {
+    "zh-Hans": "确认草稿、报价后收全款。",
+    "ja": "ラフと見積もりの確認後に全額お支払いください。",
+    "ko": "러프와 견적 확인 후 전액 결제합니다.",
+    "en": "Pay in full after approving the sketch and quote."
+  },
+  "確認插圖、製作加購動畫，透過 Google Drive 交付。": {
+    "zh-Hans": "确认插图、制作加购动画，通过 Google Drive 交付。",
+    "ja": "イラストの確認後、ご購入のアニメを制作し、Google Driveで納品します。",
+    "ko": "일러스트 확인 후 추가한 애니메이션을 제작하고 Google Drive로 전달합니다.",
+    "en": "Approve the illustration. I’ll make the animation if ordered, then deliver via Google Drive."
+  }
+}

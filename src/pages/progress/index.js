@@ -1,3 +1,4 @@
+import { setText, t } from "../../shared/i18n.js";
 import "../../shared/navigation.js";
 import { pageApi, integrationConfig } from "../../features/orders/api.js";
 import { boardColumns } from "../../features/orders/board-view.js";
@@ -32,10 +33,15 @@ function renderBoard(message = "尚未取得進度") {
     }),
   );
   if (!hasSnapshot) return;
-  status.textContent = result.total
-    ? `共 ${result.total} 件${deliveredLoaded ? "" : "未交稿"}委託 · 未交稿依委託順序排列${deliveredLoaded ? "；已交稿依最後更新由新到舊排列" : ""}`
-    : "目前沒有符合條件的委託，可切換其他類型或附加狀態";
-  if (!deliveredLoaded) status.textContent += "；已交稿尚未載入。";
+  const count = result.total;
+  setText(status, () => {
+    const key = !count
+      ? "目前沒有符合條件的委託，可切換其他類型或附加狀態"
+      : deliveredLoaded
+        ? "共 {count} 件委託 · 未交稿依委託順序排列；已交稿依最後更新由新到舊排列"
+        : "共 {count} 件未交稿委託 · 未交稿依委託順序排列";
+    return t(key, { count }) + (deliveredLoaded ? "" : t("；已交稿尚未載入。"));
+  });
 }
 
 async function load(includeDelivered = false) {
@@ -48,12 +54,14 @@ async function load(includeDelivered = false) {
   list.setAttribute("aria-busy", "true");
   const label = includeDelivered ? "已交稿" : "未交稿";
   if (!hasSnapshot) renderBoard("讀取中……");
-  status.textContent = `正在讀取${label}委託……`;
+  setText(status, () => t("正在讀取{stage}委託……", { stage: t(label) }));
   try {
     const snapshot = await loadBoardOrders(api, {
       delivery: includeDelivered ? "delivered" : "active",
       onProgress(loaded, total) {
-        status.textContent = `正在讀取${label}委託：${loaded}／${total} 件……`;
+        setText(status, () =>
+          t("正在讀取{stage}委託：{loaded}／{total} 件……", { stage: t(label), loaded, total }),
+        );
       },
     });
     orders = includeDelivered ? mergeDeliveredOrders(orders, snapshot) : snapshot;
@@ -63,12 +71,14 @@ async function load(includeDelivered = false) {
     if (!includeDelivered) list.scrollLeft = 0;
   } catch (error) {
     if (!hasSnapshot) renderBoard();
-    status.textContent =
+    setText(
+      status,
       error.code === "NOT_CONFIGURED"
         ? "工作進度尚未開放，繪師啟用後會在這裡公開工作。"
         : error.code === "NETWORK"
           ? "暫時無法讀取最新進度，請稍後重試。"
-          : error.message;
+          : error.message,
+    );
   } finally {
     busy = false;
     controls.forEach((control) => {

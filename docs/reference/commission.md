@@ -40,7 +40,7 @@
 
 2026-09-23 新增第一步說明圖片：貼圖包在款式選項前顯示數量折扣圖 `sticker-discounts.png`；小動圖在方案選項前顯示交付格式圖 `chibi-03.png`。兩者均取自 `public/assets/forms/`，只隨對應類型顯示，可另開原圖閱讀；圖片不是填答欄位，也不加入草稿或計價資料。
 
-`src/features/commission/validation.js` 維護本機欄位檢查及繁中錯誤文字，`reference.js` 管理圖片預覽與 Object URL 釋放。價格與檔案限制的動態提示取自設定；固定選項文字、規則敘述及此文件仍需隨費率變更同步核對。
+`src/features/commission/validation.js` 維護本機欄位檢查及繁中錯誤原文，`reference.js` 管理圖片預覽與 Object URL 釋放。介面按目前語言顯示規則、驗證提示與預估明細，保留第 4 版草稿與送件資料的原始欄位值。價格與檔案限制的動態提示取自設定，調整費率時請一併核對固定選項、規則敘述、`content/i18n/` 譯文及此文件。
 
 ## 目前計價規則
 

@@ -1,0 +1,146 @@
+{
+  "登出": {
+    "zh-Hans": "退出登录",
+    "ja": "ログアウト",
+    "ko": "로그아웃",
+    "en": "Sign out"
+  },
+  "管理員登入": {
+    "zh-Hans": "管理员登录",
+    "ja": "管理者ログイン",
+    "ko": "관리자 로그인",
+    "en": "Admin sign-in"
+  },
+  "透過 Telegram 登入": {
+    "zh-Hans": "通过 Telegram 登录",
+    "ja": "Telegramでログイン",
+    "ko": "Telegram 로그인",
+    "en": "Sign in with Telegram"
+  },
+  "使用 Telegram 登入": {
+    "zh-Hans": "使用 Telegram 登录",
+    "ja": "Telegramでログインする",
+    "ko": "Telegram으로 로그인",
+    "en": "Continue with Telegram"
+  },
+  "Telegram 驗證會在另一個視窗開啟，完成後此頁會自動登入。同一瀏覽器會保留登入 3 天，重新整理或關閉後再開啟仍可使用；登出或到期後需重新登入。": {
+    "zh-Hans": "Telegram 验证会在另一个窗口打开，完成后此页会自动登录。同一浏览器会保留登录 3 天，刷新或关闭后再打开仍可使用；退出登录或到期后需重新登录。",
+    "ja": "Telegramの認証は別ウィンドウで開きます。完了するとこのページで自動的にログインします。同じブラウザでは再読み込みや再起動後も3日間ログインが維持されます。ログアウト後や期限切れの際は再度ログインしてください。",
+    "ko": "다른 창에서 Telegram 인증을 마치면 이 페이지에 자동으로 로그인됩니다. 같은 브라우저에서는 새로고침하거나 다시 열어도 3일 동안 유지됩니다. 로그아웃 또는 만료 후에는 다시 로그인하세요.",
+    "en": "Verify in the separate Telegram window. This page will sign you in automatically. You stay signed in for 3 days in this browser, even after reloading or reopening it. Sign in again after signing out or expiry."
+  },
+  "取消登入": {
+    "zh-Hans": "取消登录",
+    "ja": "ログインをキャンセル",
+    "ko": "로그인 취소",
+    "en": "Cancel sign-in"
+  },
+  "重試完成登入": {
+    "zh-Hans": "重试完成登录",
+    "ja": "ログインを再試行",
+    "ko": "로그인 다시 시도",
+    "en": "Retry sign-in"
+  },
+  "關閉": {
+    "zh-Hans": "关闭",
+    "ja": "閉じる",
+    "ko": "닫기",
+    "en": "Close"
+  },
+  "繼續編輯": {
+    "zh-Hans": "继续编辑",
+    "ja": "編集を続ける",
+    "ko": "계속 편집",
+    "en": "Keep editing"
+  },
+  "登入已結束，請重新登入。": {
+    "zh-Hans": "登录已结束，请重新登录。",
+    "ja": "セッションが終了しました。再度ログインしてください。",
+    "ko": "로그인이 종료되었습니다. 다시 로그인하세요.",
+    "en": "Session ended. Sign in again."
+  },
+  "登入已滿 3 天或已到期，請重新透過 Telegram 登入。": {
+    "zh-Hans": "登录已满 3 天或已到期，请重新通过 Telegram 登录。",
+    "ja": "3日が経過したか期限切れです。Telegramで再度ログインしてください。",
+    "ko": "로그인한 지 3일이 지났거나 만료되었습니다. Telegram으로 다시 로그인하세요.",
+    "en": "Your 3-day session has ended or expired. Sign in again with Telegram."
+  },
+  "已登出。": {
+    "zh-Hans": "已退出登录。",
+    "ja": "ログアウトしました。",
+    "ko": "로그아웃되었습니다.",
+    "en": "Signed out."
+  },
+  "登入狀態已在其他分頁變更，請重新整理或登入。": {
+    "zh-Hans": "登录状态已在其他标签页更改，请刷新或登录。",
+    "ja": "別のタブでログイン状態が変わりました。再読み込みまたは再ログインしてください。",
+    "ko": "다른 탭에서 로그인 상태가 변경되었습니다. 새로고침하거나 로그인하세요.",
+    "en": "Your session changed in another tab. Refresh or sign in."
+  },
+  "登入已失效或管理權限已移除，請重新登入。": {
+    "zh-Hans": "登录已失效或管理权限已移除，请重新登录。",
+    "ja": "ログインが無効か、管理権限が解除されました。再度ログインしてください。",
+    "ko": "로그인이 만료되었거나 관리 권한이 삭제되었습니다. 다시 로그인하세요.",
+    "en": "Session expired or admin access was removed. Sign in again."
+  },
+  "管理服務尚未設定，請由維護者完成串接。": {
+    "zh-Hans": "管理服务尚未配置，请由维护人员完成连接。",
+    "ja": "管理サービスが未設定です。管理者による設定が必要です。",
+    "ko": "관리 서비스 연결 설정이 필요합니다. 유지보수 담당자에게 문의하세요.",
+    "en": "The site maintainer needs to configure the admin service."
+  },
+  "登入已逾時，請重新登入。": {
+    "zh-Hans": "登录已超时，请重新登录。",
+    "ja": "ログインの有効期限が切れました。再度ログインしてください。",
+    "ko": "로그인 시간이 만료되었습니다. 다시 로그인하세요.",
+    "en": "Session expired. Please sign in again."
+  },
+  "登入取消或已逾時，請重新登入。": {
+    "zh-Hans": "登录取消或已超时，请重新登录。",
+    "ja": "認証がキャンセルされたか期限切れです。再度ログインしてください。",
+    "ko": "로그인이 취소되었거나 만료되었습니다. 다시 로그인하세요.",
+    "en": "Sign-in cancelled or expired. Please sign in again."
+  },
+  "登入已逾時或已使用，請重新登入。": {
+    "zh-Hans": "登录已超时或已使用，请重新登录。",
+    "ja": "認証が期限切れか使用済みです。再度ログインしてください。",
+    "ko": "인증이 만료되었거나 이미 사용되었습니다. 다시 로그인하세요.",
+    "en": "Authorization expired or was already used. Sign in again."
+  },
+  "登入票證已逾時，請重新登入。": {
+    "zh-Hans": "登录票证已超时，请重新登录。",
+    "ja": "ログインチケットの期限が切れました。再度ログインしてください。",
+    "ko": "인증 티켓이 만료되었습니다. 다시 로그인하세요.",
+    "en": "Sign-in ticket expired. Please sign in again."
+  },
+  "這個 Telegram 帳號沒有管理權限。": {
+    "zh-Hans": "这个 Telegram 账号没有管理权限。",
+    "ja": "このTelegramアカウントには管理権限がありません。",
+    "ko": "이 Telegram 계정에는 관리 권한이 없습니다.",
+    "en": "This Telegram account has no admin access."
+  },
+  "這個帳號沒有管理權限。": {
+    "zh-Hans": "这个账号没有管理权限。",
+    "ja": "このアカウントには管理権限がありません。",
+    "ko": "이 계정에는 관리 권한이 없습니다.",
+    "en": "This account has no admin access."
+  },
+  "請先登入管理後台。": {
+    "zh-Hans": "请先登录管理后台。",
+    "ja": "先に管理画面にログインしてください。",
+    "ko": "먼저 관리자 로그인을 하세요.",
+    "en": "Sign in as an admin first."
+  },
+  "登入已失效或管理權限已移除。": {
+    "zh-Hans": "登录已失效或管理权限已移除。",
+    "ja": "ログインが無効か、管理権限が解除されました。",
+    "ko": "로그인이 만료되었거나 관리 권한이 삭제되었습니다.",
+    "en": "Session expired or admin access was removed."
+  },
+  "暫時無法驗證 Telegram 登入。": {
+    "zh-Hans": "暂时无法验证 Telegram 登录。",
+    "ja": "Telegramの認証ができません。",
+    "ko": "지금 Telegram 로그인을 확인할 수 없습니다.",
+    "en": "Can’t verify Telegram sign-in at the moment."
+  }
+}

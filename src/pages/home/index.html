@@ -30,7 +30,7 @@
         </div>
         <div class="hero-stage">
           <div class="hero-reel wrap" aria-label="精選動畫">
-            <figure class="reel-side reel-chibi">
+            <figure translate="no" class="reel-side reel-chibi">
               <video
                 data-autoplay
                 data-src="./{{HERO_CHIBI_SRC}}"
@@ -46,7 +46,7 @@
               <figcaption class="sr-only">{{HERO_CHIBI_TITLE}}</figcaption>
               <span class="video-notice" hidden></span>
             </figure>
-            <figure class="reel-main">
+            <figure translate="no" class="reel-main">
               <video
                 id="hero-video"
                 data-autoplay
@@ -63,7 +63,7 @@
               <figcaption class="sr-only">{{HERO_MAIN_TITLE}}</figcaption>
               <span class="video-notice" hidden></span>
             </figure>
-            <figure class="reel-side reel-animation">
+            <figure translate="no" class="reel-side reel-animation">
               <video
                 data-autoplay
                 data-src="./{{HERO_SIDE_SRC}}"
@@ -161,7 +161,7 @@
               <p>有預算、希望完成的時間，或商用、直播相關需求，也請一併說明，方便討論。</p>
             </div>
           </details>
-          <a class="button button-primary commission-entry" href="./commission/"
+          <a class="button button-primary commission-entry" data-page-link href="./commission/"
             >開始填寫委託
             <svg class="icon" aria-hidden="true">
               <use href="#arrow-right" /></svg

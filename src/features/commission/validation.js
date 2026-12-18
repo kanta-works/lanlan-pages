@@ -19,7 +19,7 @@ export function contactError(channel, value) {
   return "請提供有效的 Facebook 個人頁面 HTTPS 連結。";
 }
 
-/** 必填提示由本站提供繁中用語，不依賴作業系統的瀏覽器語言。 */
+/** 回傳繁中訊息鍵，交由畫面依選定的語言顯示。 */
 export function fieldError(control) {
   if (control.validity.customError) return control.validationMessage;
   if (control.validity.valueMissing) {

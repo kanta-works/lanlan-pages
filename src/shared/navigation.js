@@ -1,3 +1,4 @@
+import "./language-picker.js";
 import { pageApi, integrationConfig } from "../features/orders/api.js";
 import { createAdminSession } from "../features/orders/admin-session.js";
 import { createAdminAccess } from "../features/orders/admin-access.js";

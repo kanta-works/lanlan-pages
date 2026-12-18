@@ -1,9 +1,21 @@
 <header class="site-header wrap">
-  <a class="brand" href="{{ROOT}}" aria-label="爛爛 LANLAN 首頁"
+  <a class="brand" data-page-link href="{{ROOT}}" aria-label="爛爛 LANLAN 首頁"
     ><span>爛爛</span><span class="brand-en">LANLAN</span></a
   >
   <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="main-nav">
     選單 <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
   </button>
   <nav id="main-nav" aria-label="主要導覽">{{NAV_LINKS}}</nav>
+  <label class="language-picker" hidden>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <ellipse cx="12" cy="12" rx="4" ry="9" />
+      <path d="M3 12h18" />
+    </svg>
+    <span id="language-name" translate="no"></span>
+    <select id="language" aria-label="顯示語言" aria-describedby="language-name">
+      <option value="">跟隨瀏覽器</option>
+      {{LANGUAGE_OPTIONS}}
+    </select>
+  </label>
 </header>

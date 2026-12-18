@@ -1,12 +1,15 @@
+import { setText, t } from "../../shared/i18n.js";
 import { formatPriceRange } from "./pricing.js";
 import { estimateLabel } from "./review.js";
 import { populateList, populateDescription } from "../../shared/dom.js";
 
 export function renderEstimate(config, service, selection, estimate) {
   const label = estimateLabel(estimate);
-  document.querySelector("#commission-price").textContent = label;
-  document.querySelector("#mobile-estimate-price").textContent = label;
-  document.querySelector("#estimate-announcement").textContent = "預估金額：" + label;
+  setText(document.querySelector("#commission-price"), label);
+  setText(document.querySelector("#mobile-estimate-price"), label);
+  setText(document.querySelector("#estimate-announcement"), () =>
+    t("預估金額：{price}", { price: t(label) }),
+  );
   populateDescription(
     "#estimate-breakdown",
     estimate.items.map((item) => [
@@ -23,11 +26,14 @@ export function renderEstimate(config, service, selection, estimate) {
     complexity
       ? Array.from(
           { length: characterCount },
-          (_, index) =>
-            `角色 ${index + 1}：+${formatPriceRange(complexity.min, complexity.max, estimate.currency)}`,
+          (_, index) => () =>
+            t("角色 {number}：+{price}", {
+              number: index + 1,
+              price: formatPriceRange(complexity.min, complexity.max, estimate.currency),
+            }),
         )
       : complexityPercent
-        ? [`角色複雜費：+${complexityPercent.min}% ~ ${complexityPercent.max}%（折扣與商用加價後小計）`]
+        ? [() => t("角色複雜費：+{min}% ~ {max}%（折扣與商用加價後小計）", complexityPercent)]
         : [],
   );
 }

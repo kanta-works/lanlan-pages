@@ -1,0 +1,404 @@
+{
+  "作品管理｜爛爛 LANLAN": {
+    "zh-Hans": "作品管理｜爛爛 LANLAN",
+    "ja": "作品管理｜爛爛 LANLAN",
+    "ko": "작품 관리 · 爛爛 LANLAN",
+    "en": "Manage artworks · 爛爛 LANLAN"
+  },
+  "作品管理後台，僅供已授權的管理員使用。": {
+    "zh-Hans": "作品管理后台，仅供已授权的管理员使用。",
+    "ja": "許可された管理者専用の作品管理ページです。",
+    "ko": "승인된 관리자 전용 작품 관리 페이지입니다.",
+    "en": "Artwork management for authorized admins only."
+  },
+  "保存草稿、預覽作品，再發布到作品集。": {
+    "zh-Hans": "保存草稿、预览作品，再发布到作品集。",
+    "ja": "下書きを保存し、プレビューを確認して作品集に公開します。",
+    "ko": "초안을 저장한 뒤 미리 보고 포트폴리오에 게시하세요.",
+    "en": "Save a draft and preview it before publishing to the portfolio."
+  },
+  "僅限指定的管理員使用。完成登入後會回到作品管理。": {
+    "zh-Hans": "仅限指定的管理员使用。完成登录后会回到作品管理。",
+    "ja": "指定の管理者専用です。ログイン後、作品管理に戻ります。",
+    "ko": "지정된 관리자만 이용할 수 있습니다. 로그인 후 작품 관리로 돌아옵니다.",
+    "en": "Designated admins only. You’ll return to artwork management after signing in."
+  },
+  "前往 Telegram 登入": {
+    "zh-Hans": "前往 Telegram 登录",
+    "ja": "Telegramログインへ",
+    "ko": "Telegram 로그인으로 이동",
+    "en": "Go to Telegram sign-in"
+  },
+  "作品清單": {
+    "zh-Hans": "作品清单",
+    "ja": "作品一覧",
+    "ko": "작품 목록",
+    "en": "Artwork list"
+  },
+  "新增作品": {
+    "zh-Hans": "新增作品",
+    "ja": "作品を追加",
+    "ko": "작품 추가",
+    "en": "Add artwork"
+  },
+  "尋找作品": {
+    "zh-Hans": "寻找作品",
+    "ja": "作品を検索",
+    "ko": "작품 검색",
+    "en": "Find artwork"
+  },
+  "作品名稱": {
+    "zh-Hans": "作品名称",
+    "ja": "作品名",
+    "ko": "작품명",
+    "en": "Artwork title"
+  },
+  "所有作品": {
+    "zh-Hans": "所有作品",
+    "ja": "すべての作品",
+    "ko": "모든 작품",
+    "en": "All works"
+  },
+  "更新狀態": {
+    "zh-Hans": "更新状态",
+    "ja": "状態を更新",
+    "ko": "상태 업데이트",
+    "en": "Refresh status"
+  },
+  "草稿與發布紀錄": {
+    "zh-Hans": "草稿与发布记录",
+    "ja": "下書きと公開履歴",
+    "ko": "초안 및 게시 기록",
+    "en": "Drafts and publication history"
+  },
+  "選擇作品後，這裡會顯示預覽。": {
+    "zh-Hans": "选择作品后，这里会显示预览。",
+    "ja": "作品を選ぶとここにプレビューが表示されます。",
+    "ko": "작품을 선택하면 여기에 미리보기가 표시됩니다.",
+    "en": "Select a work to preview it here."
+  },
+  "載入已保存的預覽": {
+    "zh-Hans": "加载已保存的预览",
+    "ja": "保存したプレビューを読み込む",
+    "ko": "저장한 미리보기 불러오기",
+    "en": "Load saved preview"
+  },
+  "作品資料": {
+    "zh-Hans": "作品信息",
+    "ja": "作品情報",
+    "ko": "작품 정보",
+    "en": "Artwork details"
+  },
+  "分類": {
+    "zh-Hans": "分类",
+    "ja": "カテゴリー",
+    "ko": "분류",
+    "en": "Category"
+  },
+  "替代文字": {
+    "zh-Hans": "替代文字",
+    "ja": "代替テキスト",
+    "ko": "대체 텍스트",
+    "en": "Alt text"
+  },
+  "作品說明": {
+    "zh-Hans": "作品说明",
+    "ja": "作品説明",
+    "ko": "작품 설명",
+    "en": "Description"
+  },
+  "作品檔案": {
+    "zh-Hans": "作品文件",
+    "ja": "作品ファイル",
+    "ko": "작품 파일",
+    "en": "Artwork file"
+  },
+  "PNG、JPG、GIF 或 MP4，每檔最多 10 MiB。GIF 最多 15 秒、MP4 最多 120 秒。編輯文字不必重傳。": {
+    "zh-Hans": "PNG、JPG、GIF 或 MP4，每个文件最多 10 MiB。GIF 最多 15 秒、MP4 最多 120 秒。编辑文字不必重新上传。",
+    "ja": "PNG、JPG、GIF、MP4。各10 MiBまで。GIFは15秒、MP4は120秒まで。文章の編集は再アップロード不要です。",
+    "ko": "PNG, JPG, GIF 또는 MP4. 파일당 최대 10 MiB. GIF는 15초, MP4는 120초까지입니다. 글만 수정할 때는 다시 올리지 않아도 됩니다.",
+    "en": "PNG, JPG, GIF or MP4 up to 10 MiB per file. GIFs up to 15 seconds and MP4s up to 120 seconds. Text edits don’t require another upload."
+  },
+  "下架會移除作品集中的展示，Git 歷史中的公開版本仍會保留。": {
+    "zh-Hans": "下架会移除作品集中的展示，Git 历史中的公开版本仍会保留。",
+    "ja": "公開を停止すると作品集から消えますが、Git履歴の公開版は残ります。",
+    "ko": "게시를 중단하면 포트폴리오에서 사라지지만 Git 기록에는 공개 버전이 남습니다.",
+    "en": "Unpublishing removes the work from the portfolio. Public versions remain in Git history."
+  },
+  "放棄這份草稿並永久刪除其暫存檔？這不會下架已公開作品。": {
+    "zh-Hans": "放弃这份草稿并永久删除其临时文件？这不会下架已公开作品。",
+    "ja": "この下書きを破棄し、一時ファイルを完全に削除しますか？公開済みの作品には影響しません。",
+    "ko": "이 초안을 버리고 임시 파일을 영구 삭제할까요? 게시된 작품은 유지됩니다.",
+    "en": "Discard this draft and permanently delete its temporary file? Published work will stay online."
+  },
+  "確認放棄草稿": {
+    "zh-Hans": "确认放弃草稿",
+    "ja": "下書きの破棄を確定",
+    "ko": "초안 삭제 확인",
+    "en": "Confirm discard"
+  },
+  "儲存草稿": {
+    "zh-Hans": "保存草稿",
+    "ja": "下書き保存",
+    "ko": "초안 저장",
+    "en": "Save draft"
+  },
+  "儲存並發布": {
+    "zh-Hans": "保存并发布",
+    "ja": "保存して公開",
+    "ko": "저장 및 게시",
+    "en": "Save and publish"
+  },
+  "下架作品": {
+    "zh-Hans": "下架作品",
+    "ja": "公開を停止",
+    "ko": "게시 중단",
+    "en": "Unpublish"
+  },
+  "放棄草稿": {
+    "zh-Hans": "放弃草稿",
+    "ja": "下書きを破棄",
+    "ko": "초안 삭제",
+    "en": "Discard draft"
+  },
+  "重試清理暫存": {
+    "zh-Hans": "重试清理临时文件",
+    "ja": "一時ファイル削除を再試行",
+    "ko": "임시 파일 정리 재시도",
+    "en": "Retry cleanup"
+  },
+  "草稿": {
+    "zh-Hans": "草稿",
+    "ja": "下書き",
+    "ko": "초안",
+    "en": "Draft"
+  },
+  "等待處理": {
+    "zh-Hans": "等待处理",
+    "ja": "待機中",
+    "ko": "대기 중",
+    "en": "Queued"
+  },
+  "處理中": {
+    "zh-Hans": "处理中",
+    "ja": "処理中",
+    "ko": "처리 중",
+    "en": "Processing"
+  },
+  "作品已保存": {
+    "zh-Hans": "作品已保存",
+    "ja": "保存済み",
+    "ko": "작품 저장됨",
+    "en": "Saved"
+  },
+  "等待部署": {
+    "zh-Hans": "等待部署",
+    "ja": "デプロイ待ち",
+    "ko": "배포 대기",
+    "en": "Awaiting deployment"
+  },
+  "已上線": {
+    "zh-Hans": "已上线",
+    "ja": "公開済み",
+    "ko": "게시됨",
+    "en": "Published"
+  },
+  "處理失敗": {
+    "zh-Hans": "处理失败",
+    "ja": "処理失敗",
+    "ko": "처리 실패",
+    "en": "Processing failed"
+  },
+  "已放棄": {
+    "zh-Hans": "已放弃",
+    "ja": "破棄済み",
+    "ko": "삭제됨",
+    "en": "Discarded"
+  },
+  "已由新版本接續": {
+    "zh-Hans": "已由新版本接续",
+    "ja": "新版に移行済み",
+    "ko": "새 버전으로 대체됨",
+    "en": "Superseded"
+  },
+  "已下架": {
+    "zh-Hans": "已下架",
+    "ja": "公開停止済み",
+    "ko": "게시 중단됨",
+    "en": "Unpublished"
+  },
+  "作品預覽": {
+    "zh-Hans": "作品预览",
+    "ja": "プレビュー",
+    "ko": "작품 미리보기",
+    "en": "Preview"
+  },
+  "預覽無法載入，請確認檔案或稍後重試。": {
+    "zh-Hans": "预览无法加载，请确认文件或稍后重试。",
+    "ja": "プレビューを読み込めません。ファイルを確認するか後でお試しください。",
+    "ko": "미리보기를 불러올 수 없습니다. 파일을 확인하거나 나중에 다시 시도하세요.",
+    "en": "Can’t load the preview. Check the file or try again later."
+  },
+  "作品操作未完成，請保留此頁重試。": {
+    "zh-Hans": "作品操作未完成，请保留此页重试。",
+    "ja": "操作が完了していません。このページで再試行してください。",
+    "ko": "작업이 완료되지 않았습니다. 이 페이지에서 다시 시도하세요.",
+    "en": "Action incomplete. Keep the page open and retry."
+  },
+  "暫存待清理": {
+    "zh-Hans": "临时文件待清理",
+    "ja": "一時ファイル削除待ち",
+    "ko": "임시 파일 정리 대기",
+    "en": "Cleanup pending"
+  },
+  "共 {count} 件作品；清單包含已保存的版本，發布紀錄顯示網站更新狀態。": {
+    "zh-Hans": "共 {count} 件作品；清单包含已保存的版本，发布记录显示网站更新状态。",
+    "ja": "計{count}点。保存済みの作品を表示中です。サイトの更新状況は公開履歴で確認できます。",
+    "ko": "작품 {count}개. 목록에는 저장된 버전이 포함되며 사이트 업데이트 상태는 게시 기록에서 확인하세요.",
+    "en": "Works · {count}. The list includes saved versions. Check publication history for site updates."
+  },
+  "編輯作品": {
+    "zh-Hans": "编辑作品",
+    "ja": "作品を編集",
+    "ko": "작품 편집",
+    "en": "Edit artwork"
+  },
+  "草稿不會公開；發布後才會加入公開倉庫及網站。": {
+    "zh-Hans": "草稿不会公开；发布后才会加入公开仓库及网站。",
+    "ja": "下書きは非公開です。公開後に公開リポジトリとサイトに追加されます。",
+    "ko": "초안은 비공개입니다. 게시해야 공개 저장소와 사이트에 추가됩니다.",
+    "en": "Drafts are private. Publishing adds the work to the public repository and website."
+  },
+  "重試發布": {
+    "zh-Hans": "重试发布",
+    "ja": "公開を再試行",
+    "ko": "게시 재시도",
+    "en": "Retry publication"
+  },
+  "確認下架": {
+    "zh-Hans": "确认下架",
+    "ja": "公開停止を確定",
+    "ko": "게시 중단 확인",
+    "en": "Confirm unpublish"
+  },
+  "重試清理草稿": {
+    "zh-Hans": "重试清理草稿",
+    "ja": "下書き削除を再試行",
+    "ko": "초안 정리 재시도",
+    "en": "Retry draft cleanup"
+  },
+  "已保存：{file}。這份草稿的檔案已固定；需要換檔可放棄草稿後重新編輯。": {
+    "zh-Hans": "已保存：{file}。这份草稿的文件已固定；需要更换文件可放弃草稿后重新编辑。",
+    "ja": "保存済み：{file}。このファイルは固定されています。差し替えるには下書きを破棄して再編集してください。",
+    "ko": "저장됨 · {file}. 파일이 고정되었습니다. 바꾸려면 초안을 버리고 다시 편집하세요.",
+    "en": "Saved · {file}. The file is locked to this draft. To replace it, discard the draft and edit again."
+  },
+  "尚有未儲存內容，請先儲存草稿，或按「放棄草稿」確認放棄。": {
+    "zh-Hans": "尚有未保存内容，请先保存草稿，或点击「放弃草稿」确认放弃。",
+    "ja": "未保存の内容があります。下書きを保存するか「下書きを破棄」を押して確認してください。",
+    "ko": "저장하지 않은 내용이 있습니다. 초안을 저장하거나 ‘초안 삭제’를 눌러 확인하세요.",
+    "en": "You have unsaved changes. Save a draft or select “Discard draft” and confirm."
+  },
+  "請選擇作品檔案。": {
+    "zh-Hans": "请选择作品文件。",
+    "ja": "作品ファイルを選択してください。",
+    "ko": "작품 파일을 선택하세요.",
+    "en": "Select an artwork file."
+  },
+  "請重新選擇原檔完成上傳。": {
+    "zh-Hans": "请重新选择原文件完成上传。",
+    "ja": "元のファイルを再選択してアップロードを完了してください。",
+    "ko": "업로드를 완료하려면 원본을 다시 선택하세요.",
+    "en": "Reselect the original file to finish uploading."
+  },
+  "正在上傳作品，請保持此頁開啟……": {
+    "zh-Hans": "正在上传作品，请保持此页打开……",
+    "ja": "アップロード中です。このページを閉じないでください…",
+    "ko": "업로드 중입니다. 이 페이지를 닫지 마세요…",
+    "en": "Uploading artwork. Keep this page open…"
+  },
+  "預覽已準備完成，儲存草稿後才會上傳。": {
+    "zh-Hans": "预览已准备完成，保存草稿后才会上传。",
+    "ja": "プレビューの準備ができました。下書き保存時にアップロードします。",
+    "ko": "미리보기 준비 완료. 초안을 저장할 때 업로드합니다.",
+    "en": "Preview ready. The file uploads when you save the draft."
+  },
+  "草稿已保存，尚未公開。": {
+    "zh-Hans": "草稿已保存，尚未公开。",
+    "ja": "下書きを保存しました。まだ公開されていません。",
+    "ko": "초안이 저장되었습니다. 아직 비공개입니다.",
+    "en": "Draft saved and still private."
+  },
+  "發布工作已保存，但 GitHub 尚未接收，請稍後從發布紀錄重試。": {
+    "zh-Hans": "发布工作已保存，但 GitHub 尚未接收，请稍后从发布记录重试。",
+    "ja": "公開処理を保存しましたが、GitHubは未受信です。後で公開履歴から再試行してください。",
+    "ko": "게시 작업은 저장되었지만 GitHub가 아직 받지 못했습니다. 나중에 게시 기록에서 다시 시도하세요.",
+    "en": "Publication saved. GitHub hasn’t received it yet. Retry from publication history later."
+  },
+  "已送出發布，請從發布紀錄查看處理結果。": {
+    "zh-Hans": "已提交发布，请从发布记录查看处理结果。",
+    "ja": "公開をリクエストしました。公開履歴で結果をご確認ください。",
+    "ko": "게시 요청을 보냈습니다. 게시 기록에서 결과를 확인하세요.",
+    "en": "Publication requested. Check publication history for the result."
+  },
+  "請確認公開變更後按「確認下架」，網站會在部署完成後移除這件作品。": {
+    "zh-Hans": "请确认公开变更后点击「确认下架」，网站会在部署完成后移除这件作品。",
+    "ja": "変更を確認し「公開停止を確定」を押してください。デプロイ後に作品が削除されます。",
+    "ko": "공개 변경 내용을 검토한 뒤 ‘게시 중단 확인’을 누르세요. 배포 후 작품이 삭제됩니다.",
+    "en": "Review the public change and select “Confirm unpublish”. The site will remove this work after deployment."
+  },
+  "預覽完整性檢查失敗。": {
+    "zh-Hans": "预览完整性检查失败。",
+    "ja": "プレビューの整合性確認に失敗しました。",
+    "ko": "미리보기 무결성 확인에 실패했습니다.",
+    "en": "Preview integrity check failed."
+  },
+  "已核對原檔並清理暫存。": {
+    "zh-Hans": "已核对原文件并清理临时文件。",
+    "ja": "原本を確認し、一時ファイルを削除しました。",
+    "ko": "원본을 확인하고 임시 파일을 정리했습니다.",
+    "en": "Original verified and temporary files cleared."
+  },
+  "暫時無法載入作品，請按「更新狀態」重試。": {
+    "zh-Hans": "暂时无法加载作品，请点击「更新状态」重试。",
+    "ja": "作品を読み込めません。「状態を更新」で再試行してください。",
+    "ko": "작품을 불러올 수 없습니다. ‘상태 업데이트’를 눌러 다시 시도하세요.",
+    "en": "Can’t load artwork. Select “Refresh status” to retry."
+  },
+  "已清除此瀏覽器的登入。伺服器登出結果尚未確認，原登入會依期限失效。": {
+    "zh-Hans": "已清除此浏览器的登录。服务器退出登录结果尚未确认，原登录会依期限失效。",
+    "ja": "このブラウザからログアウトしました。サーバー側は未確認ですが、元のセッションは期限で無効になります。",
+    "ko": "이 브라우저에서 로그아웃했습니다. 서버 결과는 확인되지 않았으나 기존 세션은 기한에 만료됩니다.",
+    "en": "Signed out in this browser. Server sign-out is unconfirmed. The original session will expire as scheduled."
+  },
+  "只接受 PNG、JPG、GIF、MP4。": {
+    "zh-Hans": "只接受 PNG、JPG、GIF、MP4。",
+    "ja": "PNG、JPG、GIF、MP4のみ受け付けます。",
+    "ko": "PNG, JPG, GIF, MP4만 가능합니다.",
+    "en": "Use PNG, JPG, GIF or MP4."
+  },
+  "作品每檔上限為 10 MiB。": {
+    "zh-Hans": "每个作品文件最大 10 MiB。",
+    "ja": "作品は1件10 MiBまでです。",
+    "ko": "작품 파일당 최대 10 MiB입니다.",
+    "en": "Each artwork file must be 10 MiB or less."
+  },
+  "請填寫作品名稱。": {
+    "zh-Hans": "请填写作品名称。",
+    "ja": "作品名を入力してください。",
+    "ko": "작품명을 입력하세요.",
+    "en": "Enter an artwork title."
+  },
+  "作品文字格式不正確或過長。": {
+    "zh-Hans": "作品文字格式不正确或过长。",
+    "ja": "作品情報の形式または長さが正しくありません。",
+    "ko": "작품 정보 형식이 잘못되었거나 너무 깁니다.",
+    "en": "Artwork text is too long or has an invalid format."
+  },
+  "無法確認作品操作結果，請保留此頁並更新狀態，或重試同一份內容。": {
+    "zh-Hans": "无法确认作品操作结果，请保留此页并更新状态，或重试同一份内容。",
+    "ja": "操作結果を確認できません。このページで状態を更新するか同じ内容で再試行してください。",
+    "ko": "결과를 확인할 수 없습니다. 이 페이지에서 상태를 업데이트하거나 같은 내용으로 다시 시도하세요.",
+    "en": "Can’t confirm the result. Keep this page open and refresh the status or retry the same request."
+  }
+}

@@ -1,5 +1,6 @@
+import { setText } from "../../shared/i18n.js";
 import { ATTACHMENT_TYPES, ATTACHMENT_MAX_BYTES } from "./attachment-contract.js";
-import { element } from "./presentation.js";
+import { element, uiElement } from "./presentation.js";
 
 /** 只有管理員按下檢視才讀取附件；關閉視窗或登出即撤銷記憶體網址。 */
 export function setupAttachments(container, api, getToken, onAuthError) {
@@ -18,10 +19,10 @@ export function setupAttachments(container, api, getToken, onAuthError) {
     if (!files.length) return;
     const active = generation;
     container.hidden = false;
-    container.append(element("h3", `參考檔案（${files.length}）`));
+    container.append(uiElement("h3", `參考檔案（${files.length}）`));
     files.forEach((file, index) => {
       const item = element("div", undefined, "attachment-item");
-      const button = element("button", "載入預覽／下載", "button button-secondary");
+      const button = uiElement("button", "載入預覽／下載", "button button-secondary");
       button.type = "button";
       const status = element("p", "", "field-hint");
       status.setAttribute("role", "status");
@@ -32,7 +33,7 @@ export function setupAttachments(container, api, getToken, onAuthError) {
       );
       button.addEventListener("click", async () => {
         button.disabled = true;
-        status.textContent = "正在讀取附件……";
+        setText(status, "正在讀取附件……");
         try {
           const result = await api(
             "admin.attachment",
@@ -59,20 +60,20 @@ export function setupAttachments(container, api, getToken, onAuthError) {
             img.alt = file.name;
             img.addEventListener("error", () => {
               img.hidden = true;
-              status.textContent = "此圖片無法預覽，仍可下載原檔。";
+              setText(status, "此圖片無法預覽，仍可下載原檔。");
             });
             item.append(img);
           }
-          const download = element("a", "下載原檔", "button button-secondary");
+          const download = uiElement("a", "下載原檔", "button button-secondary");
           download.href = url;
           download.download = file.name;
           item.append(download);
           button.hidden = true;
-          status.textContent = "附件已載入。";
+          setText(status, "附件已載入。");
         } catch (error) {
           if (active !== generation) return;
           if (["AUTH", "FORBIDDEN"].includes(error.code)) onAuthError(error);
-          else status.textContent = error.message || "附件讀取失敗，請重試。";
+          else setText(status, error.message || "附件讀取失敗，請重試。");
         } finally {
           if (active === generation) button.disabled = false;
         }

@@ -1,3 +1,4 @@
+import { setText, t } from "../../shared/i18n.js";
 import {
   ARTWORK_CATEGORIES,
   ARTWORK_STATES,
@@ -34,7 +35,7 @@ export function setupArtworkAdmin({ api, getToken, report }) {
       ? "已下架"
       : ARTWORK_STATES[job.state] || job.state;
   function message(text) {
-    $(dialog.open ? "artwork-editor-status" : "artwork-status").textContent = text;
+    setText($(dialog.open ? "artwork-editor-status" : "artwork-status"), text);
   }
   function clearPreview() {
     $("artwork-preview-media").querySelector("video")?.pause();
@@ -51,7 +52,7 @@ export function setupArtworkAdmin({ api, getToken, report }) {
       element.controls = true;
       element.playsInline = true;
       element.preload = "metadata";
-    } else element.alt = title || "作品預覽";
+    } else element.alt = title || t("作品預覽");
     element.src = url;
     element.addEventListener("error", () => message("預覽無法載入，請確認檔案或稍後重試。"));
     host.replaceChildren(element);
@@ -99,7 +100,7 @@ export function setupArtworkAdmin({ api, getToken, report }) {
         const title = document.createElement("strong");
         title.textContent = work.title;
         const label = document.createElement("span");
-        label.textContent = ARTWORK_CATEGORIES[work.category];
+        setText(label, ARTWORK_CATEGORIES[work.category]);
         button.append(image, title, label);
         button.addEventListener("click", () => open(work, null, button));
         return button;
@@ -120,7 +121,12 @@ export function setupArtworkAdmin({ api, getToken, report }) {
         const button = document.createElement("button");
         button.className = "artwork-job button";
         button.type = "button";
-        button.textContent = `${job.work.title} · ${jobState(job)}${job.cleanup === "pending" && (job.commitSha || job.state === "cancelled") ? " · 暫存待清理" : ""}`;
+        const cleanup = job.cleanup === "pending" && (job.commitSha || job.state === "cancelled");
+        setText(button, () =>
+          [job.work.title, t(jobState(job)), cleanup && t("暫存待清理")]
+            .filter(Boolean)
+            .join(" · "),
+        );
         button.addEventListener("click", () =>
           open(
             works.find((work) => work.id === job.work.id),
@@ -131,8 +137,13 @@ export function setupArtworkAdmin({ api, getToken, report }) {
         return button;
       }),
     );
-    $("artwork-status").textContent =
-      `共 ${visible.length} 件作品；清單包含已保存的版本，發布紀錄顯示網站更新狀態。`;
+    setText(
+      $("artwork-status"),
+      "共 {count} 件作品；清單包含已保存的版本，發布紀錄顯示網站更新狀態。",
+      {
+        count: visible.length,
+      },
+    );
   }
   async function load() {
     const epoch = generation;
@@ -174,27 +185,40 @@ export function setupArtworkAdmin({ api, getToken, report }) {
       fields[key].value = item?.[key] || (key === "category" ? "chibi" : "");
     if (work) preview(previewBase + (work.playbackSrc || work.src), work.type, work.title);
     $("artwork-preview-load").hidden = !job?.uploaded || job.cleanup === "cleaned";
-    $("artwork-editor-heading").textContent =
-      action === "delete" ? "下架作品" : work || job ? "編輯作品" : "新增作品";
-    $("artwork-editor-status").textContent = job
-      ? `${jobState(job)}。${job.error || ""}`
-      : "草稿不會公開；發布後才會加入公開倉庫及網站。";
+    setText(
+      $("artwork-editor-heading"),
+      action === "delete" ? "下架作品" : work || job ? "編輯作品" : "新增作品",
+    );
+    setText(
+      $("artwork-editor-status"),
+      job
+        ? () => [t(jobState(job)), job.error].filter(Boolean).join(" · ")
+        : "草稿不會公開；發布後才會加入公開倉庫及網站。",
+    );
     $("artwork-save").hidden = Boolean(job && job.state !== "draft");
     $("artwork-publish").hidden = Boolean(
       job && ["processing", "published", "cancelled", "superseded"].includes(job.state),
     );
-    $("artwork-publish").textContent =
-      job && job.state !== "draft" ? "重試發布" : action === "delete" ? "確認下架" : "儲存並發布";
+    setText(
+      $("artwork-publish"),
+      job && job.state !== "draft" ? "重試發布" : action === "delete" ? "確認下架" : "儲存並發布",
+    );
     $("artwork-delete").hidden = !work || Boolean(job);
     $("artwork-discard").hidden =
       !job || !["draft", "failed", "cancelled"].includes(job.state) || Boolean(job.commitSha);
-    $("artwork-discard").textContent = job?.state === "cancelled" ? "重試清理草稿" : "放棄草稿";
+    setText($("artwork-discard"), job?.state === "cancelled" ? "重試清理草稿" : "放棄草稿");
     $("artwork-cleanup").hidden = !job?.commitSha || job.cleanup !== "pending";
     $("artwork-delete-hint").hidden = action !== "delete";
     $("artwork-discard-confirm").hidden = true;
-    $("artwork-file-hint").textContent = job?.file
-      ? `已保存：${job.file.name}。這份草稿的檔案已固定；需要換檔可放棄草稿後重新編輯。`
-      : "PNG、JPG、GIF 或 MP4，每檔最多 10 MiB。GIF 最多 15 秒、MP4 最多 120 秒。編輯文字不必重傳。";
+    setText(
+      $("artwork-file-hint"),
+      job?.file
+        ? () =>
+            t("已保存：{file}。這份草稿的檔案已固定；需要換檔可放棄草稿後重新編輯。", {
+              file: job.file.name,
+            })
+        : "PNG、JPG、GIF 或 MP4，每檔最多 10 MiB。GIF 最多 15 秒、MP4 最多 120 秒。編輯文字不必重傳。",
+    );
     setBusy(false);
     dialog.showModal();
     dialog.querySelector(".dialog-body").scrollTop = 0;
@@ -298,8 +322,8 @@ export function setupArtworkAdmin({ api, getToken, report }) {
     fileInfo = null;
     file = null;
     $("artwork-delete-hint").hidden = false;
-    $("artwork-publish").textContent = "確認下架";
-    $("artwork-editor-heading").textContent = "下架作品";
+    setText($("artwork-publish"), "確認下架");
+    setText($("artwork-editor-heading"), "下架作品");
     changed = true;
     setBusy(false);
     message("請確認公開變更後按「確認下架」，網站會在部署完成後移除這件作品。");

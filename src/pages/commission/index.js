@@ -1,3 +1,4 @@
+import { bindTextNode, setAttribute, setText, t } from "../../shared/i18n.js";
 import "../../shared/navigation.js";
 import { populateList } from "../../shared/dom.js";
 import { estimateCommission, formatPriceRange } from "../../features/commission/pricing.js";
@@ -42,7 +43,7 @@ function updateEstimate() {
 }
 
 function showError(message) {
-  errorBox.textContent = message;
+  setText(errorBox, message);
   errorBox.hidden = false;
   errorBox.focus({ preventScroll: true });
 }
@@ -72,7 +73,7 @@ function showStep(target, focus = true) {
   next.hidden = target === 2;
   download.hidden = target !== 2;
   submission.showStep(target);
-  next.firstChild.textContent = target === 0 ? "下一步 " : "檢查填寫內容 ";
+  bindTextNode(next.firstChild, () => t(target === 0 ? "下一步" : "檢查填寫內容") + " ");
   clearError();
   if (focus) {
     const heading = steps[target].querySelector(".form-step-title");
@@ -97,9 +98,8 @@ form.addEventListener("change", (event) => {
 });
 function applyService() {
   const details = config.services[service];
-  document.querySelector("#commission-description").textContent =
-    config.serviceDescriptions[service];
-  document.querySelector("#commission-service-name").textContent = details.name;
+  setText(document.querySelector("#commission-description"), config.serviceDescriptions[service]);
+  setText(document.querySelector("#commission-service-name"), details.name);
   populateList("#commission-rules", details.rules);
   populateList("#commission-workflow", details.workflow);
   document.querySelector("#preparation-motion").hidden = service === "stickers";
@@ -114,43 +114,53 @@ function applyService() {
       });
   }
   reference.accept = details.referenceAccept;
-  document.querySelector("#reference-label-hint").textContent =
-    service === "stickers" ? "一份表單限同一角色，若有多個角色請分開填寫" : "最多 5 個";
-  document.querySelector("#reference-hint").textContent =
+  setText(
+    document.querySelector("#reference-label-hint"),
+    service === "stickers" ? "一份表單限同一角色，若有多個角色請分開填寫" : "最多 5 個",
+  );
+  setText(
+    document.querySelector("#reference-hint"),
     service === "stickers"
       ? "最多 5 個圖片，單檔 10 MB、合計 45 MB（PNG、JPEG、GIF、WebP、AVIF）。送出委託時會一併上傳。"
-      : "最多 5 個檔案，單檔 10 MB、合計 45 MB。送出委託時會一併上傳；較大檔案可改用下方素材連結。";
-  document.querySelector("#commercial-hint").textContent =
-    service === "stickers"
-      ? "先扣除數量與款式折扣，再將折扣後總價 ×" + details.pricing.commercialMultiplier + "。"
-      : service === "animation"
-        ? "商業用途加收 " +
-          formatPriceRange(details.pricing.commercial, undefined, details.pricing.currency) +
-          "。"
-        : "";
-  if (service !== "stickers") {
-    document.querySelector("#second-character-label").textContent =
-      service === "animation"
-        ? `雙人（+${formatPriceRange(details.pricing.secondCharacter, undefined, details.pricing.currency)}）`
-        : `雙人（+${details.pricing.secondCharacterPercent}%）`;
-    document.querySelector("#character-count-hint").textContent =
+      : "最多 5 個檔案，單檔 10 MB、合計 45 MB。送出委託時會一併上傳；較大檔案可改用下方素材連結。",
+  );
+  const { pricing } = details;
+  const price = (amount) => formatPriceRange(amount, amount, pricing.currency);
+  const commercialHint = document.querySelector("#commercial-hint");
+  if (service === "stickers") {
+    setText(commercialHint, "先扣除數量與款式折扣，再將折扣後總價 ×{factor}。", {
+      factor: pricing.commercialMultiplier,
+    });
+  } else {
+    if (service === "animation") {
+      setText(commercialHint, "商業用途加收 {price}。", { price: price(pricing.commercial) });
+    } else commercialHint.textContent = "";
+    setText(document.querySelector("#second-character-label"), "雙人（+{price}）", {
+      price:
+        service === "animation"
+          ? price(pricing.secondCharacter)
+          : pricing.secondCharacterPercent + "%",
+    });
+    setText(
+      document.querySelector("#character-count-hint"),
       service === "animation"
         ? "最多雙人，第二角色的複雜費另外計算。"
-        : "最多雙人；第二角色加收所選方案原價的 " +
-          details.pricing.secondCharacterPercent +
-          "%，不包含複雜費或加急費。";
+        : "最多雙人；第二角色加收所選方案原價的 {rate}%，不包含複雜費或加急費。",
+      { rate: pricing.secondCharacterPercent },
+    );
   }
-  const rush = details.pricing.rush;
-  document.querySelector("#rush-hint").textContent = rush
-    ? "急件加收 " +
-      formatPriceRange(rush.min, rush.max, details.pricing.currency) +
-      "，需先聯絡確認是否能安排。"
-    : "";
-  const paypalRate = details.pricing.paypalPercent;
-  const paypalPercent =
-    paypalRate.min === paypalRate.max ? paypalRate.min : `${paypalRate.min}–${paypalRate.max}`;
-  document.querySelector("#payment-hint").textContent =
-    `PayPal 按加減價後的小計加收 ${paypalPercent}% 手續費。`;
+  const { rush, paypalPercent } = pricing;
+  setText(
+    document.querySelector("#rush-hint"),
+    rush ? "急件加收 {price}，需先聯絡確認是否能安排。" : "",
+    { price: rush && formatPriceRange(rush.min, rush.max, pricing.currency) },
+  );
+  setText(document.querySelector("#payment-hint"), "PayPal 按加減價後的小計加收 {rate}% 手續費。", {
+    rate:
+      paypalPercent.min === paypalPercent.max
+        ? paypalPercent.min
+        : `${paypalPercent.min}–${paypalPercent.max}`,
+  });
   document.querySelector("#commission-read").checked = false;
   // 切換類型後沿用檔案，但立即重套 MIME 與大小限制，避免顯示過期的有效預覽。
   referencePreview.refresh();
@@ -173,14 +183,19 @@ function updateContactHint() {
     facebook: "請貼上 Facebook 個人頁面連結，例如 https://www.facebook.com/yourname。",
     discord: "請填寫 Discord 的英文使用者 ID，不是暱稱喔！",
   };
-  document.querySelector("#contact-hint").textContent =
-    messages[channel.value] || "請填寫可聯絡到你的帳號或個人頁面連結。";
-  contact.placeholder =
+  setText(
+    document.querySelector("#contact-hint"),
+    messages[channel.value] || "請填寫可聯絡到你的帳號或個人頁面連結。",
+  );
+  setAttribute(
+    contact,
+    "placeholder",
     channel.value === "facebook"
       ? "https://www.facebook.com/…"
       : channel.value === "telegram"
         ? "@你的帳號"
-        : "你的使用者 ID，是英文 ID，不是暱稱喔！";
+        : "你的使用者 ID，是英文 ID，不是暱稱喔！",
+  );
   contact.setCustomValidity("");
 }
 channel.addEventListener("change", updateContactHint);
@@ -254,8 +269,10 @@ download.addEventListener("click", () => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  document.querySelector("#download-status").textContent =
-    "已產生本機草稿。下載不會送出委託；送件結果請以此頁收件訊息為準。";
+  setText(
+    document.querySelector("#download-status"),
+    "已產生本機草稿。下載不會送出委託；送件結果請以此頁收件訊息為準。",
+  );
 });
 app.hidden = false;
 document.querySelector("#mobile-estimate").hidden = false;

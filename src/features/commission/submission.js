@@ -1,3 +1,4 @@
+import { setText } from "../../shared/i18n.js";
 import { pageApi, integrationConfig } from "../orders/api.js";
 import { attachmentManifest } from "../orders/contract.js";
 
@@ -25,12 +26,16 @@ export function setupSubmission(app, form, getSnapshot, showError, clearError) {
   let files = [];
   let uploaded = 0;
   referenceUrl.required = false;
-  document.querySelector("#submission-mode").textContent = apiUrl
-    ? "填寫需求・確認後送出"
-    : "服務尚未開放・可先下載草稿";
-  document.querySelector("#review-notice").textContent = apiUrl
-    ? "收件不代表確認報價、付款或排定交期，請等候繪師聯絡。"
-    : "目前服務尚未開放，可下載草稿；內容不會送出或加入排單。";
+  setText(
+    document.querySelector("#submission-mode"),
+    apiUrl ? "填寫需求・確認後送出" : "服務尚未開放・可先下載草稿",
+  );
+  setText(
+    document.querySelector("#review-notice"),
+    apiUrl
+      ? "收件不代表確認報價、付款或排定交期，請等候繪師聯絡。"
+      : "目前服務尚未開放，可下載草稿；內容不會送出或加入排單。",
+  );
 
   function freeze() {
     if (states.size) return;
@@ -59,12 +64,15 @@ export function setupSubmission(app, form, getSnapshot, showError, clearError) {
     freeze();
     sending = true;
     button.disabled = true;
-    status.textContent = "正在送出，請保留此頁……";
+    setText(status, "正在送出，請保留此頁……");
     try {
       if (!pending.attachments) {
         const manifest = [];
         for (const file of files) {
-          status.textContent = `正在準備參考檔案 ${manifest.length + 1}／${files.length}……`;
+          setText(status, "正在準備參考檔案 {index}／{count}……", {
+            index: manifest.length + 1,
+            count: files.length,
+          });
           const hash = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
           manifest.push({
             name: file.name,
@@ -78,7 +86,10 @@ export function setupSubmission(app, form, getSnapshot, showError, clearError) {
         pending.attachments = attachmentManifest(manifest);
       }
       for (; uploaded < files.length; uploaded += 1) {
-        status.textContent = `正在上傳參考檔案 ${uploaded + 1}／${files.length}，請保留此頁……`;
+        setText(status, "正在上傳參考檔案 {index}／{count}，請保留此頁……", {
+          index: uploaded + 1,
+          count: files.length,
+        });
         const result = await request("orders.upload", {
           ...pending,
           index: uploaded,
@@ -87,26 +98,28 @@ export function setupSubmission(app, form, getSnapshot, showError, clearError) {
         if (result?.index !== uploaded || result.uploaded !== true)
           throw new Error("無法確認附件上傳結果，請重試送出。");
       }
-      status.textContent = "檔案已準備完成，正在建立委託與傳送通知……";
+      setText(status, "檔案已準備完成，正在建立委託與傳送通知……");
       const receipt = await request("orders.submit", pending);
       if (!/^LL-[A-F0-9]{16}$/.test(receipt?.orderId)) throw new Error("收件回執格式不正確。");
       accepted = true;
-      status.textContent = `已收到委託，編號 ${receipt.orderId}。請保存編號，等候繪師確認需求與報價。`;
-      button.textContent = "已收件";
+      setText(status, "已收到委託，編號 {id}。請保存編號，等候繪師確認需求與報價。", {
+        id: receipt.orderId,
+      });
+      setText(button, "已收件");
       link.hidden = false;
-      link.href = "../progress/";
+      if (!link.href) link.href = "../progress/";
       status.focus();
     } catch (error) {
       status.textContent = "";
       showError(error.message || "無法確認收件結果，請保留此頁並重試。");
-      button.textContent = "重試送出";
+      setText(button, "重試送出");
       // 可確定未受理的錯誤才解鎖編輯；網路中斷或不明回應保留冪等重試。
       if (
         ["VALIDATION", "VERSION", "CLOSED", "RATE_LIMIT", "NOT_CONFIGURED"].includes(error.code)
       ) {
         restore();
         pending = null;
-        button.textContent = "送出委託";
+        setText(button, "送出委託");
       }
     } finally {
       sending = false;

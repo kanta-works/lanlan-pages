@@ -101,7 +101,6 @@
   color: var(--muted);
   font-size: 16px;
   font-weight: 700;
-  white-space: nowrap;
 }
 .form-steps li:not(:last-child)::after {
   content: "";
@@ -111,6 +110,7 @@
   margin-left: 14px;
 }
 .form-steps span {
+  flex-shrink: 0;
   width: 39px;
   height: 39px;
   display: grid;
@@ -177,6 +177,7 @@
 }
 .estimate-breakdown dt,
 .estimate-breakdown dd {
+  overflow-wrap: anywhere;
   margin: 0;
 }
 .estimate-breakdown dd {
@@ -821,4 +822,41 @@
 }
 .form-actions {
   flex-wrap: wrap;
+}
+
+.commission-aside,
+.commission-heading > div,
+.service-picker label,
+.form-steps li {
+  min-width: 0;
+}
+.service-picker label {
+  text-align: center;
+}
+@media (max-width: 510px) {
+  html:not(:lang(zh)) .service-picker {
+    grid-template-columns: 1fr;
+  }
+  html:not(:lang(zh)) .service-picker label {
+    justify-content: flex-start;
+    padding: 12px 16px;
+  }
+  html:not(:lang(zh)) .form-steps li {
+    flex-direction: column;
+    text-align: center;
+  }
+  html:not(:lang(zh)) .form-steps li::after {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1199px), (max-width: 365px) {
+  .estimate-breakdown {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .estimate-breakdown dd {
+    margin-bottom: 8px;
+    text-align: start;
+  }
 }

@@ -1,5 +1,6 @@
+import { setAttribute, t } from "../../shared/i18n.js";
 import { ORDER_STATUSES } from "./contract.js";
-import { element, renderProgress } from "./presentation.js";
+import { element, renderProgress, uiElement } from "./presentation.js";
 
 /** 公開頁與管理頁共用欄位及卡片外觀；管理頁另提供編輯入口。 */
 export function boardColumns({
@@ -17,21 +18,21 @@ export function boardColumns({
     .map(([key, name]) => {
       const column = element("section", undefined, `board-column column-${key}`);
       column.dataset.status = key;
-      const heading = element("h2", name);
+      const heading = uiElement("h2", name);
       heading.id = `stage-${key}`;
       column.setAttribute("aria-labelledby", heading.id);
       const cards = orders.filter((order) => order.status === key);
       const count = counts?.[key];
       const deferred = deferredStages.includes(key);
-      const badge = element(
+      const badge = uiElement(
         "span",
         deferred ? "未載入" : count === undefined ? "…" : String(count),
         "column-count",
       );
-      badge.setAttribute(
-        "aria-label",
-        deferred ? `${name}尚未載入` : count === undefined ? "件數讀取中" : `${count} 件`,
-      );
+      setAttribute(badge, "aria-label", () => {
+        if (deferred) return t("{name}尚未載入", { name: t(name) });
+        return count === undefined ? t("件數讀取中") : t("{count} 件", { count });
+      });
       const header = element("div", undefined, "column-heading");
       header.append(
         element(
@@ -45,20 +46,24 @@ export function boardColumns({
       const body = element("div", undefined, "column-cards");
       body.tabIndex = 0;
       body.setAttribute("role", "region");
-      body.setAttribute("aria-label", `${name}卡片`);
+      setAttribute(body, "aria-label", () => t("{name}卡片", { name: t(name) }));
       if (!deferred) body.append(...cards.map(renderCard));
       if (deferred) {
-        body.append(element("p", "需要時再載入已交稿委託。", "column-empty"));
-        const button = element("button", "載入已交稿", "button");
+        body.append(uiElement("p", "需要時再載入已交稿委託。", "column-empty"));
+        const button = uiElement("button", "載入已交稿", "button");
         button.type = "button";
         button.disabled = deferredDisabled;
         button.addEventListener("click", onLoadDeferred);
         body.append(button);
-      } else if (count === undefined) body.append(element("p", message, "column-empty"));
-      else if (!count) body.append(element("p", "目前沒有委託", "column-empty"));
+      } else if (count === undefined) body.append(uiElement("p", message, "column-empty"));
+      else if (!count) body.append(uiElement("p", "目前沒有委託", "column-empty"));
       else if (cards.length < count)
         body.append(
-          element("p", `已顯示 ${cards.length}／${count} 件，請載入更多。`, "column-empty"),
+          uiElement(
+            "p",
+            () => t("已顯示 {shown}／{count} 件，請載入更多。", { shown: cards.length, count }),
+            "column-empty",
+          ),
         );
       column.append(header, body);
       return column;

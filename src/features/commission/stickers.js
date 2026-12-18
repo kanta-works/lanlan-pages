@@ -1,3 +1,4 @@
+import { setText, setAttribute } from "../../shared/i18n.js";
 // 分頁只隱藏顯示，不停用款式，確保跨頁選擇仍參與 FormData 與全選狀態。
 export function setupStickers(config, form, onChange) {
   const selectAllStickers = document.querySelector("#sticker-select-all");
@@ -11,15 +12,19 @@ export function setupStickers(config, form, onChange) {
   function updateStickerSummary() {
     const selected = selectedStickers();
     const total = selected.reduce((sum, item) => sum + item.price, 0);
-    document.querySelector("#sticker-selection").textContent =
-      "已選 " + selected.length + " 款・原價小計 NT$" + formatMoney(total);
+    setText(document.querySelector("#sticker-selection"), "已選 {count} 款・原價小計 NT${total}", {
+      count: selected.length,
+      total: formatMoney(total),
+    });
     selectAllStickers.checked = selected.length === config.stickerOptions.length;
     selectAllStickers.indeterminate =
       selected.length > 0 && selected.length < config.stickerOptions.length;
     const tier = stickerDiscounts.filter((item) => selected.length >= item.count).at(-1);
-    document.querySelector("#sticker-discount-summary").textContent = tier
-      ? `已達滿 ${tier.count} 張，數量折扣 ${formatMoney(tier.amount)} 元。`
-      : `未滿 ${stickerDiscounts[0].count} 張，尚未適用數量折扣。`;
+    setText(
+      document.querySelector("#sticker-discount-summary"),
+      tier ? "已達滿 {count} 張，數量折扣 {amount} 元。" : "未滿 {count} 張，尚未適用數量折扣。",
+      { count: tier?.count || stickerDiscounts[0].count, amount: tier && formatMoney(tier.amount) },
+    );
     for (const item of document.querySelectorAll("#sticker-discount-tiers li")) {
       if (Number(item.dataset.count) === tier?.count) item.setAttribute("aria-current", "true");
       else item.removeAttribute("aria-current");
@@ -29,7 +34,10 @@ export function setupStickers(config, form, onChange) {
   for (const tier of stickerDiscounts) {
     const item = document.createElement("li");
     item.dataset.count = String(tier.count);
-    item.textContent = `滿 ${tier.count} 張折 ${formatMoney(tier.amount)}`;
+    setText(item, "滿 {count} 張折 {amount}", {
+      count: tier.count,
+      amount: formatMoney(tier.amount),
+    });
     document.querySelector("#sticker-discount-tiers").append(item);
   }
   for (const item of config.stickerOptions) {
@@ -41,10 +49,10 @@ export function setupStickers(config, form, onChange) {
     input.type = "checkbox";
     input.name = "stickerIds";
     input.value = String(item.number);
-    input.setAttribute("aria-label", "貼圖 No." + item.number + "，NT$" + item.price);
+    setAttribute(input, "aria-label", "貼圖 No.{number}，NT${price}", item);
     const img = document.createElement("img");
     img.src = "../" + item.image;
-    img.alt = "貼圖 No." + item.number + " 原始示例";
+    setAttribute(img, "alt", "貼圖 No.{number} 原始示例", item);
     img.width = 260;
     img.height = 260;
     img.loading = "lazy";

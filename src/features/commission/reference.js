@@ -1,3 +1,4 @@
+import { setText, setAttribute, t } from "../../shared/i18n.js";
 import { referenceError } from "./validation.js";
 import {
   ATTACHMENT_MAX_FILES,
@@ -38,8 +39,14 @@ export function setupReference(input, getDetails) {
     release();
     const files = [...input.files];
     validate();
-    info.textContent = files.length ? `${files.length}／5 個檔案，送出委託時才會上傳。` : "";
-    if (files.length && !input.validity.valid) info.textContent += ` ${input.validationMessage}`;
+    if (files.length) {
+      const error = input.validationMessage;
+      setText(info, () =>
+        [t("{count}／5 個檔案，送出委託時才會上傳。", { count: files.length }), t(error)]
+          .filter(Boolean)
+          .join(" "),
+      );
+    } else info.textContent = "";
     if (!input.validity.valid) return;
     files.forEach((file) => {
       const item = document.createElement("figure");
@@ -47,7 +54,7 @@ export function setupReference(input, getDetails) {
         const img = document.createElement("img");
         img.src = URL.createObjectURL(file);
         urls.push(img.src);
-        img.alt = `${file.name} 預覽`;
+        setAttribute(img, "alt", "{name} 預覽", { name: file.name });
         img.addEventListener("error", () => {
           img.hidden = true;
         });

@@ -129,7 +129,7 @@
   font-size: 11px;
   font-weight: 700;
   background: #f2e2ad;
-  white-space: nowrap;
+  white-space: normal;
 }
 .service-animation {
   background: #e5e8d7;
@@ -218,5 +218,18 @@
   }
   .column-cards {
     max-height: 58vh;
+  }
+}
+
+@media (max-width: 540px) {
+  html:not(:lang(zh)) .progress-page .order-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  html:not(:lang(zh)) .board-page .order-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html:not(:lang(zh)) .board-page .order-toolbar label {
+    max-width: none;
   }
 }

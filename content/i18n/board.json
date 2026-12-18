@@ -1,0 +1,266 @@
+{
+  "委託進度｜爛爛 LANLAN": {
+    "zh-Hans": "委托进度｜爛爛 LANLAN",
+    "ja": "進捗状況｜爛爛 LANLAN",
+    "ko": "진행 현황 · 爛爛 LANLAN",
+    "en": "Commission progress · 爛爛 LANLAN"
+  },
+  "查看委託目前的製作狀態與進度。": {
+    "zh-Hans": "查看委托目前的制作状态与进度。",
+    "ja": "ご依頼の制作状況を確認できます。",
+    "ko": "의뢰의 현재 제작 상태와 진행 상황을 확인하세요.",
+    "en": "Check the current stage of commissioned work."
+  },
+  "每一份工作，都在這裡慢慢完成，從排隊到交稿，一起看看目前忙到哪裡。": {
+    "zh-Hans": "每一份工作，都在这里慢慢完成，从排队到交稿，一起看看目前忙到哪里。",
+    "ja": "順番待ちから納品まで、少しずつ進んでいくご依頼の様子をご覧ください。",
+    "ko": "대기부터 납품까지, 작업이 어디까지 진행됐는지 함께 살펴봐요.",
+    "en": "Follow each commission from the queue to delivery and see what I’m working on now."
+  },
+  "所有類型": {
+    "zh-Hans": "所有类型",
+    "ja": "すべての種類",
+    "ko": "모든 유형",
+    "en": "All types"
+  },
+  "附加狀態": {
+    "zh-Hans": "附加状态",
+    "ja": "追加ステータス",
+    "ko": "추가 상태",
+    "en": "Flags"
+  },
+  "所有工作": {
+    "zh-Hans": "所有工作",
+    "ja": "すべての依頼",
+    "ko": "전체 작업",
+    "en": "All work"
+  },
+  "擱置": {
+    "zh-Hans": "搁置",
+    "ja": "保留",
+    "ko": "보류",
+    "en": "On hold"
+  },
+  "封存": {
+    "zh-Hans": "封存",
+    "ja": "アーカイブ",
+    "ko": "보관됨",
+    "en": "Archived"
+  },
+  "重新整理": {
+    "zh-Hans": "刷新",
+    "ja": "更新",
+    "ko": "새로고침",
+    "en": "Refresh"
+  },
+  "正在讀取委託進度……": {
+    "zh-Hans": "正在读取委托进度……",
+    "ja": "進捗状況を読み込み中…",
+    "ko": "진행 현황 불러오는 중…",
+    "en": "Loading progress…"
+  },
+  "桌機並排顯示六個階段，窄螢幕可左右捲動，欄內可上下捲動。「急件」與「擱置」可同時標記；擱置仍保留原階段。": {
+    "zh-Hans": "电脑并排显示六个阶段，窄荧幕可左右卷动，栏内可上下卷动。「急件」与「搁置」可同时标记；搁置仍保留原阶段。",
+    "ja": "パソコンでは6段階を横に表示します。小さい画面では左右に、各列内は上下にスクロールできます。「お急ぎ」と「保留」は併用でき、保留中も段階は変わりません。",
+    "ko": "PC에서는 6단계가 나란히 표시됩니다. 좁은 화면에서는 좌우로, 각 열 안에서는 위아래로 스크롤하세요. 급행과 보류는 동시에 표시할 수 있으며 보류해도 단계가 유지됩니다.",
+    "en": "The six stages sit side by side. Scroll sideways on small screens and vertically within each column. Rush and hold can both apply. Held work stays in its current stage."
+  },
+  "委託進度看板": {
+    "zh-Hans": "委托进度看板",
+    "ja": "進捗ボード",
+    "ko": "의뢰 진행 현황판",
+    "en": "Progress board"
+  },
+  "排隊中": {
+    "zh-Hans": "排队中",
+    "ja": "順番待ち",
+    "ko": "대기 중",
+    "en": "Queued"
+  },
+  "草稿繪製中": {
+    "zh-Hans": "草稿绘制中",
+    "ja": "ラフ制作中",
+    "ko": "러프 작업 중",
+    "en": "Sketching"
+  },
+  "草稿確認/等待付款": {
+    "zh-Hans": "草稿确认/等待付款",
+    "ja": "ラフ確認・入金待ち",
+    "ko": "러프 확인 / 결제 대기",
+    "en": "Sketch review / payment"
+  },
+  "完稿中": {
+    "zh-Hans": "完稿中",
+    "ja": "仕上げ中",
+    "ko": "마무리 작업 중",
+    "en": "Final artwork"
+  },
+  "待付尾款": {
+    "zh-Hans": "待付尾款",
+    "ja": "残金待ち",
+    "ko": "잔금 대기",
+    "en": "Balance due"
+  },
+  "已交稿": {
+    "zh-Hans": "已交稿",
+    "ja": "納品済み",
+    "ko": "납품 완료",
+    "en": "Delivered"
+  },
+  "未交稿": {
+    "zh-Hans": "未交稿",
+    "ja": "未納品",
+    "ko": "미납품",
+    "en": "In progress"
+  },
+  "委託": {
+    "zh-Hans": "委托",
+    "ja": "依頼",
+    "ko": "의뢰",
+    "en": "Commission"
+  },
+  "只要插圖": {
+    "zh-Hans": "只要插图",
+    "ja": "イラストのみ",
+    "ko": "일러스트만",
+    "en": "Illustration only"
+  },
+  "未載入": {
+    "zh-Hans": "未加载",
+    "ja": "未読込",
+    "ko": "대기",
+    "en": "Pending"
+  },
+  "{name}尚未載入": {
+    "zh-Hans": "{name}尚未加载",
+    "ja": "{name}は未読み込みです",
+    "ko": "{name} 불러오기 전",
+    "en": "{name} not loaded"
+  },
+  "件數讀取中": {
+    "zh-Hans": "件数读取中",
+    "ja": "件数を読み込み中",
+    "ko": "건수 불러오는 중",
+    "en": "Loading count"
+  },
+  "{count} 件": {
+    "zh-Hans": "{count} 件",
+    "ja": "{count}件",
+    "ko": "{count}건",
+    "en": "Count {count}"
+  },
+  "{name}卡片": {
+    "zh-Hans": "{name}卡片",
+    "ja": "{name}のカード",
+    "ko": "{name} 카드",
+    "en": "{name} cards"
+  },
+  "需要時再載入已交稿委託。": {
+    "zh-Hans": "需要时再加载已交稿委托。",
+    "ja": "必要に応じて納品済みの依頼を読み込めます。",
+    "ko": "필요할 때 납품 완료 의뢰를 불러오세요.",
+    "en": "Load delivered commissions when you need them."
+  },
+  "載入已交稿": {
+    "zh-Hans": "加载已交稿",
+    "ja": "納品済みを表示",
+    "ko": "납품 완료 보기",
+    "en": "Load delivered"
+  },
+  "目前沒有委託": {
+    "zh-Hans": "目前没有委托",
+    "ja": "現在依頼はありません",
+    "ko": "현재 의뢰가 없습니다",
+    "en": "No commissions"
+  },
+  "已顯示 {shown}／{count} 件，請載入更多。": {
+    "zh-Hans": "已显示 {shown}／{count} 件，请加载更多。",
+    "ja": "{count}件中{shown}件を表示。さらに読み込んでください。",
+    "ko": "{count}건 중 {shown}건 표시 중. 더 불러오세요.",
+    "en": "Showing {shown} of {count}. Load more to continue."
+  },
+  "尚未取得進度": {
+    "zh-Hans": "尚未取得进度",
+    "ja": "進捗未取得",
+    "ko": "진행 현황 없음",
+    "en": "Progress unavailable"
+  },
+  "共 {count} 件未交稿委託 · 未交稿依委託順序排列": {
+    "zh-Hans": "共 {count} 件未交稿委托 · 未交稿依委托顺序排列",
+    "ja": "未納品 {count} 件 · 依頼順に表示",
+    "ko": "미납품 의뢰 {count}건 · 의뢰 순서대로 표시",
+    "en": "In progress · {count} in request order."
+  },
+  "共 {count} 件委託 · 未交稿依委託順序排列；已交稿依最後更新由新到舊排列": {
+    "zh-Hans": "共 {count} 件委托 · 未交稿依委托顺序排列；已交稿依最后更新由新到旧排列",
+    "ja": "計{count}件 · 未納品は依頼順、納品済みは更新の新しい順",
+    "ko": "총 {count}건 · 미납품은 의뢰 순서, 납품 완료는 최근 업데이트 순",
+    "en": "Total · {count}. Active work is in request order. Delivered work shows the latest updates first."
+  },
+  "目前沒有符合條件的委託，可切換其他類型或附加狀態": {
+    "zh-Hans": "目前没有符合条件的委托，可切换其他类型或附加状态",
+    "ja": "該当する依頼がありません。種類や追加ステータスを変更してください",
+    "ko": "조건에 맞는 의뢰가 없습니다. 다른 유형이나 상태를 선택하세요",
+    "en": "No matching commissions. Try another type or flag."
+  },
+  "；已交稿尚未載入。": {
+    "zh-Hans": "；已交稿尚未加载。",
+    "ja": "。納品済みは未読み込みです。",
+    "ko": " · 납품 완료 내역은 아직 불러오지 않았습니다.",
+    "en": " Delivered work hasn’t been loaded."
+  },
+  "讀取中……": {
+    "zh-Hans": "读取中……",
+    "ja": "読み込み中…",
+    "ko": "불러오는 중…",
+    "en": "Loading…"
+  },
+  "正在讀取{stage}委託……": {
+    "zh-Hans": "正在读取{stage}委托……",
+    "ja": "{stage}の依頼を読み込み中…",
+    "ko": "{stage} 의뢰 불러오는 중…",
+    "en": "Loading commissions · {stage}…"
+  },
+  "正在讀取{stage}委託：{loaded}／{total} 件……": {
+    "zh-Hans": "正在读取{stage}委托：{loaded}／{total} 件……",
+    "ja": "{stage}の依頼を読み込み中（{loaded}／{total}件）…",
+    "ko": "{stage} 의뢰 불러오는 중 {loaded}/{total}건…",
+    "en": "Loading {loaded}/{total} · {stage}…"
+  },
+  "工作進度尚未開放，繪師啟用後會在這裡公開工作。": {
+    "zh-Hans": "工作进度尚未开放，画师启用后会在这里公开工作。",
+    "ja": "進捗はまだ公開されていません。公開後、ここに表示されます。",
+    "ko": "진행 현황이 아직 공개되지 않았습니다. 작가가 활성화하면 여기에 표시됩니다.",
+    "en": "Progress will appear here once the artist enables the board."
+  },
+  "暫時無法讀取最新進度，請稍後重試。": {
+    "zh-Hans": "暂时无法读取最新进度，请稍后重试。",
+    "ja": "最新の進捗を読み込めません。後でお試しください。",
+    "ko": "최신 진행 현황을 불러올 수 없습니다. 잠시 후 다시 시도하세요.",
+    "en": "Can’t load the latest progress. Try again later."
+  },
+  "委託清單在讀取時有變動，請重新載入。": {
+    "zh-Hans": "委托清单在读取时有变动，请重新加载。",
+    "ja": "読み込み中に依頼一覧が変更されました。再読み込みしてください。",
+    "ko": "불러오는 동안 의뢰 목록이 바뀌었습니다. 다시 불러오세요.",
+    "en": "The list changed while loading. Reload it."
+  },
+  "委託載入範圍不正確，請重新載入。": {
+    "zh-Hans": "委托加载范围不正确，请重新加载。",
+    "ja": "依頼の範囲が正しくありません。再読み込みしてください。",
+    "ko": "의뢰 범위가 올바르지 않습니다. 다시 불러오세요.",
+    "en": "Unexpected commission range. Reload the list."
+  },
+  "委託分頁回應不正確，請重新載入。": {
+    "zh-Hans": "委托分页响应不正确，请重新加载。",
+    "ja": "ページ情報が正しくありません。再読み込みしてください。",
+    "ko": "페이지 응답이 올바르지 않습니다. 다시 불러오세요.",
+    "en": "Invalid page response. Reload the list."
+  },
+  "委託清單不完整，請重新載入。": {
+    "zh-Hans": "委托清单不完整，请重新加载。",
+    "ja": "依頼一覧が不完全です。再読み込みしてください。",
+    "ko": "의뢰 목록이 불완전합니다. 다시 불러오세요.",
+    "en": "The commission list is incomplete. Reload it."
+  }
+}

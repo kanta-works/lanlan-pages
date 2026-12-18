@@ -1,3 +1,4 @@
+import { locale, t } from "../../shared/i18n.js";
 import { formatPriceRange } from "./pricing.js";
 import { populateDescription } from "../../shared/dom.js";
 
@@ -15,48 +16,57 @@ export function estimateLabel(estimate) {
 }
 export function renderReview(config, snapshot) {
   const { service } = snapshot;
+  const label = (source) => () => t(source);
   const rows = [
-    ["委託類型", config.services[service].name],
+    ["委託類型", label(config.services[service].name)],
     ["暱稱", snapshot.nickname],
     ["聯絡方式", contactNames[snapshot.contact.channel] + " · " + snapshot.contact.value],
-    ["參考素材連結", snapshot.referenceUrl || "尚未填寫"],
+    ["參考素材連結", snapshot.referenceUrl || label("尚未填寫")],
     [
       "參考檔案",
       snapshot.references.length
-        ? snapshot.references.map((file) => file.name).join("\n") + "\n（送出時上傳）"
-        : "未選擇",
+        ? () => snapshot.references.map((file) => file.name).join("\n") + "\n" + t("（送出時上傳）")
+        : label("未選擇"),
     ],
   ];
   if (service === "stickers")
-    rows.push(["貼圖款式", snapshot.stickerIds.map((id) => "No." + id).join("、")]);
+    rows.push([
+      "貼圖款式",
+      () =>
+        snapshot.stickerIds
+          .map((id) => "No." + id)
+          .join(locale === "en" || locale === "ko" ? ", " : "、"),
+    ]);
   if (service === "chibi")
-    rows.push(["委託方案", snapshot.chibiPlan === "animated" ? "插圖＋動畫" : "插圖"]);
+    rows.push(["委託方案", label(snapshot.chibiPlan === "animated" ? "插圖＋動畫" : "插圖")]);
   if (snapshot.characterCount !== null)
-    rows.push(["角色人數", snapshot.characterCount === 2 ? "雙人" : "單人"]);
+    rows.push(["角色人數", label(snapshot.characterCount === 2 ? "雙人" : "單人")]);
   if (snapshot.transition !== null)
-    rows.push(["循環動畫加購轉場", snapshot.transition ? "加購" : "不加購"]);
-  if (snapshot.commercial !== null) rows.push(["商業用途", snapshot.commercial ? "是" : "否"]);
+    rows.push(["循環動畫加購轉場", label(snapshot.transition ? "加購" : "不加購")]);
+  if (snapshot.commercial !== null)
+    rows.push(["商業用途", label(snapshot.commercial ? "是" : "否")]);
   if (snapshot.background !== null)
-    rows.push(["背景與特效", snapshot.background ? "需要" : "單色／無背景"]);
-  if (snapshot.rush !== null) rows.push(["急件", snapshot.rush ? "是，需討論" : "否"]);
-  rows.push(["付款方式", paymentNames[snapshot.payment]]);
+    rows.push(["背景與特效", label(snapshot.background ? "需要" : "單色／無背景")]);
+  if (snapshot.rush !== null) rows.push(["急件", label(snapshot.rush ? "是，需討論" : "否")]);
+  rows.push(["付款方式", label(paymentNames[snapshot.payment])]);
   if (snapshot.allowLivestream !== null)
-    rows.push(["可在直播繪製", snapshot.allowLivestream ? "是" : "否"]);
-  rows.push(["可作作品範例", snapshot.allowPortfolio ? "是" : "否"]);
+    rows.push(["可在直播繪製", label(snapshot.allowLivestream ? "是" : "否")]);
+  rows.push(["可作作品範例", label(snapshot.allowPortfolio ? "是" : "否")]);
   if (snapshot.notes) rows.push(["特殊需求", snapshot.notes]);
   rows.push(["預估金額", estimateLabel(snapshot.estimatedPrice)]);
   rows.push([
     "計價明細",
-    snapshot.estimatedPrice.items
-      .map(
-        (item) =>
-          item.label +
-          "：" +
-          formatPriceRange(item.min, item.max, snapshot.estimatedPrice.currency),
-      )
-      .join("\n"),
+    () =>
+      snapshot.estimatedPrice.items
+        .map(
+          (item) =>
+            t(item.label) +
+            (locale === "en" || locale === "ko" ? ": " : "：") +
+            formatPriceRange(item.min, item.max, snapshot.estimatedPrice.currency),
+        )
+        .join("\n"),
   ]);
-  rows.push(["報價說明", snapshot.estimatedPrice.notes.join("\n")]);
+  rows.push(["報價說明", () => snapshot.estimatedPrice.notes.map((note) => t(note)).join("\n")]);
   populateDescription("#commission-review", rows);
   document.querySelector("#download-status").textContent = "";
 }

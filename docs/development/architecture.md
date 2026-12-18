@@ -8,6 +8,7 @@
 | --- | --- |
 | `content/integration.json` | 公開的 Apps Script Web App URL，空值表示未啟用，禁止放憑證 |
 | `content/site.json` | 網站資訊、首頁展示價目、原表單來源 URL、社群連結、原精選 ID 紀錄（不再決定排序）及 GA4 公開設定 |
+| `content/i18n/` | 以繁體中文原文為鍵，依頁面及共用功能分檔的簡體中文、日文、韓文與英文譯文 |
 | `content/works.json` | 原站 94 支影片的資料、來源 URL、來源頁、尺寸、長度、位元組與 SHA-256 |
 | `content/artworks.json` | 文字／媒體覆寫、指定顯示順序 `sortOrder` 及下架紀錄；保留穩定 ID、revision、操作 ID 與來源雜湊 |
 | `content/video-assets.json` | 各作品的預覽版／展示版、編碼設定及原始來源對應 |
@@ -51,13 +52,23 @@
 
 新增影片或更換原始素材後，先執行 `npm run optimize:videos` 產生預覽／展示兩種衍生版，再建置及檢查。來源紀錄仍以原始檔為準；工具設定與載入規則見[影片壓縮](video-optimization.md)。
 
+## 介面語言與翻譯維護
+
+`src/shared/language-picker.js` 在頁面初始化時執行 `src/shared/i18n.js` 的語言設定。網址的 `lang` 只接受 `zh-Hant`、`zh-Hans`、`ja`、`ko`、`en`。若未指定或不支援，依序比對瀏覽器偏好，找不到時採繁體中文。中文優先採用明確的 Hans 或 Hant，沒有指定時，CN、SG、MY 使用簡體，其餘使用繁體。關閉 JavaScript 時保留原始繁中 HTML。
+
+手動切換以 `history.replaceState` 更新目前網址，保留其他參數及錨點。站內跨頁連結用 `data-page-link` 標記，讓語言隨連結傳遞。選「跟隨瀏覽器」會移除 `lang`，並跟隨瀏覽器偏好的變化。語言選擇不寫入 Cookie 或瀏覽器儲存空間。
+
+1. 修改繁中文案時同步更新 `content/i18n/` 對應檔案。每個完整句子保留變數名稱與個數，可依語序調整位置。`scripts/lib/languages.mjs` 依頁面合併字典，檢查重複的鍵、缺少的譯文及變數，再由建置腳本跳脫後內嵌。
+2. 靜態模板使用原文，保留原作名稱等文字時標示 `translate="no"`。動態介面用 `setText`、`setAttribute` 或 `bindTextNode` 綁定，需組合多段譯文時在回呼內呼叫 `t()`，切換時只更新文字及屬性。僅顯示一次的對話提示可直接呼叫 `t()`。
+3. 使用者內容、檔名與作品資料依原值顯示。計價、草稿、訂單及後端共用的欄位值保持原契約，僅在顯示時翻譯介面訊息，未收錄的訊息沿用原文。以 `node --test tests/languages.test.mjs` 檢查語言判斷、模板與動態文案。
+
 ## 建置與頁面依賴
 
 `scripts/build.mjs` 讀取內容 JSON，排序作品、加入貼圖總覽，排除尚待確認的貼圖選項並解析款式價格，再組合 HTML 模板與共用導覽。主要導覽為「首頁、委託表單、委託進度」，已驗證且未到期的 Telegram 登入另顯示「委託管理、作品管理、收益報表」。三個管理入口分別連到 `admin/`、`artworks/` 與 `admin/?view=revenue`，由同一個權限狀態控制。收益檢視共用管理頁登入與訂單編輯器，直接載入報表而不下載看板資料；共用導覽依網址標記目前檢視。登入目的地僅接受固定的作品頁與收益檢視，支援 OAuth 整頁回程並避免重複轉址。
 
 五頁先載入共用 `src/shared/styles.css`，再載入各頁 CSS 與 `index.js`。首頁入口串接分類、背景播放及檢視器；委託頁入口管理類型、步驟、條件欄位及下載。五頁都匯入共用導覽，首頁不載入委託欄位資料或委託模組，委託頁也不載入首頁樣式及影片控制。
 
-委託功能分工：`pricing.js` 是與 DOM 無關的純計價，`draft.js` 把 FormData 整理成計價輸入及第 4 版快照，`validation.js` 提供檔案／聯絡檢查與繁中欄位提示。`reference.js` 管理本機 Object URL，`stickers.js` 管理款式分頁與選取，`estimate.js` 更新桌機／手機預估，`review.js` 呈現確認快照。所有金額仍由 `estimateCommission()` 計算，沒有第二套公式。
+委託功能分工：`pricing.js` 是與 DOM 無關的純計價，`draft.js` 把 FormData 整理成計價輸入及第 4 版快照，`validation.js` 提供檔案／聯絡檢查與欄位提示原文。`reference.js` 管理本機 Object URL，`stickers.js` 管理款式分頁與選取，`estimate.js` 更新桌機／手機預估，`review.js` 呈現確認快照。所有金額仍由 `estimateCommission()` 計算，沒有第二套公式。
 
 委託看板分工：`orders/board-view.js` 與 `shared/board.css` 共用公開／管理欄位及卡片外觀，`board.js` 對已載入範圍的完整快照篩選；`board-data.js` 取代原 `admin-data.js`，共用公開／管理分頁、交稿範圍核對及補載合併。兩頁預設只取未交稿，已交稿欄內按鈕才觸發該範圍的分頁，失敗不取代先前快照。管理頁入口協調登入、看板、編輯 dialog、放棄修改確認及焦點還原；`editor.js` 保留各類型編輯與來源呈現，管理驗證及編輯權限不變。範圍契約見[服務 API](../reference/order-api.md)。
 

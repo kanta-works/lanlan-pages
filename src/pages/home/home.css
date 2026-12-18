@@ -763,3 +763,36 @@ body.modal-open {
 .commission-entry {
   margin-top: 24px;
 }
+
+/* 較長的譯文仍保留兩行主標與原本的作品比例。 */
+:lang(en) .hero h1,
+:lang(ja) .hero h1,
+:lang(ko) .hero h1 {
+  font-size: clamp(30px, 4.45vw, 66px);
+  white-space: normal;
+}
+:lang(en) .price-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+:lang(en) .price-amount small:last-child {
+  order: -1;
+}
+:lang(en) .pricing-heading h2,
+:lang(ko) .pricing-heading h2 {
+  font-size: clamp(32px, 4vw, 58px);
+}
+@media (max-width: 760px) {
+  :lang(en) .hero h1,
+  :lang(ja) .hero h1,
+  :lang(ko) .hero h1 {
+    font-size: clamp(26px, 8.5vw, 64px);
+  }
+}
+@media (max-width: 360px) {
+  .price-amount {
+    font-size: 24px;
+    gap: 4px;
+  }
+}

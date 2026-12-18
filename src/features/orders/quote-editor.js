@@ -1,5 +1,6 @@
+import { setText, setAttribute } from "../../shared/i18n.js";
 import { QUOTE_MAX_AMOUNT, QUOTE_MAX_ITEMS, QUOTE_MAX_PERCENT, validateQuote } from "./contract.js";
-import { element } from "./presentation.js";
+import { element, uiElement } from "./presentation.js";
 import { formatPriceRange } from "../commission/pricing.js";
 
 /** 管理報價獨立於系統預估，未設定時不把估價下限當成確定金額。 */
@@ -44,7 +45,7 @@ export function setupQuoteEditor(form) {
       ...items.map((item) => {
         const row = element("li");
         row.append(
-          element("span", item.label),
+          uiElement("span", item.label),
           element(
             "strong",
             formatPriceRange(item.min ?? item.amount, item.max ?? item.amount, currency),
@@ -104,33 +105,42 @@ export function setupQuoteEditor(form) {
       complexityFields[type].hidden = !selected;
       input.disabled = !formula || !selected;
     }
-    form.querySelector("#edit-complexity-hint").textContent = percent
-      ? "輸入 20 表示原價加收 20%（×1.2）；不加收請填 0。"
-      : "在原價上加收此金額；不加收請填 0。";
-    form.querySelector("#edit-sticker-formula").textContent = percent
-      ? "總額＝（原價 ×（1＋複雜稅 % ÷ 100）－折扣）× 商用倍數 × PayPal 倍數"
-      : "總額＝（原價＋複雜稅金額－折扣）× 商用倍數 × PayPal 倍數";
-    form.querySelector("#edit-quote-hint").textContent = imported
-      ? "Trello 歷史訂單只記錄總金額，不補建原本沒有的計價明細。"
-      : formula
-        ? "先確認原價、複雜稅與折扣，再套用商用及 PayPal。原價與折扣預填自系統預估，修改委託內容後請一併確認報價欄位。"
-        : service === "stickers"
-          ? "自訂明細維持原金額。可切換「貼圖公式」輸入複雜稅；切換後請確認各欄位與總額，再儲存。"
-          : "可新增、移除或修改明細，折扣請填負數，總金額自動加總。預估範圍項目須填入確切金額；修改委託內容後，請一併確認此處金額。";
+    setText(
+      form.querySelector("#edit-complexity-hint"),
+      percent
+        ? "輸入 20 表示原價加收 20%（×1.2）；不加收請填 0。"
+        : "在原價上加收此金額；不加收請填 0。",
+    );
+    setText(
+      form.querySelector("#edit-sticker-formula"),
+      percent
+        ? "總額＝（原價 ×（1＋複雜稅 % ÷ 100）－折扣）× 商用倍數 × PayPal 倍數"
+        : "總額＝（原價＋複雜稅金額－折扣）× 商用倍數 × PayPal 倍數",
+    );
+    setText(
+      form.querySelector("#edit-quote-hint"),
+      imported
+        ? "Trello 歷史訂單只記錄總金額，不補建原本沒有的計價明細。"
+        : formula
+          ? "先確認原價、複雜稅與折扣，再套用商用及 PayPal。原價與折扣預填自系統預估，修改委託內容後請一併確認報價欄位。"
+          : service === "stickers"
+            ? "自訂明細維持原金額。可切換「貼圖公式」輸入複雜稅；切換後請確認各欄位與總額，再儲存。"
+            : "可新增、移除或修改明細，折扣請填負數，總金額自動加總。預估範圍項目須填入確切金額；修改委託內容後，請一併確認此處金額。",
+    );
     [...lines.children].forEach((row, index) => {
-      row.querySelector(".quote-label").setAttribute("aria-label", `第 ${index + 1} 筆項目名稱`);
-      row.querySelector(".quote-amount").setAttribute("aria-label", `第 ${index + 1} 筆金額`);
-      row.querySelector("button").setAttribute("aria-label", `移除第 ${index + 1} 筆明細`);
+      setAttribute(row.querySelector(".quote-label"), "aria-label", `第 ${index + 1} 筆項目名稱`);
+      setAttribute(row.querySelector(".quote-amount"), "aria-label", `第 ${index + 1} 筆金額`);
+      setAttribute(row.querySelector("button"), "aria-label", `移除第 ${index + 1} 筆明細`);
     });
     try {
       const quote = collect();
-      total.textContent = quote
-        ? `訂單總金額：${formatPriceRange(quote.amount, quote.amount, quote.currency)}`
-        : "尚未設定訂單金額";
+      setText(total, quote ? "訂單總金額：{price}" : "尚未設定訂單金額", {
+        price: quote && formatPriceRange(quote.amount, quote.amount, quote.currency),
+      });
       showItems(stickerItems, formula && quote ? quote.items : []);
     } catch (error) {
       stickerItems.replaceChildren();
-      total.textContent = error.message;
+      setText(total, error.message);
     }
   }
 
@@ -142,14 +152,14 @@ export function setupQuoteEditor(form) {
 
   function append(item = { label: "", amount: "" }) {
     const row = element("div", undefined, "quote-line");
-    const nameLabel = element("label", "項目名稱");
+    const nameLabel = uiElement("label", "項目名稱");
     const name = element("input", undefined, "quote-label");
     name.type = "text";
     name.value = item.label;
     name.maxLength = 120;
     name.required = true;
     nameLabel.append(name);
-    const priceLabel = element("label", "金額（NT$）");
+    const priceLabel = uiElement("label", "金額（NT$）");
     const price = element("input", undefined, "quote-amount");
     price.type = "number";
     price.inputMode = "decimal";
@@ -159,7 +169,7 @@ export function setupQuoteEditor(form) {
     price.required = true;
     price.value = item.amount;
     priceLabel.append(price);
-    const remove = element("button", "移除", "button quote-remove");
+    const remove = uiElement("button", "移除", "button quote-remove");
     remove.type = "button";
     remove.addEventListener("click", () => {
       const next = row.nextElementSibling || row.previousElementSibling;

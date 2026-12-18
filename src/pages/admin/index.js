@@ -1,3 +1,4 @@
+import { setText, setAttribute, t, languageOverride, languageUrl } from "../../shared/i18n.js";
 import {
   confirmAdminNavigation,
   clearAdminNavigation,
@@ -24,11 +25,13 @@ const savedSession = createAdminSession(apiUrl);
 const loginDestination = createLoginDestination(location.search);
 const isRevenueView = new URLSearchParams(location.search).get("view") === "revenue";
 if (isRevenueView) {
-  document.title = "收益報表｜爛爛 LANLAN";
-  document.querySelector("h1").textContent = "收益報表";
-  document.querySelector(".order-heading p").textContent = "每份委託，從預計收益到完成交稿。";
-  document.querySelector("#admin-login-panel h2 + p").textContent =
-    "僅限指定的管理員使用。完成 Telegram 身分驗證後，可以查看收益報表及編輯訂單金額與收款日期。";
+  setText(document.querySelector("title"), "收益報表｜爛爛 LANLAN");
+  setText(document.querySelector("h1"), "收益報表");
+  setText(document.querySelector(".order-heading p"), "每份委託，從預計收益到完成交稿。");
+  setText(
+    document.querySelector("#admin-login-panel h2 + p"),
+    "僅限指定的管理員使用。完成 Telegram 身分驗證後，可以查看收益報表及編輯訂單金額與收款日期。",
+  );
 }
 async function api(action, payload, requestToken) {
   try {
@@ -126,8 +129,8 @@ const revenue = setupRevenueReport({
 });
 
 function message(text, focus = false) {
-  status.textContent = text;
-  if (dialog.open) editStatus.textContent = text;
+  setText(status, text);
+  if (dialog.open) setText(editStatus, text);
   if (focus) (dialog.open ? editStatus : status).focus();
 }
 
@@ -269,7 +272,7 @@ function renderList() {
         card.dataset.orderId = order.orderId;
         card.tabIndex = busy ? -1 : 0;
         card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `編輯 ${title}`);
+        setAttribute(card, "aria-label", "編輯 {title}", { title });
         card.setAttribute("aria-haspopup", "dialog");
         card.setAttribute("aria-disabled", String(busy));
         card.addEventListener("click", () => {
@@ -290,15 +293,20 @@ function renderList() {
   const scopeTotal = filterBoard(orders, {
     flag: flag.value === "archived" ? "archived" : "",
   }).total;
-  const scopeLabel = `${flag.value === "archived" ? "封存" : "未封存"}${deliveredLoaded ? "" : "、未交稿"}委託`;
-  summary.textContent = !hasSnapshot
-    ? ""
-    : result.total
-      ? `顯示 ${result.total}／${scopeTotal} 件${scopeLabel}`
-      : `目前沒有符合條件的委託（共 ${scopeTotal} 件${scopeLabel}）`;
-  if (hasSnapshot && !deliveredLoaded) {
-    summary.textContent += "；搜尋與篩選暫不含已交稿。";
+  if (!hasSnapshot) {
+    summary.textContent = "";
+    return;
   }
+  const count = result.total;
+  setText(summary, () => {
+    const scope = [t(flag.value === "archived" ? "封存" : "未封存")];
+    if (!deliveredLoaded) scope.push(t("未交稿"));
+    const key = count
+      ? "顯示 {count}／{total} 件{scope}委託"
+      : "目前沒有符合條件的委託（共 {total} 件{scope}委託）";
+    const text = t(key, { count, total: scopeTotal, scope: scope.join(" · ") });
+    return text + (deliveredLoaded ? "" : t("；搜尋與篩選暫不含已交稿。"));
+  });
 }
 async function work(task, operation = "load") {
   if (busy) return;
@@ -346,14 +354,16 @@ async function load(includeDelivered = false) {
   }
   revenue.invalidate();
   const label = includeDelivered ? "已交稿" : "未交稿";
-  message(`正在讀取${label}委託……`);
+  message(() => t("正在讀取{stage}委託……", { stage: t(label) }));
   renderList();
   const snapshot = await loadBoardOrders(api, {
     admin: true,
     token,
     delivery: includeDelivered ? "delivered" : "active",
     onProgress(loaded, total) {
-      message(`正在讀取${label}委託：${loaded}／${total} 件……`);
+      message(() =>
+        t("正在讀取{stage}委託：{loaded}／{total} 件……", { stage: t(label), loaded, total }),
+      );
     },
   });
   orders = includeDelivered ? mergeDeliveredOrders(orders, snapshot) : snapshot;
@@ -362,8 +372,14 @@ async function load(includeDelivered = false) {
   hasSnapshot = true;
   closeEditor();
   renderList();
-  message(
-    `已載入 ${snapshot.length} 件${label}委託。${includeDelivered ? "" : "已交稿可按需載入。"}`,
+  const count = snapshot.length;
+  message(() =>
+    [
+      t("已載入 {count} 件{stage}委託。", { count, stage: t(label) }),
+      !includeDelivered && t("已交稿可按需載入。"),
+    ]
+      .filter(Boolean)
+      .join(" "),
   );
 }
 login.addEventListener("click", () =>
@@ -374,7 +390,7 @@ login.addEventListener("click", () =>
     // OAuth 綁定值只暫存在原分頁，與登入完成後保存的工作階段分開。
     sessionStorage.setItem(storageKey, browserKey);
     loginDestination.remember();
-    status.textContent = "正在準備 Telegram 登入……";
+    setText(status, "正在準備 Telegram 登入……");
     await popupLogin.start(browserKey);
   }, "login"),
 );
@@ -403,7 +419,7 @@ logout.addEventListener("click", () => {
       savedSession.clear();
       await api("auth.logout", {}, token);
       clearSession();
-      status.textContent = "已登出。";
+      setText(status, "已登出。");
     }, "logout"),
   );
 });
@@ -431,7 +447,7 @@ async function moveOrder(orderId, nextStatus) {
   const current = orders.find((order) => order.orderId === orderId);
   if (!current || busy || movementBlocked || dialog.open || current.status === nextStatus) return;
   await work(async () => {
-    message(`正在移至「${ORDER_STATUSES[nextStatus]}」……`);
+    message(() => t("正在移至「{stage}」……", { stage: t(ORDER_STATUSES[nextStatus]) }));
     try {
       const order = await api("admin.update", statusUpdate(current, nextStatus), token);
       revenue.invalidate();
@@ -440,7 +456,11 @@ async function moveOrder(orderId, nextStatus) {
         orders = orders.filter((item) => item.orderId !== order.orderId);
         message("已移至「已交稿」；可按「載入已交稿」查看或繼續編輯。");
       } else {
-        message(`已移至「${ORDER_STATUSES[order.status]}」；卡片仍依建立時間由舊到新排列。`);
+        message(() =>
+          t("已移至「{stage}」；卡片仍依建立時間由舊到新排列。", {
+            stage: t(ORDER_STATUSES[order.status]),
+          }),
+        );
       }
     } catch (error) {
       // 回應不明或版本衝突後，先取得最新資料才允許再次拖曳，避免連續誤改。
@@ -466,8 +486,10 @@ form.addEventListener("submit", (event) => {
     (control) => control.willValidate && !control.checkValidity(),
   );
   if (invalid) {
-    message(
-      `請檢查「${invalid.closest("label")?.firstChild.textContent.trim() || "必填欄位"}」的格式與填寫內容。`,
+    message(() =>
+      t("請檢查「{field}」的格式與填寫內容。", {
+        field: invalid.closest("label")?.firstChild.textContent.trim() || t("必填欄位"),
+      }),
     );
     invalid.focus();
     return;
@@ -528,13 +550,15 @@ retry.addEventListener("click", () => {
 
 async function exchangeLogin() {
   if (!pendingLogin) return;
-  status.textContent = "正在完成 Telegram 登入……";
+  setText(status, "正在完成 Telegram 登入……");
   const session = await api("auth.exchange", pendingLogin);
   const persisted = savedSession.save(session);
   clearPendingLogin();
   const destination = loginDestination.take();
   if (persisted && destination) {
-    location.replace(destination);
+    location.replace(
+      languageUrl(new URL(destination, location.href), languageOverride(location.search)),
+    );
     return;
   }
   activateSession(session);
@@ -545,8 +569,10 @@ async function exchangeLogin() {
   } catch (error) {
     report(error, "load");
   }
-  if (!persisted && token)
-    message(`${status.textContent} 瀏覽器無法保存登入，關閉或重新整理後需再登入。`);
+  if (!persisted && token) {
+    const previous = status.textContent;
+    message(() => previous + " " + t("瀏覽器無法保存登入，關閉或重新整理後需再登入。"));
+  }
 }
 function activateSession(session) {
   token = session.token;
@@ -572,7 +598,9 @@ async function finishLogin() {
     if (session) {
       const destination = loginDestination.take();
       if (destination) {
-        location.replace(destination);
+        location.replace(
+          languageUrl(new URL(destination, location.href), languageOverride(location.search)),
+        );
         return;
       }
       activateSession(session);
@@ -591,7 +619,7 @@ async function finishLogin() {
 }
 if (!apiUrl) {
   login.disabled = true;
-  status.textContent = "管理服務尚未設定，請由維護者完成串接。";
+  setText(status, "管理服務尚未設定，請由維護者完成串接。");
 }
 onAdminNavigationInvalid((invalidToken) => {
   if (token === invalidToken) {

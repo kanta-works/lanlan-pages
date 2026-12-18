@@ -1,0 +1,1478 @@
+{
+  "委託管理｜爛爛 LANLAN": {
+    "zh-Hans": "委托管理｜爛爛 LANLAN",
+    "ja": "依頼管理｜爛爛 LANLAN",
+    "ko": "의뢰 관리 · 爛爛 LANLAN",
+    "en": "Manage commissions · 爛爛 LANLAN"
+  },
+  "收益報表｜爛爛 LANLAN": {
+    "zh-Hans": "收益报表｜爛爛 LANLAN",
+    "ja": "収益レポート｜爛爛 LANLAN",
+    "ko": "수익 보고서 · 爛爛 LANLAN",
+    "en": "Revenue · 爛爛 LANLAN"
+  },
+  "委託管理後台，僅供已授權的管理員使用。": {
+    "zh-Hans": "委托管理后台，仅供已授权的管理员使用。",
+    "ja": "許可された管理者専用の依頼管理ページです。",
+    "ko": "승인된 관리자 전용 의뢰 관리 페이지입니다.",
+    "en": "Commission management for authorized admins only."
+  },
+  "整理需求，更新每一份委託的進度。": {
+    "zh-Hans": "整理需求，更新每一份委托的进度。",
+    "ja": "ご要望を整理し、各依頼の進捗を更新します。",
+    "ko": "요청 사항을 정리하고 의뢰별 진행 상황을 업데이트하세요.",
+    "en": "Organize requests and update commission progress."
+  },
+  "每份委託，從預計收益到完成交稿。": {
+    "zh-Hans": "每份委托，从预计收益到完成交稿。",
+    "ja": "見込み収益から納品まで、依頼ごとに確認できます。",
+    "ko": "예상 수익부터 납품까지 각 의뢰를 확인하세요.",
+    "en": "Track each commission from projected revenue to delivery."
+  },
+  "僅限指定的管理員使用。登入後可以查看委託內容、更新狀態及重試收件通知。": {
+    "zh-Hans": "仅限指定的管理员使用。登录后可以查看委托内容、更新状态及重试收件通知。",
+    "ja": "指定の管理者専用です。ログインすると依頼内容の確認、進捗の更新、受付通知の再送ができます。",
+    "ko": "지정 관리자만 이용할 수 있습니다. 로그인하면 의뢰 확인, 상태 업데이트 및 접수 알림 재전송이 가능합니다.",
+    "en": "Designated admins only. Sign in to view commissions, update stages and retry submission notifications."
+  },
+  "僅限指定的管理員使用。完成 Telegram 身分驗證後，可以查看收益報表及編輯訂單金額與收款日期。": {
+    "zh-Hans": "仅限指定的管理员使用。完成 Telegram 身份验证后，可以查看收益报表及编辑订单金额与收款日期。",
+    "ja": "指定の管理者専用です。Telegram認証後、収益レポートの確認や依頼金額・入金日の編集ができます。",
+    "ko": "지정 관리자만 이용할 수 있습니다. Telegram 인증 후 수익 보고서를 확인하고 주문 금액과 입금일을 편집할 수 있습니다.",
+    "en": "Designated admins only. Verify with Telegram to view revenue and edit order amounts and payment dates."
+  },
+  "收益概覽": {
+    "zh-Hans": "收益概览",
+    "ja": "収益の概要",
+    "ko": "수익 개요",
+    "en": "Revenue overview"
+  },
+  "年度": {
+    "zh-Hans": "年度",
+    "ja": "年",
+    "ko": "연도",
+    "en": "Year"
+  },
+  "報表年度": {
+    "zh-Hans": "报表年度",
+    "ja": "レポートの年",
+    "ko": "보고 연도",
+    "en": "Report year"
+  },
+  "更新報表": {
+    "zh-Hans": "更新报表",
+    "ja": "レポートを更新",
+    "ko": "보고서 갱신",
+    "en": "Refresh report"
+  },
+  "已交稿的訂單全額計入累計真實收益，包含未填交稿日的訂單。日期只用於下方年度與月份分類。": {
+    "zh-Hans": "已交稿的订单全额计入累计真实收益，包含未填交稿日的订单。日期只用于下方年度与月份分类。",
+    "ja": "納品済みの金額は日付がなくても実績の累計に含まれます。日付は下記の年・月の分類にのみ使用します。",
+    "ko": "납품일이 없어도 납품 완료 주문 전액을 누적 실현 수익에 포함합니다. 날짜는 아래 연도와 월 분류에만 사용합니다.",
+    "en": "Lifetime realized revenue includes the full amount of delivered orders, even without delivery dates. Dates only determine the year and month below."
+  },
+  "總計包含真實收益、暫收訂金與未完成餘額，不代表全部已收款。所有金額為新台幣。": {
+    "zh-Hans": "总计包含真实收益、暂收订金与未完成余额，不代表全部已收款。所有金额为新台币。",
+    "ja": "合計は実績・受取済みの内金・未完了分の残金を含み、全額入金済みとは限りません。単位は台湾ドルです。",
+    "ko": "합계는 실현 수익, 받은 계약금과 미완료 잔금을 포함하므로 실제 수령액과 다를 수 있습니다. 단위는 대만 달러입니다.",
+    "en": "Totals include realized revenue, deposits and outstanding balances. Some amounts may be unpaid. All figures are in Taiwan dollars."
+  },
+  "計算方式與日期": {
+    "zh-Hans": "计算方式与日期",
+    "ja": "計算方法と日付",
+    "ko": "계산 방법 및 날짜",
+    "en": "Calculations and dates"
+  },
+  "已交稿的訂單全額列為真實收益，不要求交稿日期；有日期時再歸入對應月份。未交稿的已收訂金按收款日列為暫時收益，其餘金額按預計交稿日列為未完成收益。交稿後只計全額，不再重複計入訂金與餘額。": {
+    "zh-Hans": "已交稿的订单全额列为真实收益，不要求交稿日期；有日期时再归入对应月份。未交稿的已收订金按收款日列为暂时收益，其余金额按预计交稿日列为未完成收益。交稿后只计全额，不再重复计入订金与余额。",
+    "ja": "納品済みは日付がなくても全額を実績とし、日付があれば該当月に集計します。未納品の内金は入金日、残金は納品予定日で計上します。納品後は全額のみを計上し、内金・残金を重複計上しません。",
+    "ko": "납품일이 없어도 납품 완료 금액 전액을 실현 수익으로 인식합니다. 날짜가 있으면 해당 월에 반영합니다. 미납품 계약금은 입금일 기준 임시 수익, 잔금은 납품 예정일 기준 미완료 수익입니다. 납품 후에는 중복 없이 전액만 집계합니다.",
+    "en": "Delivered orders count in full as realized revenue. A delivery date assigns the month. For open orders, deposits count as provisional revenue by payment date and balances as outstanding revenue by expected delivery date. On delivery, the full amount replaces both entries."
+  },
+  "這是依目前訂單狀態重算的報表，過去月份可能隨交稿或金額修改而調整，並非歷史收款流水帳。包含所有委託類型及封存訂單，不受看板篩選影響；舊取消單排除。只使用已設定的訂單金額，系統預估不列入收益。": {
+    "zh-Hans": "这是根据当前订单状态重算的报表，过去月份可能随交稿或金额修改而调整，并非历史收款流水账。包含所有委托类型及封存订单，不受看板筛选影响；旧取消单排除。只使用已设置的订单金额，系统预估不列入收益。",
+    "ja": "現在の状態から再計算するため、納品や金額変更で過去の月も変わります。入金履歴とは異なります。ボードの絞り込みに関係なく全種類・アーカイブ済みを含み、旧キャンセル分は除外します。設定済みの金額のみを使用し、概算は含めません。",
+    "ko": "현재 주문 상태로 다시 계산하므로 납품 또는 금액 변경 시 지난달 수치도 바뀔 수 있습니다. 과거 입금 내역과 다릅니다. 필터와 무관하게 모든 유형과 보관 주문을 포함하고 이전 취소 주문은 제외합니다. 설정한 금액만 반영하며 예상 금액은 제외합니다.",
+    "en": "This report recalculates current orders. Deliveries and price edits can change prior months, so totals may differ from payment history. It covers every type and archived orders regardless of board filters. Legacy cancellations and system estimates are excluded. Only set prices count."
+  },
+  "日期採台灣時間。已交稿但無法確認日期的金額列為「未分月份的真實收益」，已包含在累計真實收益中；不以建立日或最後修改日代替，也不任意歸入某個年度。未交稿的訂金與餘額缺少日期時仍列待補資料。": {
+    "zh-Hans": "日期采用台湾时间。已交稿但无法确认日期的金额列为「未分月份的真实收益」，已包含在累计真实收益中；不以建立日或最后修改日代替，也不任意归入某个年度。未交稿的订金与余额缺少日期时仍列待补信息。",
+    "ja": "日付は台湾時間です。納品日不明の実績は月別未分類として累計に含めます。作成日・更新日で代用せず、年にも割り当てません。日付がない未納品の内金・残金は要補完となります。",
+    "ko": "날짜는 대만 시간 기준입니다. 납품일을 모르는 금액은 월 미분류 실현 수익으로 누계에 포함합니다. 생성일이나 수정일로 대신하거나 임의로 연도에 배정하지 않습니다. 미납품 계약금과 잔금에 날짜가 없으면 보완 대상으로 표시합니다.",
+    "en": "Dates use Taiwan time. Delivered orders without a known delivery date count toward lifetime realized revenue, under unassigned revenue. Creation and update dates never fill that gap or assign a year. Undated deposits and balances on open orders need follow-up."
+  },
+  "每月收益明細，可左右捲動": {
+    "zh-Hans": "每月收益明细，可左右卷动",
+    "ja": "月別収益明細、横スクロール可能",
+    "ko": "월별 수익 내역, 좌우 스크롤 가능",
+    "en": "Monthly revenue, scroll horizontally"
+  },
+  "月份": {
+    "zh-Hans": "月份",
+    "ja": "月",
+    "ko": "월",
+    "en": "Month"
+  },
+  "真實收益": {
+    "zh-Hans": "真实收益",
+    "ja": "確定収益",
+    "ko": "실현 수익",
+    "en": "Realized"
+  },
+  "暫時收益": {
+    "zh-Hans": "暂时收益",
+    "ja": "仮収益",
+    "ko": "임시 수익",
+    "en": "Provisional"
+  },
+  "已收訂金": {
+    "zh-Hans": "已收订金",
+    "ja": "受取済み内金",
+    "ko": "받은 계약금",
+    "en": "Deposits received"
+  },
+  "未完成收益": {
+    "zh-Hans": "未完成收益",
+    "ja": "未完了分",
+    "ko": "미완료 수익",
+    "en": "Outstanding"
+  },
+  "未收餘額": {
+    "zh-Hans": "未收余额",
+    "ja": "未収残金",
+    "ko": "미수 잔금",
+    "en": "Unpaid balances"
+  },
+  "總計": {
+    "zh-Hans": "总计",
+    "ja": "合計",
+    "ko": "합계",
+    "en": "Total"
+  },
+  "含未完成": {
+    "zh-Hans": "含未完成",
+    "ja": "未完了分を含む",
+    "ko": "미완료 포함",
+    "en": "Including open work"
+  },
+  "訂單明細": {
+    "zh-Hans": "订单明细",
+    "ja": "依頼明細",
+    "ko": "주문 내역",
+    "en": "Order details"
+  },
+  "查看範圍": {
+    "zh-Hans": "查看范围",
+    "ja": "表示範囲",
+    "ko": "조회 범위",
+    "en": "Show"
+  },
+  "收益明細範圍": {
+    "zh-Hans": "收益明细范围",
+    "ja": "収益明細の範囲",
+    "ko": "수익 내역 범위",
+    "en": "Revenue details range"
+  },
+  "真實收益（所有年度）": {
+    "zh-Hans": "真实收益（所有年度）",
+    "ja": "確定収益（全年）",
+    "ko": "실현 수익 (전체 연도)",
+    "en": "Realized revenue (all years)"
+  },
+  "全年明細": {
+    "zh-Hans": "全年明细",
+    "ja": "年間明細",
+    "ko": "연간 내역",
+    "en": "Full year"
+  },
+  "未分月份的真實收益（已認列）": {
+    "zh-Hans": "未分月份的真实收益（已认列）",
+    "ja": "月別未分類の確定収益（計上済み）",
+    "ko": "월 미분류 실현 수익 (인식 완료)",
+    "en": "Realized revenue without a month (included)"
+  },
+  "待補資料（所有年度）": {
+    "zh-Hans": "待补信息（所有年度）",
+    "ja": "要補完（全年）",
+    "ko": "보완 필요 (전체 연도)",
+    "en": "Missing details (all years)"
+  },
+  "真實收益明細（所有年度）": {
+    "zh-Hans": "真实收益明细（所有年度）",
+    "ja": "確定収益明細（全年）",
+    "ko": "실현 수익 내역 (전체 연도)",
+    "en": "Realized revenue details (all years)"
+  },
+  "{year} 年全年訂單明細": {
+    "zh-Hans": "{year} 年全年订单明细",
+    "ja": "{year}年の依頼明細",
+    "ko": "{year}년 주문 내역",
+    "en": "Orders in {year}"
+  },
+  "{year} 年 {month} 月訂單明細": {
+    "zh-Hans": "{year} 年 {month} 月订单明细",
+    "ja": "{year}年{month}月の依頼明細",
+    "ko": "{year}년 {month}월 주문 내역",
+    "en": "Orders · {month}/{year}"
+  },
+  "編輯收益：{title}": {
+    "zh-Hans": "编辑收益：{title}",
+    "ja": "収益を編集：{title}",
+    "ko": "수익 편집 · {title}",
+    "en": "Edit revenue for {title}"
+  },
+  "已封存": {
+    "zh-Hans": "已封存",
+    "ja": "アーカイブ済み",
+    "ko": "보관됨",
+    "en": "Archived"
+  },
+  "尚未設定金額": {
+    "zh-Hans": "尚未设置金额",
+    "ja": "金額未設定",
+    "ko": "금액 미설정",
+    "en": "No amount set"
+  },
+  "設定金額後才能計入報表": {
+    "zh-Hans": "设置金额后才能计入报表",
+    "ja": "金額設定後に集計されます",
+    "ko": "금액 설정 후 반영됩니다",
+    "en": "Set the price to include it in the report"
+  },
+  "暫時收益（訂金）": {
+    "zh-Hans": "暂时收益（订金）",
+    "ja": "仮収益（内金）",
+    "ko": "임시 수익 (계약금)",
+    "en": "Provisional (deposit)"
+  },
+  "未完成收益（餘額）": {
+    "zh-Hans": "未完成收益（余额）",
+    "ja": "未完了分（残金）",
+    "ko": "미완료 수익 (잔금)",
+    "en": "Outstanding (balance)"
+  },
+  "未填交稿日，已認列": {
+    "zh-Hans": "未填交稿日，已认列",
+    "ja": "納品日なし・計上済み",
+    "ko": "납품일 없음, 인식 완료",
+    "en": "No delivery date, included"
+  },
+  "待補日期": {
+    "zh-Hans": "待补日期",
+    "ja": "日付未入力",
+    "ko": "날짜 필요",
+    "en": "Date needed"
+  },
+  "目前沒有待補資料。": {
+    "zh-Hans": "目前没有待补信息。",
+    "ja": "補完が必要な項目はありません。",
+    "ko": "보완할 내용이 없습니다.",
+    "en": "No missing details."
+  },
+  "此範圍沒有可列入的收益。": {
+    "zh-Hans": "此范围没有可列入的收益。",
+    "ja": "この範囲に対象の収益はありません。",
+    "ko": "이 범위에 해당하는 수익이 없습니다.",
+    "en": "No revenue in this range."
+  },
+  "查看 {month} 月收益明細": {
+    "zh-Hans": "查看 {month} 月收益明细",
+    "ja": "{month}月の収益明細を表示",
+    "ko": "{month}월 수익 내역 보기",
+    "en": "View revenue for month {month}"
+  },
+  "{year} 年": {
+    "zh-Hans": "{year} 年",
+    "ja": "{year}年",
+    "ko": "{year}년",
+    "en": "{year}"
+  },
+  "{month} 月": {
+    "zh-Hans": "{month} 月",
+    "ja": "{month}月",
+    "ko": "{month}월",
+    "en": "Month {month}"
+  },
+  "累計真實收益（所有年度）": {
+    "zh-Hans": "累计真实收益（所有年度）",
+    "ja": "累計確定収益（全年）",
+    "ko": "누적 실현 수익 (전체 연도)",
+    "en": "Lifetime realized revenue"
+  },
+  "其中未填交稿日（已認列）": {
+    "zh-Hans": "其中未填交稿日（已认列）",
+    "ja": "うち納品日なし（計上済み）",
+    "ko": "그중 납품일 없음 (인식 완료)",
+    "en": "Included with no delivery date"
+  },
+  "{year} 年按日期統計": {
+    "zh-Hans": "{year} 年按日期统计",
+    "ja": "{year}年の日付別集計",
+    "ko": "{year}년 날짜별 집계",
+    "en": "{year} by date"
+  },
+  "{year} 年每月收益 · 點選月份查看訂單": {
+    "zh-Hans": "{year} 年每月收益 · 点击月份查看订单",
+    "ja": "{year}年の月別収益 · 月を選択して依頼を表示",
+    "ko": "{year}년 월별 수익 · 월을 선택해 주문 보기",
+    "en": "Monthly revenue for {year} · Select a month to see orders"
+  },
+  "{year} 年度總計（含未完成）": {
+    "zh-Hans": "{year} 年度总计（含未完成）",
+    "ja": "{year}年合計（未完了分を含む）",
+    "ko": "{year}년 합계 (미완료 포함)",
+    "en": "{year} total including open work"
+  },
+  "年度真實收益 · 已交稿": {
+    "zh-Hans": "年度真实收益 · 已交稿",
+    "ja": "年間確定収益 · 納品済み",
+    "ko": "연간 실현 수익 · 납품 완료",
+    "en": "Realized · delivered"
+  },
+  "暫時收益 · 訂金": {
+    "zh-Hans": "暂时收益 · 订金",
+    "ja": "仮収益 · 内金",
+    "ko": "임시 수익 · 계약금",
+    "en": "Provisional · deposits"
+  },
+  "未完成收益 · 餘額": {
+    "zh-Hans": "未完成收益 · 余额",
+    "ja": "未完了分 · 残金",
+    "ko": "미완료 수익 · 잔금",
+    "en": "Outstanding · balances"
+  },
+  "全年合計": {
+    "zh-Hans": "全年合计",
+    "ja": "年間合計",
+    "ko": "연간 합계",
+    "en": "Year total"
+  },
+  "所有年度待補：{quotes} 筆訂單未設定金額；{dates} 筆訂金或餘額缺日期，未列入年度合計。已交稿且已設定金額的訂單全部計入累計真實收益，未填交稿日也已認列。": {
+    "zh-Hans": "所有年度待补：{quotes} 笔订单未设置金额；{dates} 笔订金或余额缺日期，未列入年度合计。已交稿且已设置金额的订单全部计入累计真实收益，未填交稿日也已认列。",
+    "ja": "全年の要補完分：金額未設定{quotes}件、日付のない内金・残金{dates}件は年間合計に含みません。金額設定済みの納品分は日付がなくても確定収益の累計に含みます。",
+    "ko": "전 연도 보완 대상 중 금액 미설정 주문 {quotes}건, 날짜 없는 계약금 또는 잔금 {dates}건은 연간 합계에서 제외됩니다. 납품 완료 금액은 납품일이 없어도 누적 실현 수익에 포함합니다.",
+    "en": "All years · {quotes} orders lack a price and {dates} deposits or balances lack dates. They are excluded from year totals. All priced, delivered orders count toward lifetime realized revenue even without dates."
+  },
+  "正在讀取完整收益資料……": {
+    "zh-Hans": "正在读取完整收益数据……",
+    "ja": "収益データを読み込み中…",
+    "ko": "전체 수익 불러오는 중…",
+    "en": "Loading all revenue…"
+  },
+  "已更新：{time}（台灣時間） · {count} 筆訂單": {
+    "zh-Hans": "已更新：{time}（台湾时间） · {count} 笔订单",
+    "ja": "更新：{time}（台湾時間） · {count}件",
+    "ko": "갱신 {time} (대만 시간) · 주문 {count}건",
+    "en": "Updated {time} (Taiwan time) · Orders {count}"
+  },
+  "，排除 {count} 筆舊取消單": {
+    "zh-Hans": "，排除 {count} 笔旧取消单",
+    "ja": "、旧キャンセル分{count}件を除外",
+    "ko": " · 이전 취소 주문 {count}건 제외",
+    "en": " · Legacy cancellations excluded {count}"
+  },
+  "更新失敗，目前顯示上次快照。": {
+    "zh-Hans": "更新失败，目前显示上次快照。",
+    "ja": "更新失敗。前回のデータを表示中です。",
+    "ko": "업데이트 실패. 이전 데이터를 표시합니다.",
+    "en": "Refresh failed. Showing the last snapshot."
+  },
+  "收益報表尚未載入。": {
+    "zh-Hans": "收益报表尚未加载。",
+    "ja": "収益レポートは未読込です。",
+    "ko": "수익 보고서가 아직 로드되지 않았습니다.",
+    "en": "Revenue hasn’t loaded."
+  },
+  "請按「更新報表」重試。": {
+    "zh-Hans": "请点击「更新报表」重试。",
+    "ja": "「レポートを更新」で再試行してください。",
+    "ko": "‘보고서 갱신’을 눌러 다시 시도하세요.",
+    "en": "Select “Refresh report” to retry."
+  },
+  "暫時無法連線。": {
+    "zh-Hans": "暂时无法连接。",
+    "ja": "現在接続できません。",
+    "ko": "지금 연결할 수 없습니다.",
+    "en": "Can’t connect right now."
+  },
+  "委託工作區": {
+    "zh-Hans": "委托工作区",
+    "ja": "依頼の作業エリア",
+    "ko": "의뢰 작업 공간",
+    "en": "Commission workspace"
+  },
+  "尋找委託": {
+    "zh-Hans": "寻找委托",
+    "ja": "依頼を検索",
+    "ko": "의뢰 검색",
+    "en": "Find commission"
+  },
+  "委託編號或暱稱": {
+    "zh-Hans": "委托编号或昵称",
+    "ja": "依頼番号またはニックネーム",
+    "ko": "의뢰 번호 또는 닉네임",
+    "en": "Order ID or nickname"
+  },
+  "重新載入": {
+    "zh-Hans": "重新加载",
+    "ja": "再読み込み",
+    "ko": "다시 불러오기",
+    "en": "Reload"
+  },
+  "點選卡片可編輯，拖曳至其他欄位可更新狀態；卡片由舊到新排列。桌機並排顯示六個階段，窄螢幕可左右捲動，欄內可上下捲動。封存委託只在附加狀態選擇「封存」時顯示。": {
+    "zh-Hans": "点击卡片可编辑，拖动至其他字段可更新状态；卡片由旧到新排列。电脑并排显示六个阶段，窄荧幕可左右卷动，栏内可上下卷动。封存委托只在附加状态选择「封存」时显示。",
+    "ja": "カードを押して編集、別の列へドラッグして進捗を更新します。古い順に表示されます。6段階が横に並び、小画面では左右に、各列では上下にスクロールできます。アーカイブ済みは「アーカイブ」選択時だけ表示されます。",
+    "ko": "카드를 눌러 편집하거나 다른 열로 끌어 상태를 바꿉니다. 오래된 순으로 표시되며 PC에서는 6단계가 나란히 표시됩니다. 좁은 화면에서 좌우로, 열 안에서 위아래로 스크롤하세요. 보관 의뢰는 ‘보관됨’을 선택해야 보입니다.",
+    "en": "Select a card to edit it or drag it between stages. Cards appear oldest first. Scroll across the six stages on narrow screens and vertically within a column. Select “Archived” to see archived orders."
+  },
+  "委託管理看板": {
+    "zh-Hans": "委托管理看板",
+    "ja": "依頼管理ボード",
+    "ko": "의뢰 관리 현황판",
+    "en": "Commission management board"
+  },
+  "訂單金額": {
+    "zh-Hans": "订单金额",
+    "ja": "依頼金額",
+    "ko": "주문 금액",
+    "en": "Order price"
+  },
+  "系統預估明細": {
+    "zh-Hans": "系统预估明细",
+    "ja": "システム概算の内訳",
+    "ko": "시스템 견적 내역",
+    "en": "System estimate breakdown"
+  },
+  "設定訂單金額": {
+    "zh-Hans": "设置订单金额",
+    "ja": "依頼金額を設定",
+    "ko": "주문 금액 설정",
+    "en": "Set order price"
+  },
+  "金額編輯": {
+    "zh-Hans": "金额编辑",
+    "ja": "金額の編集",
+    "ko": "금액 편집",
+    "en": "Edit price"
+  },
+  "計價方式": {
+    "zh-Hans": "计价方式",
+    "ja": "計算方法",
+    "ko": "계산 방식",
+    "en": "Pricing method"
+  },
+  "貼圖公式": {
+    "zh-Hans": "贴图公式",
+    "ja": "スタンプ計算式",
+    "ko": "스티커 공식",
+    "en": "Sticker formula"
+  },
+  "自訂明細": {
+    "zh-Hans": "自定义明细",
+    "ja": "個別入力",
+    "ko": "직접 입력",
+    "en": "Custom items"
+  },
+  "貼圖報價": {
+    "zh-Hans": "贴图报价",
+    "ja": "スタンプの見積もり",
+    "ko": "스티커 견적",
+    "en": "Sticker quote"
+  },
+  "原價（NT$）": {
+    "zh-Hans": "原价（NT$）",
+    "ja": "基本料金（NT$）",
+    "ko": "정가 (NT$)",
+    "en": "Base price (NT$)"
+  },
+  "複雜稅收費方式": {
+    "zh-Hans": "复杂税收费方式",
+    "ja": "描き込み加算の方法",
+    "ko": "복잡도 추가 요금 방식",
+    "en": "Complexity surcharge method"
+  },
+  "按百分比": {
+    "zh-Hans": "按百分比",
+    "ja": "割合",
+    "ko": "비율",
+    "en": "Percentage"
+  },
+  "固定金額": {
+    "zh-Hans": "固定金额",
+    "ja": "固定額",
+    "ko": "고정 금액",
+    "en": "Fixed amount"
+  },
+  "複雜稅（%）": {
+    "zh-Hans": "复杂税（%）",
+    "ja": "描き込み加算（%）",
+    "ko": "복잡도 추가 요금 (%)",
+    "en": "Complexity surcharge (%)"
+  },
+  "複雜稅（NT$）": {
+    "zh-Hans": "复杂税（NT$）",
+    "ja": "描き込み加算（NT$）",
+    "ko": "복잡도 추가 요금 (NT$)",
+    "en": "Complexity surcharge (NT$)"
+  },
+  "折扣（NT$，填正數）": {
+    "zh-Hans": "折扣（NT$，填正数）",
+    "ja": "割引（NT$、正の数で入力）",
+    "ko": "할인 (NT$, 양수 입력)",
+    "en": "Discount (positive NT$ amount)"
+  },
+  "商用倍數": {
+    "zh-Hans": "商用倍数",
+    "ja": "商用倍率",
+    "ko": "상업적 이용 배수",
+    "en": "Commercial multiplier"
+  },
+  "一般用途（×1）": {
+    "zh-Hans": "一般用途（×1）",
+    "ja": "一般利用（×1）",
+    "ko": "일반 이용 (×1)",
+    "en": "Personal use (×1)"
+  },
+  "商業用途（×2）": {
+    "zh-Hans": "商业用途（×2）",
+    "ja": "商用利用（×2）",
+    "ko": "상업적 이용 (×2)",
+    "en": "Commercial use (×2)"
+  },
+  "PayPal 手續費": {
+    "zh-Hans": "PayPal 手续费",
+    "ja": "PayPal 手数料",
+    "ko": "PayPal 수수료",
+    "en": "PayPal fee"
+  },
+  "不加收（×1）": {
+    "zh-Hans": "不加收（×1）",
+    "ja": "加算なし（×1）",
+    "ko": "추가 없음 (×1)",
+    "en": "No fee (×1)"
+  },
+  "加收 5%（×1.05）": {
+    "zh-Hans": "加收 5%（×1.05）",
+    "ja": "5%加算（×1.05）",
+    "ko": "5% 추가 (×1.05)",
+    "en": "Add 5% (×1.05)"
+  },
+  "總金額（NT$）": {
+    "zh-Hans": "总金额（NT$）",
+    "ja": "合計金額（NT$）",
+    "ko": "총액 (NT$)",
+    "en": "Total (NT$)"
+  },
+  "新增明細": {
+    "zh-Hans": "新增明细",
+    "ja": "明細を追加",
+    "ko": "항목 추가",
+    "en": "Add item"
+  },
+  "金額僅供管理員查看。取消勾選並儲存可清除金額，先前內容會保留於修改紀錄。": {
+    "zh-Hans": "金额仅供管理员查看。取消勾选并保存可清除金额，先前内容会保留于修改记录。",
+    "ja": "金額は管理者だけが閲覧できます。チェックを外して保存すると金額が消去され、以前の内容は履歴に残ります。",
+    "ko": "관리자만 금액을 볼 수 있습니다. 선택 해제 후 저장하면 금액이 지워지고 이전 내용은 변경 기록에 남습니다.",
+    "en": "Only admins see prices. Uncheck and save to clear the price. Previous values stay in history."
+  },
+  "收益與收款紀錄": {
+    "zh-Hans": "收益与收款记录",
+    "ja": "収益と入金記録",
+    "ko": "수익 및 입금 기록",
+    "en": "Revenue and payments"
+  },
+  "已收訂金（NT$）": {
+    "zh-Hans": "已收订金（NT$）",
+    "ja": "受取済み内金（NT$）",
+    "ko": "받은 계약금 (NT$)",
+    "en": "Deposit received (NT$)"
+  },
+  "訂金收款日": {
+    "zh-Hans": "订金收款日",
+    "ja": "内金の入金日",
+    "ko": "계약금 입금일",
+    "en": "Deposit date"
+  },
+  "預計交稿日": {
+    "zh-Hans": "预计交稿日",
+    "ja": "納品予定日",
+    "ko": "납품 예정일",
+    "en": "Expected delivery"
+  },
+  "實際交稿日": {
+    "zh-Hans": "实际交稿日",
+    "ja": "納品日",
+    "ko": "실제 납품일",
+    "en": "Actual delivery"
+  },
+  "草稿繪製中或草稿確認/等待付款轉為完稿中時，自動記錄台灣當天為訂金收款日。可先記日期再補金額，未填金額不計入訂金收益；訂金不可超過訂單金額。": {
+    "zh-Hans": "草稿绘制中或草稿确认/等待付款转为完稿中时，自动记录台湾当天为订金收款日。可先记日期再补金额，未填金额不计入订金收益；订金不可超过订单金额。",
+    "ja": "ラフ制作中またはラフ確認・入金待ちから仕上げ中に移ると、台湾の当日を内金の入金日に設定します。金額は後で入力できますが、入力まで集計されません。依頼金額を超える内金は設定できません。",
+    "ko": "러프 작업 또는 확인/결제 대기에서 마무리 작업으로 바꾸면 대만 기준 오늘이 계약금 입금일로 기록됩니다. 금액은 나중에 입력해도 되지만 입력 전에는 집계되지 않으며 주문 금액을 초과할 수 없습니다.",
+    "en": "Moving from sketching or sketch review/payment to final artwork records today in Taiwan as the deposit date. Enter the amount later if needed. Deposits count only once priced and cannot exceed the order total."
+  },
+  "排隊中轉為草稿繪製中時，自動預計交稿：角色動畫 7 個工作天、小動圖 3 個工作天、貼圖每 12 張 3 個工作天，不足 12 張也算一組。從隔天起算，只排除週六日；歷史貼圖若無張數，請手動填寫日期。": {
+    "zh-Hans": "排队中转为草稿绘制中时，自动预计交稿：角色动画 7 个工作日、小动图 3 个工作日、贴图每 12 张 3 个工作日，不足 12 张也算一组。从隔天起算，只排除周六日；历史贴图若无张数，请手动填写日期。",
+    "ja": "順番待ちからラフ制作に移ると納品予定日が入ります。キャラアニメは7営業日、ミニアニメは3営業日、スタンプは12点ごとに3営業日（12点未満も1組）。翌日から土日のみ除きます。点数不明の旧依頼は手入力してください。",
+    "ko": "대기에서 러프 작업으로 전환하면 납품 예정일이 입력됩니다. 캐릭터 애니메이션은 7영업일, 미니 애니메이션은 3영업일, 스티커는 12장당 3영업일(12장 미만도 한 묶음)입니다. 다음 날부터 주말만 제외합니다. 수량이 없는 이전 주문은 직접 입력하세요.",
+    "en": "Starting a sketch from the queue sets expected delivery in 7 working days for character animation, 3 for chibis or 3 per 12 stickers (under 12 counts as a group). Count from tomorrow, skipping weekends only. For old orders without a sticker count, enter the date manually."
+  },
+  "拖曳或切換為已交稿時，自動填入台灣當天的實際交稿日。所有日期仍可手動修正；歷史已交稿訂單即使沒有日期，仍計入累計真實收益。": {
+    "zh-Hans": "拖动或切换为已交稿时，自动填入台湾当天的实际交稿日。所有日期仍可手动修正；历史已交稿订单即使没有日期，仍计入累计真实收益。",
+    "ja": "納品済みに移動すると台湾の当日が納品日になります。日付は手動修正できます。日付のない過去の納品分も確定収益の累計に含みます。",
+    "ko": "납품 완료로 이동하면 대만 기준 오늘이 납품일로 입력됩니다. 모든 날짜를 직접 수정할 수 있습니다. 이전 납품 주문은 날짜가 없어도 누적 실현 수익에 포함합니다.",
+    "en": "Moving to Delivered sets the delivery date to today in Taiwan. You can edit any date. Past deliveries without dates still count toward lifetime realized revenue."
+  },
+  "製作進度": {
+    "zh-Hans": "制作进度",
+    "ja": "制作進捗",
+    "ko": "제작 현황",
+    "en": "Production progress"
+  },
+  "工作階段": {
+    "zh-Hans": "工作阶段",
+    "ja": "制作段階",
+    "ko": "작업 단계",
+    "en": "Stage"
+  },
+  "附加狀態可同時勾選；擱置與封存保留目前階段。封存後不顯示於公開進度，後台須選「封存」才可查看及解除。這裡的急件標記不會修改報價。": {
+    "zh-Hans": "附加状态可同时勾选；搁置与封存保留目前阶段。封存后不显示于公开进度，后台须选「封存」才可查看及解除。这里的急件标记不会修改报价。",
+    "ja": "追加ステータスは併用できます。保留・アーカイブ後も段階は維持されます。アーカイブすると進捗ページから消え、管理画面の「アーカイブ」で表示・解除できます。ここでのお急ぎ指定は料金に影響しません。",
+    "ko": "여러 상태를 함께 선택할 수 있습니다. 보류와 보관은 단계를 유지합니다. 보관 시 공개 현황에서 숨겨지며 ‘보관됨’에서 확인 및 해제합니다. 여기서 급행을 표시해도 견적은 그대로입니다.",
+    "en": "Flags can overlap. Hold and archive preserve the stage. Archived work is hidden from public progress. Choose “Archived” to view or restore it. The rush flag here leaves the quote unchanged."
+  },
+  "公開進度說明": {
+    "zh-Hans": "公开进度说明",
+    "ja": "公開メモ",
+    "ko": "공개 메모",
+    "en": "Public progress note"
+  },
+  "未封存委託的暱稱、階段與急件／擱置標記會出現在公開進度頁；此說明也會公開，請勿填入聯絡方式或參考素材連結。": {
+    "zh-Hans": "未封存委托的昵称、阶段与急件／搁置标记会出现在公开进度页；此说明也会公开，请勿填入联系方式或参考素材链接。",
+    "ja": "アーカイブ前のニックネーム、進捗、お急ぎ・保留の表示とこのメモは公開されます。連絡先や参考資料のリンクは入力しないでください。",
+    "ko": "보관 전 의뢰의 닉네임, 단계, 급행 및 보류 상태와 이 메모는 공개됩니다. 연락처나 참고 링크를 적지 마세요.",
+    "en": "Until archived, the nickname, stage, rush and hold flags and this note are public. Keep contact information and reference links out of this field."
+  },
+  "Trello 來源紀錄": {
+    "zh-Hans": "Trello 来源记录",
+    "ja": "Trelloの元データ",
+    "ko": "Trello 원본 기록",
+    "en": "Trello source"
+  },
+  "⚠️ 不接受透過 AI 產生的設定圖或參考素材，請勿保留相關檔案或連結。": {
+    "zh-Hans": "⚠️ 不接受通过 AI 产生的设定图或参考素材，请勿保留相关文件或链接。",
+    "ja": "⚠️ AI生成の設定画や参考資料は不可です。ファイルやリンクを残さないでください。",
+    "ko": "⚠️ AI로 생성한 설정화나 참고 자료는 받지 않습니다. 관련 파일이나 링크를 보관하지 마세요.",
+    "en": "⚠️ AI-generated character sheets and references aren’t accepted. Don’t keep these files or links."
+  },
+  "開啟目前已儲存的參考素材": {
+    "zh-Hans": "打开目前已保存的参考素材",
+    "ja": "保存済みの参考資料を開く",
+    "ko": "저장된 참고 자료 열기",
+    "en": "Open saved references"
+  },
+  "內部備註": {
+    "zh-Hans": "内部备注",
+    "ja": "内部メモ",
+    "ko": "내부 메모",
+    "en": "Private note"
+  },
+  "重試 Telegram 通知": {
+    "zh-Hans": "重试 Telegram 通知",
+    "ja": "Telegram通知を再送",
+    "ko": "Telegram 알림 재시도",
+    "en": "Retry Telegram notification"
+  },
+  "若上次通知結果不明，重試可能再傳送一次。訂單不會重複建立。": {
+    "zh-Hans": "若上次通知结果不明，重试可能再发送一次。订单不会重复建立。",
+    "ja": "前回の結果が不明な場合、通知が重複する可能性があります。依頼は重複しません。",
+    "ko": "이전 결과가 불분명하면 알림이 중복될 수 있습니다. 주문은 중복되지 않습니다.",
+    "en": "If the previous result is unknown, retrying may send another notification. The order won’t be duplicated."
+  },
+  "修改紀錄": {
+    "zh-Hans": "修改记录",
+    "ja": "変更履歴",
+    "ko": "변경 기록",
+    "en": "Change history"
+  },
+  "儲存變更": {
+    "zh-Hans": "保存变更",
+    "ja": "変更を保存",
+    "ko": "변경 저장",
+    "en": "Save changes"
+  },
+  "還原未儲存修改": {
+    "zh-Hans": "还原未保存修改",
+    "ja": "未保存の変更を戻す",
+    "ko": "저장 전 변경 취소",
+    "en": "Revert changes"
+  },
+  "放棄尚未儲存的修改？": {
+    "zh-Hans": "放弃尚未保存的修改？",
+    "ja": "未保存の変更を破棄しますか？",
+    "ko": "저장하지 않은 변경을 버릴까요?",
+    "en": "Discard unsaved changes?"
+  },
+  "尚未儲存的內容會被還原，已儲存的委託不受影響。": {
+    "zh-Hans": "尚未保存的内容会被还原，已保存的委托不受影响。",
+    "ja": "未保存の内容を元に戻します。保存済みの依頼には影響しません。",
+    "ko": "저장하지 않은 내용만 되돌립니다. 저장된 의뢰는 유지됩니다.",
+    "en": "Unsaved edits will be reverted. Saved commissions are unaffected."
+  },
+  "放棄修改": {
+    "zh-Hans": "放弃修改",
+    "ja": "変更を破棄",
+    "ko": "변경 버리기",
+    "en": "Discard changes"
+  },
+  "請在 Telegram 視窗完成驗證，此頁會自動登入。": {
+    "zh-Hans": "请在 Telegram 窗口完成验证，此页会自动登录。",
+    "ja": "Telegramの認証を完了すると自動でログインします。",
+    "ko": "Telegram 창에서 인증을 마치면 자동 로그인됩니다.",
+    "en": "Verify in the Telegram window to sign in here automatically."
+  },
+  "登入服務暫時無法連線，請重試 Telegram 登入。": {
+    "zh-Hans": "登录服务暂时无法连接，请重试 Telegram 登录。",
+    "ja": "接続できません。Telegramログインを再試行してください。",
+    "ko": "연결할 수 없습니다. Telegram 로그인을 다시 시도하세요.",
+    "en": "Can’t connect. Retry Telegram sign-in."
+  },
+  "登入回應中斷，請按「重試完成登入」。若票證已到期，需重新透過 Telegram 登入。": {
+    "zh-Hans": "登录响应中断，请点击「重试完成登录」。若票证已到期，需重新通过 Telegram 登录。",
+    "ja": "ログインが中断されました。再試行してください。認証が期限切れの場合はTelegramで再ログインしてください。",
+    "ko": "로그인이 중단되었습니다. 다시 시도하세요. 인증이 만료되면 Telegram으로 다시 로그인하세요.",
+    "en": "Sign-in was interrupted. Select “Retry sign-in”. If the ticket expired, start again with Telegram."
+  },
+  "暫時無法載入訂單，請按「重新載入」重試。": {
+    "zh-Hans": "暂时无法加载订单，请点击「重新加载」重试。",
+    "ja": "依頼を読み込めません。「再読み込み」を押してください。",
+    "ko": "주문을 불러올 수 없습니다. ‘다시 불러오기’를 누르세요.",
+    "en": "Can’t load orders. Select “Reload” to retry."
+  },
+  "無法確認儲存結果，請重新載入訂單確認，再決定是否修改。": {
+    "zh-Hans": "无法确认保存结果，请重新加载订单确认，再决定是否修改。",
+    "ja": "保存結果が不明です。再読み込みし、確認してから編集してください。",
+    "ko": "저장 결과를 확인할 수 없습니다. 편집 전 다시 불러와 확인하세요.",
+    "en": "Save unconfirmed. Reload and verify the order before editing."
+  },
+  "無法確認通知結果，請先重新載入訂單查看通知狀態。": {
+    "zh-Hans": "无法确认通知结果，请先重新加载订单查看通知状态。",
+    "ja": "通知結果が不明です。依頼を再読み込みしてご確認ください。",
+    "ko": "알림 결과가 불분명합니다. 주문을 다시 불러와 상태를 확인하세요.",
+    "en": "Notification unconfirmed. Reload the order to check its status."
+  },
+  "已停止保存此瀏覽器的登入，但無法確認伺服器登出結果，請再按「登出」重試。": {
+    "zh-Hans": "已停止保存此浏览器的登录，但无法确认服务器退出登录结果，请再点击「退出登录」重试。",
+    "ja": "ブラウザのログイン保存を解除しました。サーバーの結果が不明なため再度ログアウトしてください。",
+    "ko": "브라우저에서 로그인 정보가 삭제되었습니다. 서버 결과가 불분명하므로 로그아웃을 다시 누르세요.",
+    "en": "Sign-in cleared in this browser. Server sign-out unconfirmed. Select “Sign out” again."
+  },
+  "尚未取得委託": {
+    "zh-Hans": "尚未取得委托",
+    "ja": "依頼未取得",
+    "ko": "의뢰 불러오기 전",
+    "en": "Orders unavailable"
+  },
+  "未命名委託": {
+    "zh-Hans": "未命名委托",
+    "ja": "無題の依頼",
+    "ko": "제목 없는 의뢰",
+    "en": "Untitled commission"
+  },
+  "編輯 {title}": {
+    "zh-Hans": "编辑 {title}",
+    "ja": "{title} を編集",
+    "ko": "{title} 편집",
+    "en": "Edit {title}"
+  },
+  "未封存": {
+    "zh-Hans": "未封存",
+    "ja": "アーカイブ以外",
+    "ko": "보관 안 함",
+    "en": "Unarchived"
+  },
+  "顯示 {count}／{total} 件{scope}委託": {
+    "zh-Hans": "显示 {count}／{total} 件{scope}委托",
+    "ja": "{scope}の依頼 {total} 件中 {count} 件を表示",
+    "ko": "{scope} 의뢰 {total}건 중 {count}건 표시",
+    "en": "{scope} · Showing {count} of {total}"
+  },
+  "目前沒有符合條件的委託（共 {total} 件{scope}委託）": {
+    "zh-Hans": "目前没有符合条件的委托（共 {total} 件{scope}委托）",
+    "ja": "該当なし（{scope}の依頼 {total} 件）",
+    "ko": "일치하는 의뢰 없음 ({scope} 총 {total}건)",
+    "en": "No matches ({scope} · {total} total)"
+  },
+  "；搜尋與篩選暫不含已交稿。": {
+    "zh-Hans": "；搜索与筛选暂不含已交稿。",
+    "ja": "。検索・絞り込みに納品済みは含みません。",
+    "ko": " · 검색과 필터에서 납품 완료 제외",
+    "en": " · Search and filters exclude delivered work for now."
+  },
+  "已載入 {count} 件{stage}委託。": {
+    "zh-Hans": "已加载 {count} 件{stage}委托。",
+    "ja": "{stage}の依頼を{count}件読み込みました。",
+    "ko": "{stage} 의뢰 {count}건 불러왔습니다.",
+    "en": "{stage} · {count} loaded."
+  },
+  "已交稿可按需載入。": {
+    "zh-Hans": "已交稿可按需加载。",
+    "ja": "納品済みは必要に応じて読み込めます。",
+    "ko": "납품 완료는 필요할 때 불러오세요.",
+    "en": "Load delivered work as needed."
+  },
+  "正在準備 Telegram 登入……": {
+    "zh-Hans": "正在准备 Telegram 登录……",
+    "ja": "Telegramログインを準備中…",
+    "ko": "Telegram 로그인 준비 중…",
+    "en": "Preparing Telegram sign-in…"
+  },
+  "已取消登入，可以重新透過 Telegram 登入。": {
+    "zh-Hans": "已取消登录，可以重新通过 Telegram 登录。",
+    "ja": "ログインをキャンセルしました。Telegramで再度ログインできます。",
+    "ko": "로그인이 취소되었습니다. Telegram으로 다시 로그인할 수 있습니다.",
+    "en": "Sign-in cancelled. You can try again with Telegram."
+  },
+  "正在移至「{stage}」……": {
+    "zh-Hans": "正在移至「{stage}」……",
+    "ja": "「{stage}」に移動中…",
+    "ko": "‘{stage}’ 단계로 이동 중…",
+    "en": "Moving to {stage}…"
+  },
+  "已移至「已交稿」；可按「載入已交稿」查看或繼續編輯。": {
+    "zh-Hans": "已移至「已交稿」；可点击「加载已交稿」查看或继续编辑。",
+    "ja": "納品済みに移動しました。「納品済みを表示」で確認・編集できます。",
+    "ko": "납품 완료로 이동했습니다. ‘납품 완료 보기’에서 확인하거나 편집하세요.",
+    "en": "Moved to Delivered. Select “Load delivered” to view or edit."
+  },
+  "已移至「{stage}」；卡片仍依建立時間由舊到新排列。": {
+    "zh-Hans": "已移至「{stage}」；卡片仍依建立时间由旧到新排列。",
+    "ja": "「{stage}」に移動しました。カードは作成日時の古い順です。",
+    "ko": "‘{stage}’ 단계로 이동했습니다. 생성일이 오래된 순서대로 표시됩니다.",
+    "en": "Moved to {stage}. Cards remain in creation order, oldest first."
+  },
+  "已還原未儲存的修改。": {
+    "zh-Hans": "已还原未保存的修改。",
+    "ja": "未保存の変更を戻しました。",
+    "ko": "저장하지 않은 변경을 되돌렸습니다.",
+    "en": "Unsaved changes reverted."
+  },
+  "必填欄位": {
+    "zh-Hans": "必填字段",
+    "ja": "必須項目",
+    "ko": "필수 항목",
+    "en": "Required field"
+  },
+  "請檢查「{field}」的格式與填寫內容。": {
+    "zh-Hans": "请检查「{field}」的格式与填写内容。",
+    "ja": "「{field}」の形式と内容をご確認ください。",
+    "ko": "‘{field}’ 형식과 내용을 확인하세요.",
+    "en": "Check the format and value of “{field}”."
+  },
+  "正在儲存變更……": {
+    "zh-Hans": "正在保存变更……",
+    "ja": "変更を保存中…",
+    "ko": "변경 저장 중…",
+    "en": "Saving changes…"
+  },
+  "已儲存收益資料。": {
+    "zh-Hans": "已保存收益数据。",
+    "ja": "収益データを保存しました。",
+    "ko": "수익 정보가 저장되었습니다.",
+    "en": "Revenue details saved."
+  },
+  "已儲存為已交稿；可按「載入已交稿」查看或繼續編輯。": {
+    "zh-Hans": "已保存为已交稿；可点击「加载已交稿」查看或继续编辑。",
+    "ja": "納品済みとして保存しました。「納品済みを表示」で確認・編集できます。",
+    "ko": "납품 완료로 저장했습니다. ‘납품 완료 보기’에서 확인하거나 편집하세요.",
+    "en": "Saved as delivered. Select “Load delivered” to view or edit."
+  },
+  "已封存；可從附加狀態選擇「封存」查看或解除封存。": {
+    "zh-Hans": "已封存；可从附加状态选择「封存」查看或解除封存。",
+    "ja": "アーカイブしました。「アーカイブ」で確認・解除できます。",
+    "ko": "보관했습니다. ‘보관됨’에서 확인하거나 복원하세요.",
+    "en": "Archived. Choose “Archived” under Flags to view or restore."
+  },
+  "已解除封存；可從附加狀態選擇「所有工作」查看。": {
+    "zh-Hans": "已解除封存；可从附加状态选择「所有工作」查看。",
+    "ja": "アーカイブを解除しました。「すべての依頼」で確認できます。",
+    "ko": "복원했습니다. ‘전체 작업’에서 확인하세요.",
+    "en": "Restored. Choose “All work” under Flags to view."
+  },
+  "已儲存變更；看板已更新，公開進度會於訪客下次讀取時更新。": {
+    "zh-Hans": "已保存变更；看板已更新，公开进度会于访客下次读取时更新。",
+    "ja": "保存してボードを更新しました。公開ページは次の読み込み時に反映されます。",
+    "ko": "저장하고 현황판을 업데이트했습니다. 공개 현황은 다음 로드 시 반영됩니다.",
+    "en": "Saved and updated the board. Visitors see the changes on their next load."
+  },
+  "請先儲存或還原修改，再重試通知。": {
+    "zh-Hans": "请先保存或还原修改，再重试通知。",
+    "ja": "保存または変更を戻してから通知を再送してください。",
+    "ko": "변경을 저장하거나 되돌린 뒤 알림을 다시 보내세요.",
+    "en": "Save or revert changes before retrying the notification."
+  },
+  "正在重試 Telegram 通知……": {
+    "zh-Hans": "正在重试 Telegram 通知……",
+    "ja": "Telegram通知を再送中…",
+    "ko": "Telegram 알림 재시도 중…",
+    "en": "Retrying Telegram notification…"
+  },
+  "已傳送 Telegram 通知。": {
+    "zh-Hans": "已发送 Telegram 通知。",
+    "ja": "Telegram通知を送信しました。",
+    "ko": "Telegram 알림을 보냈습니다.",
+    "en": "Telegram notification sent."
+  },
+  "通知尚未確認成功，請檢查後端設定後再試。": {
+    "zh-Hans": "通知尚未确认成功，请检查后端设置后再试。",
+    "ja": "通知を確認できません。サーバー設定を確認して再試行してください。",
+    "ko": "알림이 확인되지 않았습니다. 서버 설정을 확인하고 다시 시도하세요.",
+    "en": "Notification unconfirmed. Check backend settings and retry."
+  },
+  "正在完成 Telegram 登入……": {
+    "zh-Hans": "正在完成 Telegram 登录……",
+    "ja": "Telegramログインを完了中…",
+    "ko": "Telegram 로그인 마무리 중…",
+    "en": "Completing Telegram sign-in…"
+  },
+  "瀏覽器無法保存登入，關閉或重新整理後需再登入。": {
+    "zh-Hans": "浏览器无法保存登录，关闭或刷新后需再登录。",
+    "ja": "ログインを保存できません。再読み込み・再起動後は再ログインが必要です。",
+    "ko": "로그인을 저장할 수 없습니다. 닫거나 새로고침하면 다시 로그인하세요.",
+    "en": "The browser can’t save this session. Sign in again after closing or reloading."
+  },
+  "找不到原先登入的分頁，請重新登入。": {
+    "zh-Hans": "找不到原来登录的标签页，请重新登录。",
+    "ja": "元のタブが見つかりません。再度ログインしてください。",
+    "ko": "로그인 탭을 찾을 수 없습니다. 다시 로그인하세요.",
+    "en": "Original sign-in tab missing. Sign in again."
+  },
+  "登入回應不正確，請重新登入。": {
+    "zh-Hans": "登录响应不正确，请重新登录。",
+    "ja": "ログイン応答が無効です。再度ログインしてください。",
+    "ko": "로그인 응답이 올바르지 않습니다. 다시 로그인하세요.",
+    "en": "Invalid sign-in response. Sign in again."
+  },
+  "登入網址不正確，請聯絡維護者。": {
+    "zh-Hans": "登录网址不正确，请联系维护者。",
+    "ja": "ログインURLが正しくありません。管理者にご連絡ください。",
+    "ko": "로그인 URL이 잘못되었습니다. 관리자에게 문의하세요.",
+    "en": "Invalid sign-in URL. Contact the maintainer."
+  },
+  "小動圖方案": {
+    "zh-Hans": "小动图方案",
+    "ja": "ミニアニメプラン",
+    "ko": "미니 애니메이션 상품",
+    "en": "Chibi plan"
+  },
+  "加購轉場": {
+    "zh-Hans": "加购转场",
+    "ja": "トランジション追加",
+    "ko": "전환 효과 추가",
+    "en": "Add transition"
+  },
+  "急件需求（影響報價）": {
+    "zh-Hans": "急件需求（影响报价）",
+    "ja": "特急希望（料金に反映）",
+    "ko": "급행 요청 (견적에 반영)",
+    "en": "Rush request (affects price)"
+  },
+  "同意直播繪製": {
+    "zh-Hans": "同意直播绘制",
+    "ja": "制作の配信を許可",
+    "ko": "제작 방송 허용",
+    "en": "Allow drawing on stream"
+  },
+  "同意用作作品範例": {
+    "zh-Hans": "同意用作作品范例",
+    "ja": "作品例の掲載を許可",
+    "ko": "작품 예시 공개 허용",
+    "en": "Allow portfolio use"
+  },
+  "委託編號：{id}": {
+    "zh-Hans": "委托编号：{id}",
+    "ja": "依頼番号：{id}",
+    "ko": "의뢰 번호 · {id}",
+    "en": "Order ID · {id}"
+  },
+  "Trello 歷史訂單；原始聯絡方式、需求、報價與授權未提供，可另外記錄訂單金額。": {
+    "zh-Hans": "Trello 历史订单；原始联系方式、需求、报价与授权未提供，可另外记录订单金额。",
+    "ja": "Trelloの旧依頼。元の連絡先・内容・見積もり・許可情報はありません。金額は別途記録できます。",
+    "ko": "이전 Trello 주문입니다. 원래 연락처, 요청, 견적 및 권한 정보는 없습니다. 금액은 따로 기록할 수 있습니다.",
+    "en": "Legacy Trello order. Original contact details, requirements, quote and permissions are unavailable. You can record the price separately."
+  },
+  "目前預估 {price}；仍需由繪師確認報價。": {
+    "zh-Hans": "目前预估 {price}；仍需由画师确认报价。",
+    "ja": "現在の概算 {price}。正式な料金は制作者が確定します。",
+    "ko": "현재 예상 금액 {price}. 작가가 견적을 확정해야 합니다.",
+    "en": "Estimate {price}. The artist must confirm the quote."
+  },
+  "原欄位": {
+    "zh-Hans": "原字段",
+    "ja": "元のリスト",
+    "ko": "원본 목록",
+    "en": "Original list"
+  },
+  "原標籤": {
+    "zh-Hans": "原标签",
+    "ja": "元のラベル",
+    "ko": "원본 라벨",
+    "en": "Original labels"
+  },
+  "無": {
+    "zh-Hans": "无",
+    "ja": "なし",
+    "ko": "없음",
+    "en": "None"
+  },
+  "原卡片已封存": {
+    "zh-Hans": "原卡片已封存",
+    "ja": "元カードはアーカイブ済み",
+    "ko": "원본 카드 보관됨",
+    "en": "Source card archived"
+  },
+  "Trello 建立": {
+    "zh-Hans": "Trello 建立",
+    "ja": "Trello作成日",
+    "ko": "Trello 생성일",
+    "en": "Created in Trello"
+  },
+  "Trello 最後活動": {
+    "zh-Hans": "Trello 最后活动",
+    "ja": "Trello最終更新",
+    "ko": "Trello 최근 활동",
+    "en": "Last Trello activity"
+  },
+  "匯入本站": {
+    "zh-Hans": "导入本站",
+    "ja": "サイトへの取込",
+    "ko": "사이트로 가져옴",
+    "en": "Imported"
+  },
+  "以上為台灣時間。Trello 最後活動包含卡片移動、內容或標籤等異動，不一定代表製作進度更新。": {
+    "zh-Hans": "以上为台湾时间。Trello 最后活动包含卡片移动、内容或标签等异动，不一定代表制作进度更新。",
+    "ja": "台湾時間で表示。Trelloの最終更新には移動や内容、ラベルの変更も含まれ、進捗とは限りません。",
+    "ko": "대만 시간입니다. Trello 최근 활동에는 카드 이동, 내용과 라벨 변경도 포함되므로 작업 진척과 다를 수 있습니다.",
+    "en": "Times are in Taiwan time. Trello activity includes moves, content and label edits. It may be unrelated to production progress."
+  },
+  "可更新製作進度、金額與備註；原標籤只作來源紀錄，不代表本站確認的付款或報價。": {
+    "zh-Hans": "可更新制作进度、金额与备注；原标签只作来源记录，不代表本站确认的付款或报价。",
+    "ja": "進捗・金額・メモを更新できます。元ラベルは参考記録で、支払いや見積もりの確定を示すものではありません。",
+    "ko": "단계, 금액 및 메모를 편집할 수 있습니다. 원본 라벨은 기록용이며 결제나 견적을 확정하지 않습니다.",
+    "en": "Edit progress, price and notes here. Original labels preserve the source history and don’t confirm payments or quotes."
+  },
+  "查看原 Trello 卡片": {
+    "zh-Hans": "查看原 Trello 卡片",
+    "ja": "元のTrelloカードを見る",
+    "ko": "원본 Trello 카드 보기",
+    "en": "View original Trello card"
+  },
+  "來源附件": {
+    "zh-Hans": "来源附件",
+    "ja": "元の添付ファイル",
+    "ko": "원본 첨부 파일",
+    "en": "Source attachment"
+  },
+  "圖片": {
+    "zh-Hans": "图片",
+    "ja": "画像",
+    "ko": "이미지",
+    "en": "Image"
+  },
+  "貼圖編號（以逗號分隔）": {
+    "zh-Hans": "贴图编号（以逗号分隔）",
+    "ja": "スタンプ番号（カンマ区切り）",
+    "ko": "스티커 번호 (쉼표로 구분)",
+    "en": "Sticker numbers (comma-separated)"
+  },
+  "等待通知": {
+    "zh-Hans": "等待通知",
+    "ja": "通知待ち",
+    "ko": "알림 대기",
+    "en": "Notification pending"
+  },
+  "通知傳送中": {
+    "zh-Hans": "通知发送中",
+    "ja": "通知送信中",
+    "ko": "알림 전송 중",
+    "en": "Sending notification"
+  },
+  "已通知": {
+    "zh-Hans": "已通知",
+    "ja": "通知済み",
+    "ko": "알림 완료",
+    "en": "Notified"
+  },
+  "通知失敗": {
+    "zh-Hans": "通知失败",
+    "ja": "通知失敗",
+    "ko": "알림 실패",
+    "en": "Notification failed"
+  },
+  "無法確認通知結果": {
+    "zh-Hans": "无法确认通知结果",
+    "ja": "通知結果不明",
+    "ko": "알림 결과 불명",
+    "en": "Notification unconfirmed"
+  },
+  "歷史訂單，不發送收件通知": {
+    "zh-Hans": "历史订单，不发送收件通知",
+    "ja": "旧依頼・受付通知なし",
+    "ko": "이전 주문, 접수 알림 없음",
+    "en": "Legacy order, no notification"
+  },
+  "待確認": {
+    "zh-Hans": "待确认",
+    "ja": "未確認",
+    "ko": "확인 필요",
+    "en": "Unconfirmed"
+  },
+  "Telegram：{state}（已嘗試 {count} 次）": {
+    "zh-Hans": "Telegram：{state}（已尝试 {count} 次）",
+    "ja": "Telegram：{state}（試行{count}回）",
+    "ko": "Telegram · {state} (시도 {count}회)",
+    "en": "Telegram · {state} · Attempts {count}"
+  },
+  "收到委託": {
+    "zh-Hans": "收到委托",
+    "ja": "依頼受付",
+    "ko": "의뢰 접수",
+    "en": "Request received"
+  },
+  "從 Trello 匯入": {
+    "zh-Hans": "从 Trello 导入",
+    "ja": "Trelloから取込",
+    "ko": "Trello에서 가져옴",
+    "en": "Imported from Trello"
+  },
+  "管理員 {actor} 更新": {
+    "zh-Hans": "管理员 {actor} 更新",
+    "ja": "管理者 {actor} が更新",
+    "ko": "관리자 {actor} 업데이트",
+    "en": "Updated by admin {actor}"
+  },
+  "第 {number} 版": {
+    "zh-Hans": "第 {number} 版",
+    "ja": "第{number}版",
+    "ko": "버전 {number}",
+    "en": "Revision {number}"
+  },
+  "尚無時間": {
+    "zh-Hans": "尚无时间",
+    "ja": "日時なし",
+    "ko": "시간 없음",
+    "en": "Time unknown"
+  },
+  "尚無更新時間": {
+    "zh-Hans": "尚无更新时间",
+    "ja": "更新日時なし",
+    "ko": "업데이트 시간 없음",
+    "en": "Update time unknown"
+  },
+  "參考檔案（{0}）": {
+    "zh-Hans": "参考文件（{0}）",
+    "ja": "参考ファイル（{0}）",
+    "ko": "참고 파일 ({0})",
+    "en": "Reference files ({0})"
+  },
+  "載入預覽／下載": {
+    "zh-Hans": "加载预览／下载",
+    "ja": "プレビュー・ダウンロード",
+    "ko": "미리보기 / 다운로드",
+    "en": "Preview / download"
+  },
+  "正在讀取附件……": {
+    "zh-Hans": "正在读取附件……",
+    "ja": "添付ファイルを読み込み中…",
+    "ko": "첨부 파일 불러오는 중…",
+    "en": "Loading attachment…"
+  },
+  "附件回應不符，請重新載入訂單。": {
+    "zh-Hans": "附件响应不符，请重新加载订单。",
+    "ja": "添付データが一致しません。依頼を再読み込みしてください。",
+    "ko": "첨부 파일이 일치하지 않습니다. 주문을 다시 불러오세요.",
+    "en": "Attachment mismatch. Reload the order."
+  },
+  "附件尚未完整下載，請重試。": {
+    "zh-Hans": "附件尚未完整下载，请重试。",
+    "ja": "ダウンロードが不完全です。再試行してください。",
+    "ko": "다운로드가 완료되지 않았습니다. 다시 시도하세요.",
+    "en": "Incomplete download. Try again."
+  },
+  "此圖片無法預覽，仍可下載原檔。": {
+    "zh-Hans": "此图片无法预览，仍可下载原文件。",
+    "ja": "プレビューできません。元ファイルはダウンロードできます。",
+    "ko": "미리보기가 불가능하지만 원본 다운로드는 가능합니다.",
+    "en": "Preview unavailable. You can still download the original."
+  },
+  "下載原檔": {
+    "zh-Hans": "下载原文件",
+    "ja": "原本をダウンロード",
+    "ko": "원본 다운로드",
+    "en": "Download original"
+  },
+  "附件已載入。": {
+    "zh-Hans": "附件已加载。",
+    "ja": "読み込み完了。",
+    "ko": "첨부 파일 로드 완료.",
+    "en": "Attachment loaded."
+  },
+  "附件讀取失敗，請重試。": {
+    "zh-Hans": "附件读取失败，请重试。",
+    "ja": "読み込みに失敗しました。再試行してください。",
+    "ko": "첨부 파일 로드 실패. 다시 시도하세요.",
+    "en": "Attachment failed to load. Try again."
+  },
+  "輸入 20 表示原價加收 20%（×1.2）；不加收請填 0。": {
+    "zh-Hans": "输入 20 表示原价加收 20%（×1.2）；不加收请填 0。",
+    "ja": "20で基本料金に20%加算（×1.2）。加算なしは0。",
+    "ko": "20을 입력하면 정가에 20% 추가(×1.2)됩니다. 추가하지 않으면 0을 입력하세요.",
+    "en": "Enter 20 to add 20% to the base price (×1.2), or 0 for no surcharge."
+  },
+  "在原價上加收此金額；不加收請填 0。": {
+    "zh-Hans": "在原价上加收此金额；不加收请填 0。",
+    "ja": "基本料金にこの金額を加算します。加算なしは0。",
+    "ko": "정가에 이 금액을 더합니다. 추가하지 않으면 0을 입력하세요.",
+    "en": "This amount is added to the base price. Enter 0 for no surcharge."
+  },
+  "總額＝（原價 ×（1＋複雜稅 % ÷ 100）－折扣）× 商用倍數 × PayPal 倍數": {
+    "zh-Hans": "总额＝（原价 ×（1＋复杂税 % ÷ 100）－折扣）× 商用倍数 × PayPal 倍数",
+    "ja": "合計＝（基本料金 ×（1＋描き込み加算 % ÷ 100）－割引）× 商用倍率 × PayPal倍率",
+    "ko": "총액 = (정가 × (1 + 복잡도 % ÷ 100) − 할인) × 상업적 이용 배수 × PayPal 배수",
+    "en": "Total = (base × (1 + surcharge % ÷ 100) − discount) × commercial multiplier × PayPal multiplier"
+  },
+  "總額＝（原價＋複雜稅金額－折扣）× 商用倍數 × PayPal 倍數": {
+    "zh-Hans": "总额＝（原价＋复杂税金额－折扣）× 商用倍数 × PayPal 倍数",
+    "ja": "合計＝（基本料金＋描き込み加算額－割引）× 商用倍率 × PayPal倍率",
+    "ko": "총액 = (정가 + 복잡도 추가 금액 − 할인) × 상업적 이용 배수 × PayPal 배수",
+    "en": "Total = (base + surcharge − discount) × commercial multiplier × PayPal multiplier"
+  },
+  "Trello 歷史訂單只記錄總金額，不補建原本沒有的計價明細。": {
+    "zh-Hans": "Trello 历史订单只记录总金额，不补建原本没有的计价明细。",
+    "ja": "Trelloの旧依頼には合計のみ記録し、内訳は追加しません。",
+    "ko": "이전 Trello 주문은 총액만 기록하며 없는 내역은 추가하지 않습니다.",
+    "en": "Legacy Trello orders store only the total. No items are added."
+  },
+  "先確認原價、複雜稅與折扣，再套用商用及 PayPal。原價與折扣預填自系統預估，修改委託內容後請一併確認報價欄位。": {
+    "zh-Hans": "先确认原价、复杂税与折扣，再应用商用及 PayPal。原价与折扣预填自系统预估，修改委托内容后请一并确认报价字段。",
+    "ja": "基本料金・描き込み加算・割引を確認し、商用とPayPalを適用します。基本料金と割引は概算から入力されます。依頼変更時は見積もりも確認してください。",
+    "ko": "정가, 복잡도 요금 및 할인 확인 후 상업적 이용과 PayPal을 적용하세요. 정가와 할인은 시스템 견적에서 가져옵니다. 의뢰 변경 시 견적을 확인하세요.",
+    "en": "Check the base price, surcharge and discount before applying commercial use and PayPal. The estimate prefills the base and discount. Review these fields after editing the request."
+  },
+  "自訂明細維持原金額。可切換「貼圖公式」輸入複雜稅；切換後請確認各欄位與總額，再儲存。": {
+    "zh-Hans": "自定义明细维持原金额。可切换「贴图公式」输入复杂税；切换后请确认各字段与总额，再保存。",
+    "ja": "個別入力の金額を維持します。「スタンプ計算式」で描き込み料を設定できます。切替後に各項目と合計を確認して保存してください。",
+    "ko": "직접 입력 금액을 유지합니다. ‘스티커 공식’으로 전환해 복잡도 요금을 입력할 수 있습니다. 항목과 총액 확인 후 저장하세요.",
+    "en": "Custom items keep their original amounts. Switch to “Sticker formula” to set a surcharge. Check every field and the total before saving."
+  },
+  "可新增、移除或修改明細，折扣請填負數，總金額自動加總。預估範圍項目須填入確切金額；修改委託內容後，請一併確認此處金額。": {
+    "zh-Hans": "可新增、移除或修改明细，折扣请填负数，总金额自动加总。预估范围项目须填入确切金额；修改委托内容后，请一并确认此处金额。",
+    "ja": "明細の追加・削除・変更が可能です。割引は負の数で入力し、合計は自動計算します。幅のある概算には確定額を入力し、依頼変更後に再確認してください。",
+    "ko": "항목 추가, 삭제, 수정이 가능합니다. 할인은 음수로 입력하며 총액은 자동 계산합니다. 범위 견적에는 정확한 금액을 입력하고 의뢰 변경 후 확인하세요.",
+    "en": "Add, remove or edit items. Use negative amounts for discounts. The total updates automatically. Enter exact prices for ranges and review after editing the request."
+  },
+  "第 {0} 筆項目名稱": {
+    "zh-Hans": "第 {0} 笔项目名称",
+    "ja": "{0}件目の項目名",
+    "ko": "{0}번째 항목명",
+    "en": "Item {0} name"
+  },
+  "第 {0} 筆金額": {
+    "zh-Hans": "第 {0} 笔金额",
+    "ja": "{0}件目の金額",
+    "ko": "{0}번째 금액",
+    "en": "Item {0} amount"
+  },
+  "移除第 {0} 筆明細": {
+    "zh-Hans": "移除第 {0} 笔明细",
+    "ja": "{0}件目を削除",
+    "ko": "{0}번째 항목 삭제",
+    "en": "Remove item {0}"
+  },
+  "訂單總金額：{price}": {
+    "zh-Hans": "订单总金额：{price}",
+    "ja": "依頼合計：{price}",
+    "ko": "주문 총액 {price}",
+    "en": "Order total · {price}"
+  },
+  "尚未設定訂單金額": {
+    "zh-Hans": "尚未设置订单金额",
+    "ja": "依頼金額未設定",
+    "ko": "주문 금액 미설정",
+    "en": "Order price unset"
+  },
+  "項目名稱": {
+    "zh-Hans": "项目名称",
+    "ja": "項目名",
+    "ko": "항목명",
+    "en": "Item name"
+  },
+  "金額（NT$）": {
+    "zh-Hans": "金额（NT$）",
+    "ja": "金額（NT$）",
+    "ko": "금액 (NT$)",
+    "en": "Amount (NT$)"
+  },
+  "移除": {
+    "zh-Hans": "移除",
+    "ja": "削除",
+    "ko": "삭제",
+    "en": "Remove"
+  },
+  "貼圖原價": {
+    "zh-Hans": "贴图原价",
+    "ja": "スタンプ基本料金",
+    "ko": "스티커 정가",
+    "en": "Sticker base price"
+  },
+  "複雜稅（原價 +{0}%）": {
+    "zh-Hans": "复杂税（原价 +{0}%）",
+    "ja": "描き込み加算（基本料金 +{0}%）",
+    "ko": "복잡도 요금 (정가 +{0}%)",
+    "en": "Complexity (+{0}% of base)"
+  },
+  "複雜稅（指定金額）": {
+    "zh-Hans": "复杂税（指定金额）",
+    "ja": "描き込み加算（指定額）",
+    "ko": "복잡도 요금 (고정 금액)",
+    "en": "Complexity (fixed)"
+  },
+  "折扣": {
+    "zh-Hans": "折扣",
+    "ja": "割引",
+    "ko": "할인",
+    "en": "Discount"
+  },
+  "商用加價（×{0}）": {
+    "zh-Hans": "商用加价（×{0}）",
+    "ja": "商用加算（×{0}）",
+    "ko": "상업적 이용 추가 (×{0})",
+    "en": "Commercial use (×{0})"
+  },
+  "這筆委託已被更新，請重新載入後再修改。": {
+    "zh-Hans": "这笔委托已被更新，请重新加载后再修改。",
+    "ja": "この依頼は更新されています。再読み込みしてから編集してください。",
+    "ko": "의뢰가 갱신되었습니다. 다시 불러온 후 편집하세요.",
+    "en": "This commission changed. Reload it before editing."
+  },
+  "訂金不可超過訂單金額；清除金額前請先清除訂金紀錄。": {
+    "zh-Hans": "订金不可超过订单金额；清除金额前请先清除订金记录。",
+    "ja": "内金が依頼金額を超えています。金額を消す前に内金を消してください。",
+    "ko": "계약금은 주문 금액을 초과할 수 없습니다. 금액을 지우기 전에 계약금을 지우세요.",
+    "en": "The deposit cannot exceed the total. Clear the deposit before removing the price."
+  },
+  "請先設定訂單金額，且訂金不可超過訂單金額。": {
+    "zh-Hans": "请先设置订单金额，且订金不可超过订单金额。",
+    "ja": "依頼金額を先に設定し、内金はその金額以下にしてください。",
+    "ko": "먼저 주문 금액을 설정하고 계약금은 그 이하로 입력하세요.",
+    "en": "Set the price first. The deposit cannot exceed the total."
+  },
+  "請選擇複雜稅計算方式。": {
+    "zh-Hans": "请选择复杂税计算方式。",
+    "ja": "描き込み加算の方法を選んでください。",
+    "ko": "복잡도 계산 방식을 선택하세요.",
+    "en": "Choose a complexity surcharge method."
+  },
+  "商用倍數須為 1 或 2。": {
+    "zh-Hans": "商用倍数须为 1 或 2。",
+    "ja": "商用倍率は1または2です。",
+    "ko": "상업적 이용 배수는 1 또는 2여야 합니다.",
+    "en": "Use a commercial multiplier of 1 or 2."
+  },
+  "PayPal 手續費須為 0% 或 5%。": {
+    "zh-Hans": "PayPal 手续费须为 0% 或 5%。",
+    "ja": "PayPal手数料は0%または5%です。",
+    "ko": "PayPal 수수료는 0% 또는 5%여야 합니다.",
+    "en": "PayPal fees must be 0% or 5%."
+  },
+  "複雜稅不可超過 9,999,999.99 元。": {
+    "zh-Hans": "复杂税不可超过 9,999,999.99 元。",
+    "ja": "描き込み加算はNT$9,999,999.99までです。",
+    "ko": "복잡도 추가 요금은 NT$9,999,999.99 이하로 입력하세요.",
+    "en": "The surcharge cannot exceed NT$9,999,999.99."
+  },
+  "折扣不可超過原價加複雜稅。": {
+    "zh-Hans": "折扣不可超过原价加复杂税。",
+    "ja": "割引は基本料金と描き込み加算の合計以下にしてください。",
+    "ko": "할인은 정가와 추가 요금 합계를 초과할 수 없습니다.",
+    "en": "The discount cannot exceed the base price plus surcharge."
+  },
+  "訂單總金額不可超過 9,999,999.99 元。": {
+    "zh-Hans": "订单总金额不可超过 9,999,999.99 元。",
+    "ja": "依頼合計はNT$9,999,999.99までです。",
+    "ko": "주문 총액은 NT$9,999,999.99 이하로 입력하세요.",
+    "en": "The total cannot exceed NT$9,999,999.99."
+  },
+  "複雜稅百分比須介於 0 與 10000，最多兩位小數。": {
+    "zh-Hans": "复杂税百分比须介于 0 与 10000，最多两位小数。",
+    "ja": "描き込み加算率は0～10000の範囲で小数第2位までです。",
+    "ko": "복잡도 비율은 0~10000 범위에서 소수점 두 자리까지 입력하세요.",
+    "en": "Use a surcharge percentage from 0 to 10000 with up to two decimal places."
+  },
+  "請提供 1–50 筆金額明細。": {
+    "zh-Hans": "请提供 1–50 笔金额明细。",
+    "ja": "明細は1～50件入力してください。",
+    "ko": "가격 항목을 1~50개 입력하세요.",
+    "en": "Provide 1–50 items."
+  },
+  "明細加總須介於 0 與 9,999,999.99 元之間。": {
+    "zh-Hans": "明细加总须介于 0 与 9,999,999.99 元之间。",
+    "ja": "合計はNT$0～9,999,999.99の範囲です。",
+    "ko": "합계는 NT$0~9,999,999.99 사이여야 합니다.",
+    "en": "Items must total between NT$0 and NT$9,999,999.99."
+  },
+  "複雜稅": {
+    "zh-Hans": "复杂税",
+    "ja": "描き込み加算",
+    "ko": "복잡도 추가 요금",
+    "en": "Complexity surcharge"
+  },
+  "訂單總金額": {
+    "zh-Hans": "订单总金额",
+    "ja": "依頼合計",
+    "ko": "주문 총액",
+    "en": "Order total"
+  },
+  "{field}請填寫最多兩位小數的金額。": {
+    "zh-Hans": "{field}请填写最多两位小数的金额。",
+    "ja": "{field}は小数第2位までの金額を入力してください。",
+    "ko": "{field}에 소수점 두 자리까지 금액을 입력하세요.",
+    "en": "Enter an amount with up to two decimal places for “{field}”."
+  },
+  "{field}須介於 0 與 9,999,999.99 元之間。": {
+    "zh-Hans": "{field}须介于 0 与 9,999,999.99 元之间。",
+    "ja": "{field}はNT$0～9,999,999.99の範囲です。",
+    "ko": "{field}은(는) NT$0~9,999,999.99 사이여야 합니다.",
+    "en": "“{field}” must be between NT$0 and NT$9,999,999.99."
+  },
+  "{field}須介於 -9,999,999.99 與 9,999,999.99 元之間。": {
+    "zh-Hans": "{field}须介于 -9,999,999.99 与 9,999,999.99 元之间。",
+    "ja": "{field}はNT$-9,999,999.99～9,999,999.99の範囲です。",
+    "ko": "{field}은(는) NT$-9,999,999.99~9,999,999.99 사이여야 합니다.",
+    "en": "“{field}” must be between NT$-9,999,999.99 and NT$9,999,999.99."
+  },
+  "{field}不是有效日期。": {
+    "zh-Hans": "{field}不是有效日期。",
+    "ja": "{field}は無効な日付です。",
+    "ko": "{field} 날짜가 올바르지 않습니다.",
+    "en": "Enter a valid date for “{field}”."
+  },
+  "請選擇 1–48 款貼圖。": {
+    "zh-Hans": "请选择 1–48 款贴图。",
+    "ja": "スタンプを1～48種選んでください。",
+    "ko": "스티커를 1~48개 선택하세요.",
+    "en": "Choose 1–48 sticker designs."
+  },
+  "包含未開放的貼圖款式。": {
+    "zh-Hans": "包含未开放的贴图款式。",
+    "ja": "未提供のスタンプが含まれています。",
+    "ko": "제공되지 않는 스티커가 포함되어 있습니다.",
+    "en": "A selected sticker is unavailable."
+  },
+  "貼圖款式不可重複。": {
+    "zh-Hans": "贴图款式不可重复。",
+    "ja": "スタンプ番号が重複しています。",
+    "ko": "스티커 번호가 중복됩니다.",
+    "en": "Remove duplicate sticker numbers."
+  }
+}

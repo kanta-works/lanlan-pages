@@ -1,3 +1,4 @@
+import { setText } from "../../shared/i18n.js";
 // 檢視器使用目前分類的完整清單，首尾不循環；原始媒體連結仍支援另開分頁與無腳本瀏覽。
 export function setupLightbox(getWorks, motion) {
   const labels = { animation: "角色動畫", chibi: "小動圖", stickers: "貼圖" };
@@ -25,10 +26,10 @@ export function setupLightbox(getWorks, motion) {
     void video.play().catch((error) => {
       if (!video.isConnected || !dialog.open) return;
       if (error.name === "NotAllowedError") {
-        mediaError.textContent = "瀏覽器限制自動播放，請使用影片的播放鍵。";
+        setText(mediaError, "瀏覽器限制自動播放，請使用影片的播放鍵。");
         mediaError.hidden = false;
       } else if (error.name !== "AbortError") {
-        mediaError.textContent = "影片無法播放，請使用播放鍵重試或稍後再試。";
+        setText(mediaError, "影片無法播放，請使用播放鍵重試或稍後再試。");
         mediaError.hidden = false;
       }
     });
@@ -40,7 +41,7 @@ export function setupLightbox(getWorks, motion) {
     document.querySelector("#lightbox-title").textContent = work.title;
     description.textContent = work.description || "";
     description.hidden = !work.description;
-    document.querySelector("#lightbox-category").textContent = labels[work.category];
+    setText(document.querySelector("#lightbox-category"), labels[work.category]);
     document.querySelector("#lightbox-count").textContent =
       `${selectedIndex + 1} / ${getWorks().length}`;
     const media = document.createElement(work.type === "video" ? "video" : "img");
@@ -58,7 +59,7 @@ export function setupLightbox(getWorks, motion) {
       media.alt = work.alt || work.title;
     }
     media.addEventListener("error", () => {
-      mediaError.textContent = "作品暫時無法播放，請稍後重試。";
+      setText(mediaError, "作品暫時無法播放，請稍後重試。");
       mediaError.hidden = false;
     });
     media.src =
