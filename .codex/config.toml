@@ -1,3 +1,6 @@
+# 讓 Codex 完整載入 AGENTS.md 的運作準則與技術決策附錄。
+project_doc_max_bytes = 65536
+
 # 沿用既有 personal 安裝來源；不重複安裝官方遠端副本。
 [plugins."build-web-apps@personal"]
 enabled = true
