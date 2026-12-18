@@ -74,8 +74,12 @@ document.addEventListener("keydown", (event) => {
 
 // 跨過手機斷點時收合選單，避免回到窄螢幕仍保留過期的展開狀態。
 matchMedia("(max-width: 760px)").addEventListener("change", closeMenu);
-document.addEventListener("click", (event) => {
-  if (!menuToggle.closest("header").contains(event.target)) closeMenu();
-});
+// 語言選單也在頁首，鍵盤與觸控開啟時都要讓出同一塊空間。
+function closeOutsideMenu(event) {
+  if (!nav.classList.contains("is-open")) return;
+  if (!menuToggle.contains(event.target) && !nav.contains(event.target)) closeMenu();
+}
+document.addEventListener("click", closeOutsideMenu);
+document.addEventListener("focusin", closeOutsideMenu);
 
 document.querySelector("#year").textContent = new Date().getFullYear();

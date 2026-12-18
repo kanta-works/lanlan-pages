@@ -416,51 +416,122 @@ h1 {
   text-underline-offset: 7px;
 }
 
-/* 保留原生選單操作，收合時顯示實際語言，包括跟隨瀏覽器的情況。 */
 .language-picker {
   position: relative;
+  flex: none;
+}
+.language-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
+  min-width: 128px;
   min-height: 44px;
   padding-inline: 12px;
   color: var(--brand);
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 22px;
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
+  transition: background-color 160ms, border-color 160ms;
 }
 .language-picker .icon {
   width: 18px;
   height: 18px;
   flex-basis: 18px;
 }
-.language-picker::after {
+.language-trigger .language-chevron {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+  transition: transform 160ms;
+}
+.language-trigger[aria-expanded="true"] {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.language-trigger[aria-expanded="true"] .language-chevron {
+  transform: rotate(180deg);
+}
+.language-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  min-width: min(13rem, 100vw - 40px);
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 14px 32px #46301f1c, 0 3px 8px #46301f0a;
+  animation: language-open 150ms ease-out;
+}
+@keyframes language-open {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.language-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: left;
+  transition: background-color 120ms;
+}
+.language-menu [role="separator"] {
+  margin: 6px 10px;
+  border-top: 1px solid var(--line);
+}
+.language-menu button:last-child {
+  color: var(--brand);
+  font-size: 14px;
+}
+.language-menu button::after {
   content: "";
-  width: 6px;
-  height: 6px;
-  margin: -3px 1px 0 2px;
+  visibility: hidden;
+  flex: 0 0 6px;
+  height: 12px;
+  margin: -3px 5px 0 auto;
   border: solid currentColor;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-.language-picker select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font-size: 16px;
+@media (hover: hover) {
+  .language-trigger:hover {
+    border-color: var(--accent);
+  }
+  .language-menu button:hover {
+    background: #faf4da;
+  }
 }
-.language-picker:hover {
+.language-menu [aria-checked="true"] {
   background: var(--surface);
+  font-weight: 800;
 }
-.language-picker:focus-within {
-  outline: 3px solid var(--brand);
-  outline-offset: 3px;
+.language-menu [aria-checked="true"]::after {
+  visibility: visible;
+}
+.language-menu button:focus-visible {
+  outline-width: 2px;
+  outline-offset: -2px;
 }
 html:lang(ja) {
   --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
@@ -478,10 +549,18 @@ html:lang(zh-Hans) {
     gap: 12px;
   }
   .language-picker {
+    /* 窄螢幕以整個頁首定位，讓較長的「跟隨瀏覽器」譯文也能展開。 */
+    position: static;
     order: 1;
     margin-left: auto;
+  }
+  .language-trigger {
+    min-width: 114px;
     font-size: 13px;
     padding-inline: 9px;
+  }
+  .language-menu {
+    top: calc(100% - 10px);
   }
   .has-navigation .menu-toggle {
     order: 2;
@@ -498,7 +577,7 @@ html:lang(zh-Hans) {
   .has-navigation .brand-en {
     font-size: 10px;
   }
-  .language-picker {
+  .language-trigger {
     gap: 5px;
   }
 }

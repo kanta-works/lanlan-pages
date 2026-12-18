@@ -144,13 +144,11 @@ function visitText(callback) {
   }
 }
 
-export function setupLanguage() {
+export function setupLanguage(renderPicker) {
   messages = JSON.parse(document.getElementById("language-data").textContent);
-  const picker = document.getElementById("language");
   const preference = createLanguagePreference();
   let selection = preference.read(location.search);
   const links = [...document.querySelectorAll("a[data-page-link]")];
-  const languageName = document.getElementById("language-name");
 
   function applyLanguage() {
     locale = selection || preferredLanguage([...(navigator.languages || []), navigator.language]);
@@ -164,11 +162,7 @@ export function setupLanguage() {
         ko: "ko_KR",
         en: "en_US",
       }[locale];
-    if (picker) {
-      picker.value = selection;
-      languageName.lang = locale;
-      languageName.textContent = languages[locale];
-    }
+    renderPicker?.(selection, locale);
     // 僅轉傳網址明確指定的語言，避免將本機偏好加到每個可分享的連結上。
     const requested = languageOverride(location.search);
     for (const link of links) link.href = languageUrl(link.href, requested);
@@ -206,15 +200,6 @@ export function setupLanguage() {
       if (render) node.nodeValue = render();
     });
   }
-  if (picker) {
-    picker.closest("label").hidden = false;
-    picker.addEventListener("change", () => {
-      selection = picker.value;
-      preference.save(selection);
-      history.replaceState(history.state, "", languageUrl(location.href, selection));
-      refresh();
-    });
-  }
   // 返回舊錨點或從往返快取恢復時，網址與上次選擇都可能已變更。
   function restoreLanguage() {
     selection = preference.read(location.search);
@@ -227,4 +212,11 @@ export function setupLanguage() {
   window.addEventListener("languagechange", () => {
     if (!selection) refresh();
   });
+
+  return function chooseLanguage(language) {
+    selection = language;
+    preference.save(selection);
+    history.replaceState(history.state, "", languageUrl(location.href, selection));
+    refresh();
+  };
 }

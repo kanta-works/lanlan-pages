@@ -54,7 +54,9 @@
 
 ## 介面語言與翻譯維護
 
-`src/shared/language-picker.js` 在頁面初始化時執行 `src/shared/i18n.js` 的語言設定。優先採用網址的 `lang`，其次是上次手動選擇的語言。兩者只接受 `zh-Hant`、`zh-Hans`、`ja`、`ko`、`en`。兩者都無效時，依序比對瀏覽器偏好，找不到時採繁體中文。中文優先採用明確的 Hans 或 Hant，沒有指定時，CN、SG、MY 使用簡體，其餘使用繁體。關閉 JavaScript 時保留原始繁中 HTML。
+`src/shared/language-picker.js` 管理頁首選單的開合與焦點，透過 `src/shared/i18n.js` 的 `setupLanguage()` 同步選取標記和實際顯示語言。只有確認選項才呼叫回傳的 `chooseLanguage()`。404 頁沒有頁首，仍會初始化翻譯。
+
+優先採用網址的 `lang`，其次是上次手動選擇的語言。兩者只接受 `zh-Hant`、`zh-Hans`、`ja`、`ko`、`en`。兩者都無效時，依序比對瀏覽器偏好，找不到時採繁體中文。中文優先採用明確的 Hans 或 Hant，沒有指定時，CN、SG、MY 使用簡體，其餘使用繁體。關閉 JavaScript 時保留原始繁中 HTML。
 
 只有頁首選單的變更會透過 `createLanguagePreference()` 將語言代碼寫入本站的 `localStorage`，鍵名為 `lanlan-language`。選「跟隨瀏覽器」會刪除此鍵和網址的 `lang`。開啟指定語言的連結、自動偵測及瀏覽器上一頁／下一頁都不改寫偏好。
 

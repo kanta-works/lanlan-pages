@@ -182,7 +182,8 @@ for (const page of pages) {
     LANGUAGE_OPTIONS: Object.entries(languages)
       .map(
         ([lang, label]) =>
-          `<option value="${lang}" lang="${lang}" translate="no">${escape(label)}</option>`,
+          `<button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"
+            value="${escape(lang)}" lang="${escape(lang)}" translate="no">${escape(label)}</button>`,
       )
       .join(""),
     ANALYTICS: renderAnalytics(analyticsTemplate, site.analytics, page),
