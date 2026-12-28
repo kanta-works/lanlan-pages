@@ -1,7 +1,7 @@
 import { createHmac, randomUUID, sign } from "node:crypto";
 import { setTimeout } from "node:timers/promises";
 import { artworkAssert } from "../../src/features/artworks/contract.js";
-import { ArtworkWorkerError } from "./artwork-errors.mjs";
+import { ArtworkWorkerError, artworkApiError } from "./artwork-errors.mjs";
 
 export function workerClient(env = process.env, fetcher = fetch, wait = setTimeout) {
   artworkAssert(
@@ -28,7 +28,11 @@ export function workerClient(env = process.env, fetcher = fetch, wait = setTimeo
       ].includes(action),
       "作品工作操作不正確。",
     );
-    const body = JSON.stringify({ ...payload, action, siteId: env.ARTWORK_SITE_ID });
+    const body = JSON.stringify({
+      ...payload,
+      action,
+      siteId: env.ARTWORK_SITE_ID,
+    });
     const timestamp = Date.now();
     const nonce = randomUUID();
     const signature = createHmac("sha256", env.ARTWORK_WORKER_SECRET)
@@ -61,21 +65,27 @@ export function workerClient(env = process.env, fetcher = fetch, wait = setTimeo
         } catch {
           /* 不輸出包含結果票證的網址。 */
         }
-        artworkAssert(
-          resultUrl?.protocol === "https:" &&
+        if (
+          !(
+            resultUrl?.protocol === "https:" &&
             resultUrl.hostname === "script.googleusercontent.com" &&
             !resultUrl.username &&
             !resultUrl.password &&
-            !resultUrl.port,
-          "作品服務回應的轉址不正確。",
-        );
+            !resultUrl.port
+          )
+        )
+          throw new ArtworkWorkerError("API_REDIRECT");
       }
       // 先重讀 Google 結果；票證持續失效才重送完全相同的簽章請求，由後端租約／收據去重。
       for (let attempt = 0; attempt < (resultUrl ? 3 : 1) && !signal.aborted; attempt++) {
         if (attempt) await wait(1000 * attempt);
         if (resultUrl) {
           try {
-            response = await fetcher(resultUrl.href, { method: "GET", redirect: "error", signal });
+            response = await fetcher(resultUrl.href, {
+              method: "GET",
+              redirect: "error",
+              signal,
+            });
           } catch {
             continue;
           }
@@ -84,10 +94,18 @@ export function workerClient(env = process.env, fetcher = fetch, wait = setTimeo
         result = await response.json().catch(() => null);
         if (typeof result?.ok === "boolean") break;
       }
+      if (
+        result?.ok === false &&
+        ["BUSY", "GITHUB_TRANSIENT"].includes(result.error?.code) &&
+        delivery < 2
+      ) {
+        result = undefined;
+        continue;
+      }
       if (typeof result?.ok === "boolean") break;
     }
     if (typeof result?.ok !== "boolean") throw new ArtworkWorkerError("API_RESULT");
-    artworkAssert(result.ok === true, result.error?.message || "作品服務操作失敗。");
+    if (result.ok !== true) throw artworkApiError(result.error);
     return result.data;
   };
 }
@@ -103,7 +121,11 @@ export async function installationToken(env = process.env, fetcher = fetch) {
   const body = [
     Buffer.from(JSON.stringify({ alg: "RS256", typ: "JWT" })).toString("base64url"),
     Buffer.from(
-      JSON.stringify({ iat: now - 60, exp: now + 540, iss: env.ARTWORK_APP_ID }),
+      JSON.stringify({
+        iat: now - 60,
+        exp: now + 540,
+        iss: env.ARTWORK_APP_ID,
+      }),
     ).toString("base64url"),
   ].join(".");
   const jwt = `${body}.${sign("RSA-SHA256", Buffer.from(body), env.ARTWORK_APP_PRIVATE_KEY.replace(/\\n/g, "\n")).toString("base64url")}`;

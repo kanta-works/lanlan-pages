@@ -70,7 +70,10 @@ test("拒絕非 Google 結果網址，服務錯誤不洩漏 HTML 或結果票證
   await assert.rejects(
     workerClient(env, async () => {
       calls++;
-      return Response.json({ ok: false, error: { message: "工作租約已失效" } });
+      return Response.json({
+        ok: false,
+        error: { code: "LEASE_EXPIRED", message: "工作租約已失效" },
+      });
     })("stored"),
     /工作租約已失效/,
   );
@@ -86,7 +89,10 @@ test("一次性結果持續失效或 POST 回應中斷時，最多三次重送�
       if (options.method === "POST") {
         writes.push(options.body);
         if (writes.length === 1) throw new Error("模擬已執行但回應中斷");
-        return new Response(null, { status: 302, headers: { location: resultUrl } });
+        return new Response(null, {
+          status: 302,
+          headers: { location: resultUrl },
+        });
       }
       reads++;
       return writes.length === 2
@@ -95,7 +101,9 @@ test("一次性結果持續失效或 POST 回應中斷時，最多三次重送�
     },
     async () => {},
   );
-  assert.deepEqual(await client("claim", { owner: "1:1" }), { leaseId: "same-lease" });
+  assert.deepEqual(await client("claim", { owner: "1:1" }), {
+    leaseId: "same-lease",
+  });
   assert.equal(writes.length, 3);
   assert.equal(new Set(writes).size, 1);
   assert.equal(reads, 4);

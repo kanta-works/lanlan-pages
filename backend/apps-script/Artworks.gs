@@ -1,5 +1,78 @@
 const ARTWORK_JOB_HEADERS_ = ["operationId", "recordJson"];
 
+// 只在受管理權限保護的工作紀錄中保存；不是完整歷史帳本，也不補造舊單時間。
+function artworkTrace_(job, event, detail) {
+  const events = [
+    "queued",
+    "retry_requested",
+    "dispatch_sent",
+    "dispatch_pending",
+    "claimed",
+    "phase",
+    "stored",
+    "promoted",
+    "published",
+    "superseded",
+    "failed",
+  ];
+  const phases = ["prepare", "download", "validate", "commit", "verify", "promote"];
+  const codes = [
+    "API_RESULT",
+    "API_REDIRECT",
+    "DOWNLOAD_VERSION",
+    "DOWNLOAD_CHUNK",
+    "DOWNLOAD_HASH",
+    "DRIVE_DOWNLOAD",
+    "DRIVE_SIZE",
+    "DRIVE_FULL_SIZE",
+    "DRIVE_SCOPE",
+    "LEASE_EXPIRED",
+    "GIT_DIVERGED",
+    "MEDIA_INTEGRITY",
+    "MEDIA_DIMENSIONS",
+    "MEDIA_FRAMES",
+    "MEDIA_DURATION",
+    "MEDIA_OUTPUT",
+    "PROCESS_TIMEOUT",
+    "PROCESS_FAILED",
+    "PROCESS_MISSING",
+    "FORBIDDEN",
+    "CONFLICT",
+    "VALIDATION",
+    "CONFIG",
+    "NOT_CONFIGURED",
+    "NOT_FOUND",
+    "CAPACITY",
+    "ATTACHMENT",
+    "BUSY",
+    "GITHUB",
+    "GITHUB_TRANSIENT",
+    "UNKNOWN",
+  ];
+  if (!events.includes(event)) return;
+  const at = new Date().toISOString();
+  const trace = job.trace || {
+    version: 1,
+    observedSince: at,
+    attempts: 0,
+    events: [],
+  };
+  if (event === "claimed") trace.attempts = Math.min(1000000, trace.attempts + 1);
+  const entry = { event: event, at: at, attempt: trace.attempts };
+  if (phases.includes(detail?.phase)) entry.phase = detail.phase;
+  if (event === "failed") entry.code = codes.includes(detail?.code) ? detail.code : "UNKNOWN";
+  const last = trace.events[trace.events.length - 1];
+  if (
+    event === "phase" &&
+    last?.event === event &&
+    last.phase === entry.phase &&
+    last.attempt === entry.attempt
+  )
+    return;
+  trace.events = trace.events.concat([entry]).slice(-24);
+  job.trace = trace;
+}
+
 /** 僅建立作品專用工作表及私人資料夾，不改動既有委託或附件。 */
 function setupArtworkStorage() {
   const active = Session.getActiveUser().getEmail();
@@ -116,6 +189,7 @@ function artworkPublicJob_(job) {
     createdAt: job.createdAt,
     updatedAt: job.updatedAt,
     commitSha: job.commitSha || "",
+    trace: job.trace || null,
   };
 }
 function listArtworks_() {
@@ -250,7 +324,11 @@ function saveArtwork_(payload) {
           job?.file ||
           (file
             ? Object.assign(file, {
-                id: Drive.Files.generateIds({ count: 1, space: "drive", type: "files" }).ids[0],
+                id: Drive.Files.generateIds({
+                  count: 1,
+                  space: "drive",
+                  type: "files",
+                }).ids[0],
                 uploaded: false,
               })
             : null),
@@ -290,7 +368,10 @@ function uploadArtwork_(payload) {
             name: job.file.name,
             mimeType: job.file.type,
             parents: [folder],
-            appProperties: { artworkOperation: job.operationId, artworkSite: job.siteId },
+            appProperties: {
+              artworkOperation: job.operationId,
+              artworkSite: job.siteId,
+            },
           },
           Utilities.newBlob(bytes, job.file.type, job.file.name),
           { fields: fields },
@@ -318,6 +399,7 @@ function publishArtwork_(payload) {
     if (current.state !== "draft") {
       if (["failed", "promoted", "stored"].includes(current.state)) {
         current.retryRequested = true;
+        artworkTrace_(current, "retry_requested");
         writeArtworkJob_(current);
       }
       return current;
@@ -332,14 +414,23 @@ function publishArtwork_(payload) {
     current.publicConfirmed = true;
     current.backupConfirmed = payload.backupConfirmed === true;
     current.updatedAt = new Date().toISOString();
+    artworkTrace_(current, "queued");
     return writeArtworkJob_(current);
   });
   if (["queued", "failed", "stored", "promoted"].includes(job.state)) {
+    let pending = false;
     try {
       dispatchArtwork_();
     } catch (error) {
-      return Object.assign(artworkPublicJob_(job), { dispatchPending: true });
+      pending = true;
     }
+    // dispatch 期間 runner 可能已領取；重新讀取，不以舊快照覆寫工作狀態。
+    return lock_(function () {
+      const current = artworkJob_(job.operationId);
+      artworkTrace_(current, pending ? "dispatch_pending" : "dispatch_sent");
+      writeArtworkJob_(current);
+      return Object.assign(artworkPublicJob_(current), pending ? { dispatchPending: true } : {});
+    });
   }
   return artworkPublicJob_(job);
 }
@@ -392,7 +483,11 @@ function artworkChunk_(job, offset) {
     bytes = bytes.slice(offset, end + 1);
   }
   Core_.requireValue(bytes.length === end - offset + 1, "作品區塊大小不符。", "ATTACHMENT");
-  return { data: Utilities.base64Encode(bytes), size: job.file.size, sha256: job.file.sha256 };
+  return {
+    data: Utilities.base64Encode(bytes),
+    size: job.file.size,
+    sha256: job.file.sha256,
+  };
 }
 function previewArtwork_(payload) {
   return artworkChunk_(artworkJob_(payload.operationId), payload.offset);
