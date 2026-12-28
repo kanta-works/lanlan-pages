@@ -18,6 +18,8 @@ jobs:
     name: 建置與驗證
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      page_url: ${{ steps.pages.outputs.base_url }}
     steps:
       - name: 取得原始碼
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -75,8 +77,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DEPLOY_BRANCH: ${{ github.ref_name }}
+          PAGE_URL: ${{ needs.build.outputs.page_url }}
       - name: 部署 GitHub Pages
-        if: steps.version.outputs.current == 'true'
+        if: steps.version.outputs.deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: 核對上線版本並回報作品狀態
@@ -84,7 +87,7 @@ jobs:
         run: node scripts/artwork-deployment.mjs report
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          PAGE_URL: ${{ needs.build.outputs.page_url }}
           ARTWORKS_ENABLED: ${{ vars.ARTWORKS_ENABLED }}
           ARTWORK_API_URL: ${{ secrets.ARTWORK_API_URL }}
           ARTWORK_SITE_ID: ${{ vars.ARTWORK_SITE_ID }}
