@@ -47,6 +47,7 @@ function artworkTrace_(job, event, detail) {
     "BUSY",
     "GITHUB",
     "GITHUB_TRANSIENT",
+    "DEPLOY_VERSION",
     "UNKNOWN",
   ];
   if (!events.includes(event)) return;
@@ -189,6 +190,8 @@ function artworkPublicJob_(job) {
     createdAt: job.createdAt,
     updatedAt: job.updatedAt,
     commitSha: job.commitSha || "",
+    deploymentSha: job.deploymentSha || "",
+    deploymentConfirmedAt: job.deploymentConfirmedAt || "",
     trace: job.trace || null,
   };
 }

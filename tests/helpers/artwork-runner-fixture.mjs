@@ -317,6 +317,7 @@ export async function runWorker(s, options = {}) {
   const git = async (cmd, args) => {
     if (cmd === "npm") {
       npmCalls++;
+      options.onNpm?.();
       if (options.failNpm || (options.failFirstNpm && npmCalls === 1))
         throw new Error("合成建置失敗");
       return "";
@@ -335,7 +336,8 @@ export async function runWorker(s, options = {}) {
       s.remote.localManifest = clone(currentManifest);
       return "";
     }
-    if (args[0] === "rev-parse") return s.remote.localSha;
+    if (args[0] === "rev-parse")
+      return args[1] === "origin/main" ? s.remote.main : s.remote.localSha;
     if (args[0] === "push") {
       const [id, ref] = args[2].split(":");
       if (ref.endsWith("/main")) {
@@ -352,10 +354,19 @@ export async function runWorker(s, options = {}) {
       return "";
     }
     if (args[0] === "ls-remote")
-      return s.remote.production + "\trefs/heads/production";
+      return (
+        (args[2].endsWith("/main") ? s.remote.main : s.remote.production) +
+        "\t" +
+        args[2]
+      );
     if (args[0] === "merge-base") {
       if (args[1] === "--is-ancestor") {
-        if (Number.parseInt(args[2], 16) > Number.parseInt(args[3], 16))
+        if (
+          Number.parseInt(
+            args[2] === "origin/production" ? s.remote.production : args[2],
+            16,
+          ) > Number.parseInt(args[3], 16)
+        )
           throw new Error("不是祖先");
         return "";
       }

@@ -1,4 +1,5 @@
 import { setText, t } from "../../shared/i18n.js";
+import { renderArtworkDiagnostics } from "./diagnostics.js";
 import {
   ARTWORK_CATEGORIES,
   ARTWORK_STATES,
@@ -173,6 +174,7 @@ export function setupArtworkAdmin({ api, getToken, report }) {
     trigger = source || $("artwork-new");
     selected = work;
     draft = job;
+    renderArtworkDiagnostics($("artwork-trace"), job);
     operationId = job?.operationId || crypto.randomUUID();
     action = job?.action || "upsert";
     file = null;
@@ -404,6 +406,7 @@ export function setupArtworkAdmin({ api, getToken, report }) {
       works = [];
       jobs = [];
       draft = null;
+      renderArtworkDiagnostics($("artwork-trace"), null);
       selected = null;
       file = null;
       fileInfo = null;

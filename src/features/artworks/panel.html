@@ -1,11 +1,22 @@
 <section id="artwork-panel" hidden aria-labelledby="artwork-heading">
   <div class="order-heading">
     <h2 id="artwork-heading">作品清單</h2>
-    <button id="artwork-new" type="button" class="button button-primary" disabled>新增作品</button>
+    <button
+      id="artwork-new"
+      type="button"
+      class="button button-primary"
+      disabled
+    >
+      新增作品
+    </button>
   </div>
   <div class="order-toolbar">
     <label
-      >尋找作品<input id="artwork-search" type="search" placeholder="作品名稱" maxlength="100"
+      >尋找作品<input
+        id="artwork-search"
+        type="search"
+        placeholder="作品名稱"
+        maxlength="100"
     /></label>
     <label
       >作品分類<select id="artwork-category">
@@ -36,9 +47,14 @@
     </header>
     <div class="dialog-body">
       <p id="artwork-editor-status" role="status" tabindex="-1"></p>
+      <details id="artwork-trace" hidden>
+        <summary>唯讀發布紀錄</summary>
+      </details>
       <div class="artwork-editor-grid">
         <div class="artwork-preview">
-          <div id="artwork-preview-media"><p>選擇作品後，這裡會顯示預覽。</p></div>
+          <div id="artwork-preview-media">
+            <p>選擇作品後，這裡會顯示預覽。</p>
+          </div>
           <button id="artwork-preview-load" type="button" class="button" hidden>
             載入已保存的預覽
           </button>
@@ -54,7 +70,13 @@
             </select></label
           >
           <label>替代文字<input name="alt" maxlength="300" /></label>
-          <label>作品說明<textarea name="description" maxlength="2000" rows="3"></textarea></label>
+          <label
+            >作品說明<textarea
+              name="description"
+              maxlength="2000"
+              rows="3"
+            ></textarea>
+          </label>
           <label
             >作品檔案<input
               name="file"
@@ -72,16 +94,25 @@
       </p>
       <div id="artwork-discard-confirm" hidden>
         <p>放棄這份草稿並永久刪除其暫存檔？這不會下架已公開作品。</p>
-        <button id="artwork-discard-yes" type="button" class="button">確認放棄草稿</button
-        ><button id="artwork-discard-no" type="button" class="button">繼續編輯</button>
+        <button id="artwork-discard-yes" type="button" class="button">
+          確認放棄草稿</button
+        ><button id="artwork-discard-no" type="button" class="button">
+          繼續編輯
+        </button>
       </div>
     </div>
     <footer class="dialog-actions">
       <button id="artwork-save" type="submit" class="button">儲存草稿</button>
-      <button id="artwork-publish" type="button" class="button button-primary">儲存並發布</button>
+      <button id="artwork-publish" type="button" class="button button-primary">
+        儲存並發布
+      </button>
       <button id="artwork-delete" type="button" class="button">下架作品</button>
-      <button id="artwork-discard" type="button" class="button" hidden>放棄草稿</button>
-      <button id="artwork-cleanup" type="button" class="button" hidden>重試清理暫存</button>
+      <button id="artwork-discard" type="button" class="button" hidden>
+        放棄草稿
+      </button>
+      <button id="artwork-cleanup" type="button" class="button" hidden>
+        重試清理暫存
+      </button>
     </footer>
   </form>
 </dialog>

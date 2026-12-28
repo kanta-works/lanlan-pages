@@ -400,5 +400,125 @@
     "ja": "操作結果を確認できません。このページで状態を更新するか同じ内容で再試行してください。",
     "ko": "결과를 확인할 수 없습니다. 이 페이지에서 상태를 업데이트하거나 같은 내용으로 다시 시도하세요.",
     "en": "Can’t confirm the result. Keep this page open and refresh the status or retry the same request."
+  },
+  "唯讀發布紀錄": {
+    "zh-Hans": "只读发布记录",
+    "ja": "公開記録（読み取り専用）",
+    "ko": "게시 기록 (읽기 전용)",
+    "en": "Publication history (read only)"
+  },
+  "未記錄": {
+    "zh-Hans": "未记录",
+    "ja": "記録なし",
+    "ko": "기록 없음",
+    "en": "Not recorded"
+  },
+  "已觀察到的領取次數：{count}": {
+    "zh-Hans": "已观察到的领取次数：{count}",
+    "ja": "確認された取得回数：{count}",
+    "ko": "관찰된 작업 수령 횟수: {count}",
+    "en": "Observed claims: {count}"
+  },
+  "開始觀察時間：{time}": {
+    "zh-Hans": "开始观察时间：{time}",
+    "ja": "記録開始時刻：{time}",
+    "ko": "관찰 시작 시간: {time}",
+    "en": "Observation started: {time}"
+  },
+  "作品保存版本：{sha}": {
+    "zh-Hans": "作品保存版本：{sha}",
+    "ja": "作品保存バージョン：{sha}",
+    "ko": "작품 저장 버전: {sha}",
+    "en": "Artwork storage version: {sha}"
+  },
+  "核驗部署版本：{sha}": {
+    "zh-Hans": "核验部署版本：{sha}",
+    "ja": "確認済みデプロイバージョン：{sha}",
+    "ko": "확인된 배포 버전: {sha}",
+    "en": "Verified deployment version: {sha}"
+  },
+  "部署確認時間：{time}（非首次上線時間）": {
+    "zh-Hans": "部署确认时间：{time}（非首次上线时间）",
+    "ja": "デプロイ確認時刻：{time}（初回公開時刻ではありません）",
+    "ko": "배포 확인 시간: {time} (최초 공개 시간이 아님)",
+    "en": "Deployment confirmed: {time} (not the first publication time)"
+  },
+  "領取序號：{count}": {
+    "zh-Hans": "领取序号：{count}",
+    "ja": "取得番号：{count}",
+    "ko": "수령 순번: {count}",
+    "en": "Claim number: {count}"
+  },
+  "未知事件": {
+    "zh-Hans": "未知事件",
+    "ja": "不明なイベント",
+    "ko": "알 수 없는 이벤트",
+    "en": "Unknown event"
+  },
+  "已排隊": {
+    "zh-Hans": "已排队",
+    "ja": "待機中",
+    "ko": "대기 중",
+    "en": "Queued"
+  },
+  "要求重試": {
+    "zh-Hans": "请求重试",
+    "ja": "再試行要求",
+    "ko": "재시도 요청",
+    "en": "Retry requested"
+  },
+  "已送出觸發": {
+    "zh-Hans": "已发送触发",
+    "ja": "起動要求送信済み",
+    "ko": "실행 요청 전송됨",
+    "en": "Trigger sent"
+  },
+  "觸發待確認": {
+    "zh-Hans": "触发待确认",
+    "ja": "起動確認待ち",
+    "ko": "실행 확인 대기",
+    "en": "Trigger unconfirmed"
+  },
+  "已領取": {
+    "zh-Hans": "已领取",
+    "ja": "取得済み",
+    "ko": "수령됨",
+    "en": "Claimed"
+  },
+  "處理階段": {
+    "zh-Hans": "处理阶段",
+    "ja": "処理段階",
+    "ko": "처리 단계",
+    "en": "Processing phase"
+  },
+  "已保存": {
+    "zh-Hans": "已保存",
+    "ja": "保存済み",
+    "ko": "저장됨",
+    "en": "Stored"
+  },
+  "已送往部署": {
+    "zh-Hans": "已发送部署",
+    "ja": "デプロイ要求済み",
+    "ko": "배포 요청됨",
+    "en": "Sent for deployment"
+  },
+  "已發布": {
+    "zh-Hans": "已发布",
+    "ja": "公開済み",
+    "ko": "게시됨",
+    "en": "Published"
+  },
+  "已取代": {
+    "zh-Hans": "已替代",
+    "ja": "更新版に置換済み",
+    "ko": "대체됨",
+    "en": "Superseded"
+  },
+  "失敗": {
+    "zh-Hans": "失败",
+    "ja": "失敗",
+    "ko": "실패",
+    "en": "Failed"
   }
 }

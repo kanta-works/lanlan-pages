@@ -102,3 +102,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.artwork-dialog #artwork-trace {
+  overflow-wrap: anywhere;
+  padding: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+.artwork-dialog #artwork-trace summary {
+  cursor: pointer;
+}
+.artwork-dialog #artwork-trace p {
+  font-size: 0.875rem;
+}

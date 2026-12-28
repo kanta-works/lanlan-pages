@@ -111,6 +111,8 @@ function artworkWorker_(envelope) {
         "CONFLICT",
       );
       updates.forEach(function (job) {
+        job.deploymentSha = request.commitSha;
+        job.deploymentConfirmedAt = new Date().toISOString();
         job.updatedAt = new Date().toISOString();
         job.retryRequested = false;
         job.error = "";
@@ -207,11 +209,20 @@ function artworkWorker_(envelope) {
         if (job.state !== "published") job.state = "promoted";
         if (props.getProperty("ARTWORK_LAST_DEPLOYED_SHA") === branch.object.sha) {
           const manifest = artworkManifest_(branch.object.sha);
+          Core_.requireValue(
+            artworkGitHub_("git/ref/heads/main").object.sha === branch.object.sha &&
+              artworkGitHub_("git/ref/heads/production").object.sha === branch.object.sha,
+            "部署版本已變更，請重新核對。",
+            "CONFLICT",
+          );
           job.state = manifest.items.some(function (item) {
             return item.operationId === job.operationId;
           })
             ? "published"
             : "superseded";
+          job.deploymentSha = branch.object.sha;
+          job.deploymentConfirmedAt = new Date().toISOString();
+          job.error = "";
         }
         artworkTrace_(job, job.state);
         writeArtworkJob_(job);

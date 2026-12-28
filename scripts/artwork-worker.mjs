@@ -8,7 +8,11 @@ import { processArtwork, run } from "./lib/artwork-media.mjs";
 import { workerClient, installationToken } from "./lib/artwork-client.mjs";
 import { promoteArtwork } from "./lib/artwork-promotion.mjs";
 import { downloadArtwork } from "./lib/artwork-download.mjs";
-import { artworkFailureSummary, artworkFailureCode } from "./lib/artwork-errors.mjs";
+import {
+  ArtworkWorkerError,
+  artworkFailureSummary,
+  artworkFailureCode,
+} from "./lib/artwork-errors.mjs";
 import { runArtworkBatch } from "./lib/artwork-batch.mjs";
 
 async function main() {
@@ -36,6 +40,12 @@ async function main() {
       timeout: 180000,
     });
   const owner = `${process.env.GITHUB_RUN_ID}:${process.env.GITHUB_RUN_ATTEMPT}`;
+  const prepare = async () => {
+    // 在領取前核對環境，不能把前件或別人的工作區問題算到下一件工作。
+    await git(["fetch", "origin", "main"]);
+    artworkAssert(!(await git(["status", "--porcelain"])), "工作目錄有未提交變更，停止處理。");
+    await git(["checkout", "--detach", "origin/main"]);
+  };
 
   async function processJob(job, leaseId) {
     artworkOperation(job.operationId);
@@ -45,6 +55,7 @@ async function main() {
     let phase = "核對 main";
     let phaseCode = "prepare";
     let workspaceReady = false;
+    let publicationStarted = false;
     const stage = async (code) => {
       phaseCode = code;
       await call("heartbeat", { phase: code });
@@ -135,6 +146,7 @@ async function main() {
           ),
           "作品提交超出允許範圍。",
         );
+        publicationStarted = true;
         await git([
           "-c",
           "user.name=作品發布服務",
@@ -154,6 +166,7 @@ async function main() {
       await stage("verify");
       const saved = await call("stored", { commitSha: sha });
       if (["published", "superseded", "cancelled"].includes(saved.state)) return true;
+      publicationStarted = true;
       try {
         await call("cleanup");
       } catch {
@@ -163,9 +176,28 @@ async function main() {
       await call("heartbeat");
       phase = "同步 production";
       await stage("promote");
+      // 原工作之後可能已有一般 main 提交；驗證該精確版本再快轉，不能永遠重派舊 SHA。
+      await git(["fetch", "origin", "main"]);
+      const candidate = await git(["rev-parse", "origin/main"]);
+      await git(["merge-base", "--is-ancestor", sha, candidate]);
+      await git(["checkout", "--detach", candidate]);
+      if (candidate !== sha) {
+        for (const command of ["test", "build", "check"])
+          await run("npm", ["run", command], { cwd: root, timeout: 300000 });
+      }
+      const currentMain = async () =>
+        (await git(["ls-remote", "origin", "refs/heads/main"])).split(/\s/)[0];
+      if ((await currentMain()) !== candidate) throw new ArtworkWorkerError("DEPLOY_VERSION");
+      await git(["fetch", "origin", "production"]);
+      await git(["merge-base", "--is-ancestor", "origin/production", candidate]);
+      artworkAssert(!(await git(["status", "--porcelain"])), "工作目錄有未提交變更，停止處理。");
+      if (leaseError) throw leaseError;
+      await call("heartbeat", { phase: "promote" });
       const token = await installationToken();
       try {
-        await promoteArtwork(git, sha, token, async () => {
+        if ((await currentMain()) !== candidate) throw new ArtworkWorkerError("DEPLOY_VERSION");
+        publicationStarted = true;
+        await promoteArtwork(git, candidate, token, async () => {
           const response = await fetch(
             `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches`,
             {
@@ -181,6 +213,7 @@ async function main() {
           );
           artworkAssert(response.ok, "無法重試部署。");
         });
+        if ((await currentMain()) !== candidate) throw new ArtworkWorkerError("DEPLOY_VERSION");
         await call("promoted");
       } finally {
         await fetch(`https://api.github.com/installation/token`, {
@@ -194,6 +227,8 @@ async function main() {
     } catch (error) {
       const summary = artworkFailureSummary(error);
       console.error(`作品工作在「${phase}」階段失敗：${summary}`);
+      // commit/push 的結果可能已生效；保留租約與原工作供乾淨的新執行對帳，不清理或領下一件。
+      if (!workspaceReady || publicationStarted) throw error;
       const reported = await call("failed", {
         phase: phaseCode,
         code: artworkFailureCode(error),
@@ -211,13 +246,14 @@ async function main() {
         "public/assets/artworks",
       ]);
       await git(["clean", "-fd", "--", "public/assets/artworks"]);
+      artworkAssert(!(await git(["status", "--porcelain"])), "工作目錄有未提交變更，停止處理。");
       return false;
     } finally {
       clearInterval(heartbeat);
     }
   }
   try {
-    const result = await runArtworkBatch(rpc, processJob, owner);
+    const result = await runArtworkBatch(rpc, processJob, owner, Date.now, prepare);
     console.log(`作品批次：處理 ${result.processed} 件，未完成 ${result.failures} 件。`);
     if (result.failures) process.exitCode = 1;
   } catch (error) {
