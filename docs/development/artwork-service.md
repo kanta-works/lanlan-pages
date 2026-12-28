@@ -79,10 +79,10 @@ Repository Variables：`ARTWORK_SITE_ID`、`ARTWORK_APP_ID`、`ARTWORK_INSTALLAT
 1. 先完成來源審閱、離線驗證、App／Secrets／Variables 與 GAS 新版本，保持作品功能未啟用。
 2. 把已驗證程式提交到 main。`validate.yml` 驗證 main，`pages.yml` 由 main push 自動發布；正式網站由 main 的最新成功建置更新。
 3. GitHub Pages 發布來源維持 **GitHub Actions**；確認 `github-pages` environment 允許 main 與 production，檢查 main／production 分支規則允許預期機器人動作。若規則要求 PR，先配合規則完成工作流，不能繞過保護。
-4. main 推送成功會觸發 Pages；作品流程保存 main 後快轉 production，由 production 再觸發 Pages 並回報作品狀態。確認正式五頁、收益檢視與 `release.json`。
+4. 人工推送 main 會觸發 Pages；作品 runner 使用內建 GITHUB_TOKEN 保存 main，不由這次推送觸發新 workflow，而是以 App token 快轉 production，或在重試時明確 dispatch production 的 Pages，完成後回報作品狀態。確認正式五頁、收益檢視與 `release.json`。
 5. 完成作品儲存初始化後，啟用 GAS 與 repo 的 `ARTWORKS_ENABLED=true`。在核可的測試環境使用虛構作品驗證完整發布、原檔保存及暫存清理，再使用正式作品。
 
-`artworks.yml` 支援 GAS 的 workflow_dispatch；每十五分鐘的排程接續未完成的排隊工作，每次最多五件。main 必須是預設分支，workflow 檔也須存在於 main。一般 main 人工提交會自動發布 Pages；作品流程則同步 production，由 production 的 Pages 回報完成狀態。
+`artworks.yml` 支援 GAS 的 workflow_dispatch；每十五分鐘是排程設定目標，不是等待時間保證。新版 runner 單次最多十件、三十分鐘後不再領取、連續三件失敗即停止；不自行派送下一個 run。main 必須是預設分支，workflow 檔也須存在於 main。一般 main 人工提交會自動發布 Pages；作品流程則同步 production，由 production 的 Pages 回報完成狀態。新版的分類、相容與啟用順序見[作品恢復指引](artwork-recovery.md)，不代表正式版本已更新。
 
 處理工作用內建 GITHUB_TOKEN 推送 main，因此必要測試與建置在該工作內執行；production 使用 App token 推送並觸發作品網站部署。部署固定 checkout 事件 SHA，過期發布在 deploy 前略過。相同 SHA 重推不會產生新 push，所以重試時明確 dispatch `pages.yml`；若 production 已包含較新版本，重試該現行版本，不退回舊工作 SHA。
 

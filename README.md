@@ -47,6 +47,7 @@ npm run check
 - 頁面及模組位置見[程式碼架構](docs/development/architecture.md)；介面以[文字規格](docs/design/interface.md)維護。
 - 費率與草稿以[委託規格](docs/reference/commission.md)、[草稿契約](docs/reference/draft-schema.md)及內容 JSON 為準；原始來源與現行規則分開保存。
 - 後端設定見[委託服務](docs/development/order-service.md)、[參考附件](docs/development/reference-attachments.md)及[作品服務](docs/development/artwork-service.md)。
+- 作品失敗的安全錯誤碼、有限重試、私人工作追蹤及部署版本防護見[作品恢復指引](docs/development/artwork-recovery.md)；本機實作與正式啟用分開驗證。
 - `main` 執行驗證並自動觸發 GitHub Pages 發布；`production` 保留作品流程使用的發布分支。更新後端契約時先部署 GAS，再推送已驗證的 main；Pages 會由 main 的提交自動建置與部署。
 - 作品原檔與衍生檔保留來源及雜湊；訂單、憑證、私人維運清單與驗收暫存放在公開專案外，規則見[資料保存界線](docs/development/publication.md)。
 
