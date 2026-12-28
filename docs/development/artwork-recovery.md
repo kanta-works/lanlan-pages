@@ -4,9 +4,9 @@
 
 ## 判讀同一工作
 
-作品工作留在私人 `ArtworkJobs`；既有管理權限 API `admin.artworks.list` 與簽章 worker 回應新增可選的 `trace`。它不寫入作品清單、Git 提交內容、網站公開資料或 Actions 摘要。一般管理頁沿用現有狀態與錯誤欄位，沒有增加登入、儲存或公開查詢入口。
+作品工作留在私人 `ArtworkJobs`；既有管理權限 API `admin.artworks.list` 與簽章 worker 回應新增可選的 `trace`。它不寫入作品清單、Git 提交內容、網站公開資料或 Actions 摘要。管理作品編輯視窗提供預設收合的「唯讀發布紀錄」，僅顯示白名單事件、階段、錯誤碼、領取次數、時間與版本；缺值顯示未記錄，授權失效清除。沒有增加登入、儲存或公開查詢入口。
 
-`trace.version=1`，`observedSince` 是開始記錄的時間，`attempts` 是從該時間起觀察到的實際領取次數，不是歷史總重試數；上限一百萬。`events` 最多保留最近 24 筆，每筆只有固定事件名稱、時間、觀察到的嘗試序號，以及選用的白名單 phase／code。最終 Git 版本沿用既有 `commitSha`。追蹤應在既有受管理權限保護的工作回應中查看，不把完整回應貼到公開日誌或議題。
+`trace.version=1`，`observedSince` 是開始記錄的時間，`attempts` 是從該時間起觀察到的實際領取次數，不是歷史總重試數；上限一百萬。`events` 最多保留最近 24 筆，每筆只有固定事件名稱、時間、觀察到的嘗試序號，以及選用的白名單 phase／code。`commitSha` 是作品保存提交；`deploymentSha` 是讓該工作達到 published／superseded 的核驗部署版本，可能包含多件作品。`deploymentConfirmedAt` 是本次確認時間，並非網站首次上線時間。終態後其他部署或晚到重送不覆寫此關聯，舊單未知值留空，不從全域最新 SHA 推測。追蹤應在既有受管理權限保護的工作回應中查看，不把完整回應貼到公開日誌或議題。
 
 | 事件 | 意義 |
 | --- | --- |
@@ -41,7 +41,7 @@ worker HTTP 每次操作至多三次 POST，同 timestamp、nonce、body 與簽�
 
 單次 runner 最多處理十件；開始三十分鐘後不再領新工作，連續三件已確認失敗即停止。這是領取預算，正在執行的工作仍受原有子程序逾時與 workflow 的 45 分鐘上限約束，不是三十分鐘準時結束或排隊時間保證。沒有自我 dispatch、連鎖 run 或新排程。
 
-單項失敗若已被 GAS 確認，而且起始 checkout 是乾淨的，runner 只還原本次受管清單／素材，再接續其他工作；整個 run 仍回傳失敗，避免把部分失敗掩蓋成成功。租約失效、失敗回報不明或起始目錄不乾淨時停止，不做任意清理。失敗工作的私人原檔及已保存提交仍依既有規則保留。
+每次 claim 之前先核對環境。尚未開始提交的單項失敗，只有 GAS 確認 failed、起始 checkout 乾淨且指定受管檔案還原後仍乾淨，才接續其他工作；整個 run 仍回傳失敗。commit／push 開始後的錯誤可能已在遠端生效，直接停止、不清理、不把下一件領為失敗。起始髒目錄不 claim。原工作保留 processing／stored，待租約到期由乾淨的新執行核對 Git：已接受則沿原提交接續，確定未保存才重新建立原工作內容，不建立新工作或刪原檔。
 
 failed 與 promoted 不會因新排程就重新處理，除非管理者對原工作要求重試；processing／stored 在租約到期後可由後續 run 接續。十分鐘 lease 到期不會自己建立 run。這些差異不能被「自動補跑」一詞掩蓋。
 
@@ -58,6 +58,8 @@ failed 與 promoted 不會因新排程就重新處理，除非管理者對原工
 ## 部署版本關係與復原
 
 main 是版本權威。事件 SHA 必須同時是事件分支與目前 main 的 tip；production 及目前網站 `release.json` 的版本必須等於或是候選版本的祖先。前後各讀一次分支；期間改變則不部署。落後事件會明確記錄略過；分歧、無法讀取、非有效版本或無法判斷祖先關係會失敗關閉，不提供 bypass 開關。
+
+作品保存後 main 若出現一般提交，可在既有後台重試原工作。runner 重新取得 main，確認作品保存提交及 production 均為候選的祖先，checkout 該精確版本；候選不同於作品提交時重新跑 test／build／check，再核對遠端 main 未變，才以既有 App 權限快轉 production。同步後再次核對 main，Pages 再以事件 SHA／實際 release／分支 gate 驗證；尚未上線只能維持待確認，不能直接宣告 published。若工作已被新版內容取代，GAS 依已核驗部署的 manifest 記 superseded。此路徑不用下一件新作品或人工直接操作 Git，不擴大 token 權限。
 
 同版已上線時 workflow 的 `deploy=false`，只核對／回報，避免重送同 SHA 再次部署。部署後最多八次確認網站版本，再重核對分支；只有 production 路徑會回報作品服務。GAS 亦要求回報版本同時等於 main 與 production，避免晚到舊回報誤標已上線。
 
@@ -77,4 +79,4 @@ main 是版本權威。事件 SHA 必須同時是事件分支與目前 main 的 
 
 `tests/artwork-reliability.test.mjs` 覆蓋 client 分類、傳輸限額、批次與追蹤／終態；`tests/artwork-deployment.test.mjs` 使用實際本機 Git 歷史與外部服務替身。`tests/artwork-runner.test.mjs` 在獨立 VM 子程序執行真正 runner／部署入口，檔案、Git、npm、計時與網路邊界全部隔離，沒有正式存取。
 
-完整驗收依[驗證指南](validation.md)：先打包後端，再以單一併發執行全部既有及新增測試，最後建置及產物檢查。測試與瀏覽器驗收不同；本輪沒有改管理頁版型或前端互動程式。
+完整驗收依[驗證指南](validation.md)：先打包後端，再以單一併發執行全部既有及新增測試，最後建置及產物檢查。Git 恢復案例使用真實隔離 Git 與本機合成遠端；對帳案例串接真正 runner、Pages 入口與 GAS。管理唯讀紀錄另以合成授權資料驗證桌機、手機、鍵盤、舊單及失效清除，不連正式服務。
