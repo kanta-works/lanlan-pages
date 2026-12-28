@@ -61,7 +61,11 @@ for (const mode of ["rejected", "accepted-lost", "build", "dirty"]) {
       return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ status }) };
     };
     const hook = path.join(remote, "hooks/pre-receive");
-    if (mode === "rejected") await fs.writeFile(hook, "#!/bin/sh\nexit 1\n");
+    if (mode === "rejected") {
+      await fs.writeFile(hook, "#!/bin/sh\nexit 1\n");
+      // POSIX Git 只執行有執行權限的 hook，確保拒絕推送的故障確實生效。
+      await fs.chmod(hook, 0o700);
+    }
     if (mode === "dirty") await fs.writeFile(path.join(work, "unrelated.txt"), "別人的未提交資料");
     let attempts = 0,
       npmCalls = 0,
