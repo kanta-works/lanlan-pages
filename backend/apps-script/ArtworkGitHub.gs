@@ -64,7 +64,7 @@ function artworkGitHubToken_() {
   Core_.requireValue(
     response.getResponseCode() === 201,
     "無法取得 GitHub 發布授權，請聯絡維護者。",
-    "GITHUB",
+    [502, 503, 504].includes(response.getResponseCode()) ? "GITHUB_TRANSIENT" : "GITHUB",
   );
   const result = JSON.parse(response.getContentText());
   Core_.requireValue(
@@ -97,7 +97,7 @@ function artworkGitHub_(route, method, body) {
   Core_.requireValue(
     response.getResponseCode() >= 200 && response.getResponseCode() < 300,
     "GitHub 操作未確認成功，已保存的工作可重試。",
-    "GITHUB",
+    [502, 503, 504].includes(response.getResponseCode()) ? "GITHUB_TRANSIENT" : "GITHUB",
   );
   return response.getContentText() ? JSON.parse(response.getContentText()) : {};
 }
@@ -120,7 +120,15 @@ function artworkManifest_(ref) {
 }
 
 function dispatchArtwork_() {
-  return artworkGitHub_("actions/workflows/artworks.yml/dispatches", "post", { ref: "main" });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return artworkGitHub_("actions/workflows/artworks.yml/dispatches", "post", { ref: "main" });
+    } catch (error) {
+      // 僅明確的暫時狀態再嘗試一次；回應遺失、限流與未知結果交由佇列接續。
+      if (attempt || error.code !== "GITHUB_TRANSIENT") throw error;
+      Utilities.sleep(1000);
+    }
+  }
 }
 
 /** 清理前由 GAS 從 GitHub 再核對原檔；不相信瀏覽器或 runner 單方面聲稱已保存。 */

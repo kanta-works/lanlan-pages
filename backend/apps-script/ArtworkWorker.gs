@@ -48,6 +48,7 @@ function artworkWorker_(envelope) {
       const job = artworkJobs_().find(function (item) {
         return (
           item.siteId === config.site &&
+          !["published", "superseded", "cancelled"].includes(item.state) &&
           (["queued", "processing", "stored"].includes(item.state) || item.retryRequested)
         );
       });
@@ -63,6 +64,7 @@ function artworkWorker_(envelope) {
       job.state = job.commitSha ? "stored" : "processing";
       job.retryRequested = false;
       job.error = "";
+      artworkTrace_(job, "claimed");
       writeArtworkJob_(job);
       return {
         job: Object.assign(artworkPublicJob_(job), {
@@ -77,7 +79,8 @@ function artworkWorker_(envelope) {
       Core_.requireValue(/^[a-f0-9]{40}$/.test(request.commitSha), "部署版本不正確。");
       const branch = artworkGitHub_("git/ref/heads/production");
       Core_.requireValue(
-        branch.object.sha === request.commitSha,
+        branch.object.sha === request.commitSha &&
+          artworkGitHub_("git/ref/heads/main").object.sha === request.commitSha,
         "此部署已被較新版本取代。",
         "CONFLICT",
       );
@@ -89,6 +92,7 @@ function artworkWorker_(envelope) {
           ["stored", "promoted", "failed"].includes(item.state)
         );
       });
+      const updates = [];
       jobs.forEach(function (job) {
         const comparison = artworkGitHub_("compare/" + job.commitSha + "..." + request.commitSha);
         if (!["ahead", "identical"].includes(comparison.status)) return;
@@ -97,7 +101,22 @@ function artworkWorker_(envelope) {
         })
           ? "published"
           : "superseded";
+        updates.push(job);
+      });
+      // 遠端比對可能花費一段時間；真正寫入前再確認兩個分支，避免舊回報蓋過新主線。
+      Core_.requireValue(
+        artworkGitHub_("git/ref/heads/main").object.sha === request.commitSha &&
+          artworkGitHub_("git/ref/heads/production").object.sha === request.commitSha,
+        "此部署已被較新版本取代。",
+        "CONFLICT",
+      );
+      updates.forEach(function (job) {
+        job.deploymentSha = request.commitSha;
+        job.deploymentConfirmedAt = new Date().toISOString();
         job.updatedAt = new Date().toISOString();
+        job.retryRequested = false;
+        job.error = "";
+        artworkTrace_(job, job.state);
         writeArtworkJob_(job);
       });
       props.setProperty("ARTWORK_LAST_DEPLOYED_SHA", request.commitSha);
@@ -136,18 +155,33 @@ function artworkWorker_(envelope) {
       "CONFLICT",
     );
     const job = artworkJob_(lease.operationId);
+    // 部署回報可能先於慢速 runner 抵達；晚到的保存／失敗回報不能倒退終態。
+    if (
+      ["published", "superseded", "cancelled"].includes(job.state) &&
+      ["stored", "promoted", "failed"].includes(request.action)
+    ) {
+      finishLease();
+      return artworkPublicJob_(job);
+    }
     lease.until = Date.now() + 600000;
     props.setProperty("ARTWORK_LEASE", JSON.stringify(lease));
     switch (request.action) {
       case "heartbeat":
+        if (request.phase) {
+          artworkTrace_(job, "phase", { phase: request.phase });
+          writeArtworkJob_(job);
+        }
         return { active: true };
       case "download":
         return artworkChunk_(job, request.offset);
       case "stored":
+        if (job.state === "stored" && job.commitSha === request.commitSha)
+          return artworkPublicJob_(job);
         verifyArtworkCommit_(job, request.commitSha);
         job.commitSha = request.commitSha;
         job.state = "stored";
         job.updatedAt = new Date().toISOString();
+        artworkTrace_(job, "stored");
         writeArtworkJob_(job);
         return artworkPublicJob_(job);
       case "cleanup":
@@ -175,12 +209,22 @@ function artworkWorker_(envelope) {
         if (job.state !== "published") job.state = "promoted";
         if (props.getProperty("ARTWORK_LAST_DEPLOYED_SHA") === branch.object.sha) {
           const manifest = artworkManifest_(branch.object.sha);
+          Core_.requireValue(
+            artworkGitHub_("git/ref/heads/main").object.sha === branch.object.sha &&
+              artworkGitHub_("git/ref/heads/production").object.sha === branch.object.sha,
+            "部署版本已變更，請重新核對。",
+            "CONFLICT",
+          );
           job.state = manifest.items.some(function (item) {
             return item.operationId === job.operationId;
           })
             ? "published"
             : "superseded";
+          job.deploymentSha = branch.object.sha;
+          job.deploymentConfirmedAt = new Date().toISOString();
+          job.error = "";
         }
+        artworkTrace_(job, job.state);
         writeArtworkJob_(job);
         finishLease();
         return artworkPublicJob_(job);
@@ -188,7 +232,16 @@ function artworkWorker_(envelope) {
       case "failed":
         job.state = "failed";
         // 不把 runner 例外、網址或憑證回寫到可見訊息。
-        job.error = "作品更新未完成，請檢查 Actions 執行結果後重試。";
+        artworkTrace_(job, "failed", request);
+        const failure = job.trace.events[job.trace.events.length - 1];
+        job.error =
+          "作品更新未完成 [" +
+          failure.code +
+          "]；階段 " +
+          (failure.phase || "unknown") +
+          "，本次追蹤第 " +
+          failure.attempt +
+          " 次領取，請核對後重試。";
         writeArtworkJob_(job);
         finishLease();
         return artworkPublicJob_(job);
