@@ -1,4 +1,8 @@
 /* 委託頁專用：三步驟表單、預估明細與手機固定金額列。 */
+/* 確認步驟可隨即用 Tab 送出，不讓換步與焦點的平滑捲動延續到回應後。 */
+html:has(#commission-submit:not([hidden])) {
+  scroll-behavior: auto;
+}
 .commission-page {
   border-top: 1px solid var(--line);
 }
@@ -816,9 +820,38 @@
   height: 1px;
   overflow: hidden;
 }
+/* 保留鍵盤由狀態到操作的順序，訊息另起末行，不把下載或返回推到送出的位置。 */
+#submission-feedback {
+  order: 1;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+#submission-feedback:not(:has(#submit-status:not(:empty), :not(#submit-status):not([hidden]))) {
+  display: none;
+}
+#submission-feedback .form-error {
+  margin: 0;
+}
+/* 以隱藏的各語系按鈕文字決定自然寬度，不占高度，也不加入可及名稱。 */
+#commission-submit {
+  flex-direction: column;
+  gap: 0;
+}
+#commission-submit::after {
+  content: attr(data-submit-labels);
+  white-space: pre;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
 #submit-status {
   overflow-wrap: anywhere;
   line-height: 1.8;
+}
+#submit-status.compact-receipt {
+  line-height: 1.5;
 }
 .form-actions {
   flex-wrap: wrap;

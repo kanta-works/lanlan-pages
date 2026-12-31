@@ -881,6 +881,30 @@
     "ko": "접수 완료",
     "en": "Received"
   },
+  "無法受理這份委託。": {
+    "zh-Hans": "无法受理这份委托。",
+    "ja": "このご依頼は受け付けられません。",
+    "ko": "이 의뢰는 접수할 수 없습니다.",
+    "en": "We can’t accept this request."
+  },
+  "可按「返回」修改內容。": {
+    "zh-Hans": "可按“返回”修改内容。",
+    "ja": "「戻る」で内容を修正できます。",
+    "ko": "‘이전’을 눌러 내용을 수정할 수 있습니다.",
+    "en": "Select Back to edit your details."
+  },
+  "送件結果未確認。請保留本頁，用相同內容重試。": {
+    "zh-Hans": "提交结果尚未确认。请保留本页，用相同内容重试。",
+    "ja": "送信結果を確認できません。このページを閉じずに、同じ内容で再送信してください。",
+    "ko": "제출 결과를 확인할 수 없습니다. 이 페이지를 닫지 말고 같은 내용으로 다시 제출해 주세요.",
+    "en": "We couldn’t confirm your submission. Keep this page open and retry with the same details."
+  },
+  "送出中…": {
+    "zh-Hans": "提交中…",
+    "ja": "送信中…",
+    "ko": "제출 중…",
+    "en": "Submitting…"
+  },
   "重試送出": {
     "zh-Hans": "重试提交",
     "ja": "再送信",
