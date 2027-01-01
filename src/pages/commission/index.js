@@ -42,13 +42,16 @@ function updateEstimate() {
   stickers.updateSummary();
 }
 
-function showError(message) {
+function showError(message, focus = true) {
+  // 拒收時若由焦點傳達原因，就不再透過 alert 重播。使用者已離開則只公告。
+  if (step === 2 && focus) errorBox.setAttribute("aria-live", "off");
   setText(errorBox, message);
   errorBox.hidden = false;
-  errorBox.focus({ preventScroll: true });
+  if (focus) errorBox.focus({ preventScroll: true });
 }
 function clearError() {
   errorBox.hidden = true;
+  errorBox.removeAttribute("aria-live");
   errorBox.textContent = "";
   for (const control of form.querySelectorAll('[aria-invalid="true"]')) {
     control.removeAttribute("aria-invalid");
@@ -75,6 +78,9 @@ function showStep(target, focus = true) {
   submission.showStep(target);
   bindTextNode(next.firstChild, () => t(target === 0 ? "下一步" : "檢查填寫內容") + " ");
   clearError();
+  // 拒收時下一個 Tab 就能返回修改。欄位錯誤仍由原來的表單頂端提示。
+  if (target === 2) document.querySelector("#submission-feedback").append(errorBox);
+  else if (errorBox.parentElement !== form) steps[0].before(errorBox);
   if (focus) {
     const heading = steps[target].querySelector(".form-step-title");
     heading.focus({ preventScroll: true });

@@ -410,10 +410,13 @@
                   送出後將保存委託內容，並通知繪師。未封存委託的暱稱、類型、工作階段、急件／擱置標記與公開說明可在進度頁瀏覽，不公開聯絡方式或參考素材。送出前資料只保留於此頁；下載草稿不代表送件。
                 </p>
                 <p id="download-status" role="status"></p>
-                <p id="submit-status" role="status" tabindex="-1"></p>
-                <a id="progress-link" data-page-link href="../progress/" hidden>查看所有工作進度</a>
               </div>
               <div class="form-actions">
+                <div id="submission-feedback">
+                  <p id="submit-status" role="status" tabindex="-1"></p>
+                  <a id="progress-link" data-page-link href="../progress/" hidden>查看所有工作進度</a>
+                  <p id="submit-retry" class="form-error" hidden></p>
+                </div>
                 <button type="button" id="commission-back" class="text-button" hidden>
                   <svg class="icon" aria-hidden="true">
                     <use href="#arrow-left" /></svg
